@@ -4,6 +4,10 @@ Website học và luyện thi tiếng Nhật dành cho người Việt, xây d�
 
 Đề thi và bài học được lưu trong mã nguồn dưới dạng JSON hoặc mảng JavaScript. Các chức năng học cơ bản chạy không cần khóa API; AI là phần mở rộng tùy chọn. Tiến độ cá nhân được lưu trên trình duyệt, không tự đồng bộ giữa thiết bị.
 
+Điều hướng chính gồm **Trang chủ · Học bài · Luyện đề · Ôn tập · Tiến độ**. Trang chủ ưu tiên tiếp tục phiên đang học và nội dung cần ôn. Trên điện thoại, năm mục này nằm ở thanh điều hướng phía dưới.
+
+Người mới có thể chọn **Bắt đầu học** để làm quen với tượng hình – tượng thanh theo từng bước. Người học quay lại chọn **Tiếp tục học** để trở về bài, chế độ và vị trí đã lưu.
+
 ## Mục lục
 
 - [Chức năng](#chức-năng)
@@ -14,6 +18,7 @@ Website học và luyện thi tiếng Nhật dành cho người Việt, xây d�
 - [Luyện dịch Việt ↔ Nhật](#luyện-dịch-việt--nhật)
 - [Thêm và cập nhật đề thi](#thêm-và-cập-nhật-đề-thi)
 - [Dữ liệu và tiến độ học](#dữ-liệu-và-tiến-độ-học)
+- [Báo cáo cải tiến trải nghiệm học](README_CAI_TIEN_UX.md)
 - [Lệnh phát triển và kiểm tra](#lệnh-phát-triển-và-kiểm-tra)
 - [Triển khai](#triển-khai)
 - [Xử lý lỗi thường gặp](#xử-lý-lỗi-thường-gặp)
@@ -37,8 +42,10 @@ Website học và luyện thi tiếng Nhật dành cho người Việt, xây d�
 - 12 thể động từ, quy tắc chia và công cụ tra chia động từ.
 - Kính ngữ, khiêm nhường ngữ, lịch sự ngữ và nguyên tắc trong–ngoài khi giao tiếp.
 - Câu hỏi luyện tập theo chuyên đề và lưu tiến độ học.
+- Tượng hình – tượng thanh: học theo bài với danh sách, flashcard, trắc nghiệm, chép chính tả và bài tập.
 - Flashcard từ vựng với lịch ôn lặp lại ngắt quãng; người học tự đánh giá mức độ nhớ sau mỗi thẻ.
-- Trang ôn câu sai và biểu đồ thống kê để theo dõi quá trình học.
+- Ôn tập tập trung từ các bài học, câu sai, từ chưa nhớ và nội dung đến hạn. Bộ flashcard cá nhân vẫn có trang quản lý riêng.
+- Tiến độ chung ghi nhận hoạt động từ nhiều chuyên đề; báo cáo luyện đề và chuyên đề cũ vẫn nằm trong mục mở rộng.
 
 ### Luyện dịch Việt ↔ Nhật
 
@@ -56,7 +63,9 @@ So sánh đáp án không cần AI. Chấm từng câu cần khóa AI ở server
 
 Trang `/learn/tango` hỗ trợ chọn Chapter/Unit, nghe và gõ từ vựng hoặc câu ví dụ. Enter kiểm tra rồi chuyển mục; Alt + R nghe lại, Alt + S đổi tốc độ 0.75x/1.0x. Chấp nhận Kanji hoặc cách đọc Hiragana, lưu tiến độ và trạng thái đang sai/đã thuộc riêng cho hai chế độ bằng localStorage.
 
-Bản mẫu gồm 12 từ tự biên soạn, chưa phải toàn bộ sách Tango N3. Có file `public/data/tango_n3_sample.json` và vùng nhập kho JSON trên trang. Audio ưu tiên file trong `/audio/`, dự phòng bằng Web Speech API trên thiết bị có giọng Nhật. Xem [hướng dẫn Tango N3](README_TANGO_N3.md).
+Kho mặc định trong `public/data/tango_n3.json` hiện có **12 Chapter, 60 Unit và 1.392 từ**. File `public/data/tango_n3_sample.json` gồm 12 từ minh họa cho chức năng nhập kho JSON. Bộ tùy chỉnh ít từ vẫn được giữ, không tự xóa để thay bằng kho mặc định.
+
+Phiên học lưu riêng theo Chapter/Unit/chế độ, gồm hàng đợi, vị trí, đáp án đang nhập và kết quả. Audio ưu tiên file trong `/audio/`, dự phòng bằng Web Speech API trên thiết bị có giọng Nhật. Xem [hướng dẫn Tango N3](README_TANGO_N3.md).
 
 ### Công cụ AI và quản trị
 
@@ -73,20 +82,20 @@ Các đường dẫn bên dưới là đường dẫn trong ứng dụng, ví d�
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `/` | Trang chủ |
+| `/` | Tiếp tục học, ôn hôm nay, hoạt động hôm nay và khám phá nội dung |
 | `/exams` | Kho đề thi |
 | `/exams/[examId]` | Thông tin một đề |
 | `/practice/[examId]` | Giao diện làm bài |
 | `/results/[attemptId]` | Kết quả một lượt làm bài |
-| `/learn` | Danh sách chuyên đề |
+| `/learn` | Từ vựng, ngữ pháp và chuyên đề, kỹ năng |
 | `/learn/verb-forms` | Học chia động từ |
 | `/learn/keigo` | Học kính ngữ và khiêm nhường ngữ |
 | `/learn/translation` | Luyện dịch Việt ↔ Nhật |
 | `/learn/tango` | Nghe–gõ từ vựng, câu ví dụ và ôn mục sai Tango N3 |
-| `/learn/onomatopoeia` | Tượng hình – Tượng thanh: tra cứu, hội thoại, furigana và tiến độ ghi nhớ |
-| `/flashcards` | Ôn từ vựng |
-| `/review` | Ôn câu sai và câu đã ghim |
-| `/dashboard` | Thống kê học tập |
+| `/learn/onomatopoeia` | Lộ trình bài tượng hình – tượng thanh và năm hoạt động trong mỗi bài |
+| `/flashcards` | Quản lý và ôn bộ flashcard cá nhân |
+| `/review` | Nội dung cần ôn từ nhiều chuyên đề, câu sai và câu đã ghim |
+| `/dashboard` | Hoạt động học, mức độ nắm bài và báo cáo chi tiết cũ |
 | `/guide` | Hướng dẫn sử dụng |
 | `/admin` | Khu vực quản trị |
 | `/admin/import` | Nhập đề bằng AI |
@@ -118,11 +127,16 @@ app/
     verb-forms/             # Chuyên đề chia động từ
     keigo/                  # Chuyên đề kính ngữ
     translation/            # Trang luyện dịch
+    tango/                  # Nghe–gõ từ và câu ví dụ
+    onomatopoeia/            # Lộ trình tượng hình – tượng thanh
   flashcards/               # Ôn từ vựng
   review/                   # Ôn câu sai
   dashboard/                # Thống kê
 components/                 # Thành phần giao diện dùng lại
   TranslationPractice.tsx   # Giao diện, đồng hồ và bản nháp luyện dịch
+  StudyOverview.tsx         # Tiếp tục học, ôn tập và tiến độ chung
+  useStudy.ts               # Snapshot phiên học và thời gian hoạt động
+  StudyStorageNotice.tsx    # Thông báo lỗi đọc/lưu tiến độ
 lib/
   translation-lessons.js    # Dữ liệu bài dịch và mẫu thêm bài
   exams.ts                  # Đọc dữ liệu đề
@@ -131,6 +145,8 @@ lib/
   scoring.ts                # Tính điểm
   storage.ts                # Lưu lượt làm bài, flashcard, đánh dấu...
   learningStorage.ts        # Lưu tiến độ học chuyên đề
+  study.ts                  # Dữ liệu tiến độ chung, lịch ôn và trạng thái bài
+  learningCatalog.ts        # Danh mục học và mục tiêu
   auth.ts                   # Xác thực quản trị và giới hạn tần suất
   gemini.ts                 # Tích hợp AI, gồm cả Claude và Gemini
 public/
@@ -143,6 +159,8 @@ tests/                      # Các kiểm tra tự động
 exam-template.json          # Mẫu cấu trúc đề
 .env.example                # Mẫu cấu hình môi trường
 README_LUYEN_DICH.md         # Hướng dẫn riêng cho luyện dịch
+README_TANGO_N3.md           # Hướng dẫn Tango và định dạng kho từ
+README_CAI_TIEN_UX.md        # Thiết kế, logic tiến độ và kết quả kiểm tra
 ```
 
 ## Cài đặt và chạy dự án
@@ -209,7 +227,7 @@ Một số màn hình cho phép nhập khóa riêng; khóa này được ưu ti�
 
 ### Cách học
 
-1. Mở **Luyện dịch** trên menu hoặc `/learn/translation`.
+1. Mở **Học bài → Kỹ năng → Luyện dịch** hoặc `/learn/translation`.
 2. Chọn chiều **Việt → Nhật** (mặc định) hoặc **Nhật → Việt**, rồi chọn chủ đề và bài đọc.
 3. Nhập bản dịch vào từng ô câu, lần lượt từ trên xuống. Đồng hồ tự bắt đầu khi gõ; có thể bấm **Bắt đầu** trước khi đọc.
 4. Bấm **Chấm câu này** để nhận điểm, nhận xét và gợi ý sửa ngay dưới câu đó. Bấm **So sánh với đáp án** nếu chỉ muốn tự đối chiếu.
@@ -274,7 +292,14 @@ Giao diện quản trị hỗ trợ nhập và xuất bản đề qua API. Endpo
 
 ### Tượng hình – Tượng thanh
 
-Trang đầu hiển thị lộ trình bài học nối tiếp: ban đầu chỉ mở Bài 1. Mỗi bài chứa riêng **Danh sách, Trắc nghiệm, Flashcard, Chép chính tả, Bài tập**. Làm hết một lượt trắc nghiệm (không yêu cầu điểm tối thiểu) hoặc lật và tự đánh giá hết flashcard sẽ hoàn thành bài, mở bài tiếp theo. Các bài đã mở luôn có thể học lại. Tiến độ mở khóa lưu trong `jlptn3:v1:onomatopoeia-completed-lessons`; không thay đổi dấu đã thuộc từ vựng cũ. Đổi chế độ bắt đầu lượt luyện mới. Mỗi `sections` trong JSON tương ứng một bài, theo thứ tự trong mảng; nên giữ nguyên ID và thứ tự khi cập nhật. Flashcard dùng trực tiếp dữ liệu `entries`, không cần thêm trường vào JSON mẫu.
+Trang đầu hiển thị danh sách bài và gợi ý bài nên học tiếp. Người học có thể chọn bất kỳ bài nào, không phải hoàn thành tất cả chế độ của bài trước. Mỗi bài chứa riêng **Danh sách, Trắc nghiệm, Flashcard, Chép chính tả, Bài tập**.
+
+- **Bắt đầu bài học:** đi theo gợi ý danh sách → flashcard → kiểm tra → củng cố phần yếu; có thể bỏ qua bước hoặc chuyển sang học tự do.
+- **Kiểm tra nhanh:** vào trắc nghiệm trực tiếp để đánh giá kiến thức đã biết.
+- **Ôn riêng từ cần củng cố:** tập trung vào các từ chưa nhớ hoặc đến hạn.
+- Mỗi hoạt động có phiên riêng. Đổi chế độ hoặc tải lại trang sẽ khôi phục vị trí, đáp án và kết quả phù hợp, thay vì bắt đầu lại.
+
+Mỗi phần tử trong `sections` tương ứng một bài theo thứ tự trong mảng; giữ ID ổn định khi cập nhật để bảo toàn tiến độ. Flashcard dùng trực tiếp dữ liệu `entries`, không cần thêm trường vào JSON mẫu.
 
 Để trích xuất sách bằng ChatGPT, gửi kèm `public/data/learning/onomatopoeia/book-template.json` và dùng prompt trong `PROMPT_TRICH_XUAT_TUONG_THANH.txt`. Mẫu có nội dung minh họa riêng, không nằm trong kho bài đang học. Cấu trúc có `sections`, `entries`, `quizzes`, `dictations`, `exercises`, được kiểm tra bằng schema dùng chung trong `lib/onomatopoeia.ts`. Các mảng bài tập có thể rỗng để website sinh bài từ từ vựng và ví dụ hiện có; bài được cung cấp riêng sẽ được ưu tiên theo từng từ.
 
@@ -282,7 +307,29 @@ Kiểm tra JSON trước khi gửi/nhập bằng `node scripts/validate-onomatop
 
 Trang `/learn/onomatopoeia` dùng `public/data/learning/onomatopoeia/index.json`, biên soạn từ giáo trình **絵でわかる ぎおんご・ぎたいご** (阿久津 智, アルク) với đầy đủ 41 bài học, 258 mục từ vựng có giải nghĩa chi tiết, hội thoại ngữ cảnh song ngữ kèm furigana ruby, cùng 152 câu trắc nghiệm, 306 bài luyện nghe chép chính tả và 118 bài tập điền từ. Không sao chép hình ảnh hay audio bản quyền của nguồn; tính năng phát âm sử dụng Web Speech Synthesis tiếng Nhật trên thiết bị.
 
-Cập nhật hoặc kiểm tra dữ liệu bằng `node scripts/validate-onomatopoeia.mjs <file.json>`. Script kiểm tra schema, cấu trúc câu hỏi, âm đọc và các cặp hội thoại trước khi áp dụng. Tiến độ học và đánh dấu từ đã thuộc được lưu tại `jlptn3:v1:onomatopoeia-completed-lessons` và `jlptn3:v1:onomatopoeia-learned` trong localStorage. Tìm kiếm hỗ trợ tiếng Việt không dấu và đối chiếu Hiragana/Katakana.
+Cập nhật hoặc kiểm tra dữ liệu bằng `node scripts/validate-onomatopoeia.mjs <file.json>`. Script kiểm tra schema, cấu trúc câu hỏi, âm đọc và các cặp hội thoại trước khi áp dụng. Tìm kiếm hỗ trợ tiếng Việt không dấu và đối chiếu Hiragana/Katakana.
+
+### Trạng thái bài và ôn tập
+
+| Trạng thái | Cách hiểu |
+| --- | --- |
+| Chưa học | Chưa có phiên học hoặc bằng chứng học |
+| Đang học | Có phiên đã bắt đầu |
+| Đã học | Đã học qua nội dung; bao gồm bài hoàn thành theo dữ liệu cũ |
+| Cần ôn | Kiểm tra dưới ngưỡng hoặc có kết quả sai mới hơn lần đánh giá |
+| Đã nắm | Kiểm tra bao phủ đủ từ và đạt ít nhất 80% |
+
+Ngưỡng `MASTERY_THRESHOLD` được khai báo tại `lib/study.ts`. Quy tắc bao phủ/80% áp dụng cho bài tượng hình – tượng thanh; Tango, flashcard cá nhân và luyện dịch giữ quy tắc đánh giá riêng. Tự đánh giá flashcard không thay thế kiểm tra. Lượt ôn một vài câu không được thay kết quả đánh giá toàn bài, và từ trả lời sai vẫn có trong Ôn tập dù điểm toàn bài đã đạt ngưỡng.
+
+“Đã nắm” phản ánh kết quả hiện tại, không chứng nhận đã nhớ lâu dài. Bài có thể trở về Cần ôn khi kết quả sau đó cho thấy người học đã quên.
+
+### Lưu phiên và tương thích dữ liệu cũ
+
+Tiến độ chung dùng `jlptn3:v2:study`; các khóa cũ vẫn được giữ và đọc kết hợp. Hoàn thành bài theo cơ chế cũ chỉ được xem là **Đã học**, không tự chuyển thành **Đã nắm**. Không suy đoán thời gian học hoặc hoạt động theo ngày từ dữ liệu lịch sử thiếu thông tin.
+
+Snapshot được lưu theo bài/chế độ. Flashcard cá nhân lưu ID thẻ, mặt thẻ và bộ lọc; luyện dịch giữ worksheet theo bài/hướng dịch; luyện đề tiếp tục dùng attempt hiện có. Dữ liệu chung hoặc snapshot không đọc được được giữ nguyên và báo lỗi, không âm thầm xóa để bắt đầu lại.
+
+Hoạt động theo ngày là số liệu ghi nhận từ phiên bản mới. Thời gian chỉ được tính khi trang hiển thị và có tương tác gần đây; đây là ước lượng thời gian hoạt động, không đo được mức độ tập trung. Số “nội dung” có thể gồm từ vựng hoặc câu hỏi/câu dịch, không đồng nghĩa với số từ đã thuộc.
 
 | Loại dữ liệu | Nơi lưu |
 | --- | --- |
@@ -292,6 +339,12 @@ Cập nhật hoặc kiểm tra dữ liệu bằng `node scripts/validate-onomato
 | Lượt làm bài, khảo sát, đánh dấu, báo lỗi câu hỏi | localStorage qua `lib/storage.ts` |
 | Flashcard và lịch ôn | localStorage qua `lib/storage.ts` |
 | Tiến độ chuyên đề | `jlptn3:v1:learning_progress` |
+| Tiến độ chung, danh mục phiên và hoạt động ngày | `jlptn3:v2:study` |
+| Snapshot tượng thanh và quiz ngữ pháp | `jlptn3:v2:session:<bài>:<chế độ>` hoặc khóa theo bài ngữ pháp |
+| Vị trí và bộ lọc flashcard cá nhân | `jlptn3:v2:personal-flashcards` |
+| Phiên Tango | `jlptn3:v2:tango:<chapterId>:<unitId>:<mode>` |
+| Kết quả Tango và kho tùy chỉnh | `vuyanh-tango-n3-progress-v1`, `vuyanh-tango-n3-custom-data-v1` |
+| Dấu nhớ từ và hoàn thành tượng thanh cũ | `jlptn3:v1:onomatopoeia-learned`, `jlptn3:v1:onomatopoeia-completed-lessons` |
 | Bản nháp, điểm và thời gian dịch | `vuyanh-translation-v2:<lessonId>:<direction>`; bản nháp cũ giữ ở khóa v1 |
 
 Dữ liệu cá nhân gắn với trình duyệt và origin của website. Đổi thiết bị, trình duyệt, tên miền hoặc cổng local có thể khiến dữ liệu không xuất hiện. Xóa dữ liệu website sẽ xóa tiến độ đã lưu; chế độ riêng tư có thể chỉ giữ dữ liệu trong phiên.
@@ -311,7 +364,9 @@ Dữ liệu đề trong `public/` có thể được truy cập trực tiếp, b
 | `node --test tests/translation-lessons.test.mjs tests/translation-grading.test.mjs` | Kiểm tra dữ liệu bài dịch và API chấm với nhà cung cấp giả lập |
 | `npm run lint` | Gọi `next lint`; cần cấu hình ESLint phù hợp nếu dự án yêu cầu thiết lập ban đầu |
 
-Thư mục `tests/` có các kiểm tra về chia động từ, Kanji, Hán Việt, flashcard, tính điểm, bài đọc và dữ liệu luyện dịch. Chúng không thay thế việc thử trực tiếp các luồng người dùng trên trình duyệt.
+Thư mục `tests/` có các kiểm tra về chia động từ, Kanji, Hán Việt, flashcard, tính điểm, bài đọc, Tango, tượng thanh, luyện dịch và tiến độ chung. `tests/study.test.mjs` kiểm tra ngưỡng/độ bao phủ, ôn tập, bảo toàn dữ liệu cũ và lỗi lưu trữ. Chúng không thay thế việc thử trực tiếp các luồng người dùng trên trình duyệt.
+
+Đợt cải tiến UX ngày 12/12/2026 đã qua 114 test, TypeScript và production build. Lint chưa chạy do dự án chưa cấu hình ESLint; trình duyệt/mobile và HTTP cục bộ chưa nghiệm thu được trong môi trường công cụ. Xem [báo cáo kiểm tra và giới hạn](README_CAI_TIEN_UX.md#kiểm-tra-và-giới-hạn-nghiệm-thu).
 
 Khi sửa giao diện luyện dịch, kiểm tra thêm: đổi chủ đề, chuyển bài, bật/tắt furigana, ẩn gợi ý, chạy/dừng đồng hồ, mở đáp án, tải lại trang để khôi phục bản nháp và bố cục trên màn hình nhỏ.
 
@@ -362,4 +417,4 @@ Ví dụ tạo nhánh cho công việc mới:
 git switch -c codex/ten-thay-doi
 ```
 
-Tài liệu liên quan: [hướng dẫn luyện dịch](README_LUYEN_DICH.md), [mẫu đề](exam-template.json), [hướng dẫn chuyển đổi đề sang JSON](PROMPT_CONVERT_EXAM_TO_JSON.md).
+Tài liệu liên quan: [hướng dẫn luyện dịch](README_LUYEN_DICH.md), [hướng dẫn Tango N3](README_TANGO_N3.md), [báo cáo cải tiến UX](README_CAI_TIEN_UX.md), [mẫu dữ liệu tượng thanh](public/data/learning/onomatopoeia/book-template.json), [mẫu đề](exam-template.json), [hướng dẫn chuyển đổi đề sang JSON](PROMPT_CONVERT_EXAM_TO_JSON.md).

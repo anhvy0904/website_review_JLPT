@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import StudyStorageNotice from '@/components/StudyStorageNotice';
 
 export const metadata: Metadata = {
   title: "Học cùng VuyAnh 🌸 — Nền Tảng Luyện Đề JLPT N3",
@@ -31,7 +32,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#fbfdfb] text-slate-800 antialiased selection:bg-[#A5D6A7]/50 selection:text-[#1B5E20]">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:p-4">Chuyển đến nội dung</a>
+        <StudyStorageNotice />
+        <main id="main-content" className="flex-1 min-w-0">{children}</main>
         <Footer />
       </body>
     </html>

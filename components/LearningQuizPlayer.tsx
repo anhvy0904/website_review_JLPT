@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from 'next/navigation';
+import { useSessionSnapshot, useStudySession } from './useStudy';
+import { recordLesson, recordStudyItem } from '@/lib/study';
 import {
   CheckCircle2,
   XCircle,
@@ -52,6 +55,20 @@ export function LearningQuizPlayer({
   const [isSaved, setIsSaved] = useState(false);
 
   const currentQ = quizzes[currentIdx] || null;
+  const pathname = usePathname();
+  const lesson = pathname.split('/')[3] || 'all';
+  const lessonId = `grammar:${module}:${lesson}`;
+  const href = pathname + '#practice';
+  const snapshot = { currentIdx, selectedOptionId, isAnswered, score, isFinished, isSaved, ids: quizzes.map(q => q.id) };
+  const persisted = useSessionSnapshot('jlptn3:v2:session:' + lessonId, snapshot, s => {
+    setCurrentIdx(s.currentIdx); setSelectedOptionId(s.selectedOptionId); setIsAnswered(s.isAnswered); setScore(s.score); setIsFinished(s.isFinished); setIsSaved(s.isSaved);
+  }, (value): value is typeof snapshot => {
+    const s = value as typeof snapshot;
+    return !!s && JSON.stringify(s.ids) === JSON.stringify(snapshot.ids) && Number.isInteger(s.currentIdx) && s.currentIdx >= 0 && s.currentIdx < quizzes.length && typeof s.isAnswered === 'boolean' && typeof s.isFinished === 'boolean' && typeof s.score === 'number' && (s.selectedOptionId === null || typeof s.selectedOptionId === 'string');
+  });
+  useStudySession({id: lessonId + ':quiz', topic:'Ngữ pháp', title, mode:'quiz', href, position:currentIdx, total:quizzes.length, finished:isFinished}, persisted.ready && quizzes.length > 0);
+
+  if (!persisted.ready) return <p role="status">Đang khôi phục bài luyện tập…</p>;
 
   if (!currentQ || quizzes.length === 0) {
     return (
@@ -68,6 +85,7 @@ export function LearningQuizPlayer({
     setIsAnswered(true);
 
     const isCorrect = String(optionId) === String(currentQ.correctOptionId);
+    recordStudyItem({id:'grammar:'+currentQ.id,topic:'Ngữ pháp',lessonId,label:currentQ.promptJa,href,correct:isCorrect});
     if (isCorrect) {
       setScore((prev) => prev + 1);
     }
@@ -99,6 +117,7 @@ export function LearningQuizPlayer({
       setIsSaved(false);
     } else {
       setIsFinished(true);
+      recordLesson(lessonId);
       if (onFinish) onFinish();
     }
   };
@@ -165,7 +184,8 @@ export function LearningQuizPlayer({
   const isCurrentCorrect = selectedOptionId === currentQ.correctOptionId;
 
   return (
-    <div className={`bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6 ${className}`}>
+    <div id="practice" className={`bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6 ${className}`}>
+      {persisted.error && <p role="alert">{persisted.error}</p>}
       {/* Top Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100">
         <div className="flex items-center gap-2">

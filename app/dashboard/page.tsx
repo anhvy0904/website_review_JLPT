@@ -1,4 +1,5 @@
 "use client";
+import StudyOverview from "@/components/StudyOverview";
 
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
@@ -270,6 +271,10 @@ export default function DashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <h1 className="text-3xl font-bold text-emerald-950">Tiến độ học tập</h1>
+      <StudyOverview variant="progress" />
+      <details className="study-surface space-y-6"><summary className="cursor-pointer font-semibold">Báo cáo chi tiết luyện đề và chuyên đề trước đây</summary>
+
       {/* Page Title & Navigation Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -277,13 +282,13 @@ export default function DashboardPage() {
             <TrendingUp className="w-3.5 h-3.5 text-[#2E7D32]" />
             <span>Báo cáo tiến độ học tập N3 • Cùng VuyAnh 🌸</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-[#1B5E20] tracking-tight">
+          <h2 className="text-2xl font-bold text-[#1B5E20] tracking-tight">
             Thống Kê Tiến Độ Cá Nhân
-          </h1>
+          </h2>
         </div>
 
         {/* 4 Tabs Selector per PRD Addendum F1 */}
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-2xl self-start sm:self-auto text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-2xl self-start sm:self-auto text-xs font-bold">
           <button
             type="button"
             onClick={() => setActiveTab("overview")}
@@ -852,6 +857,7 @@ export default function DashboardPage() {
         )}
       </section>
       )}
+      </details>
     </div>
   );
 }

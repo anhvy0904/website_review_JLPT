@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
+import { recordStudyItem } from '@/lib/study';
+import { useStudySession } from '@/components/useStudy';
 import {
   Volume2,
   Star,
@@ -54,6 +56,23 @@ export default function FlashcardsPage() {
   const [viewMode, setViewMode] = useState<"deck" | "list">("deck");
   const [autoSpeech, setAutoSpeech] = useState(true);
   const [reviewToast, setReviewToast] = useState<{ message: string; rating: FlashcardRating } | null>(null);
+  const [sessionLoaded,setSessionLoaded] = useState(false);
+  const [sessionRestored,setSessionRestored] = useState(false);
+  const [sessionError,setSessionError] = useState('');
+  const savedCard = useRef<string|null>(null);
+  const writableSession = useRef(true);
+  const scope = useRef('');
+  useEffect(()=>{
+    try {
+      const raw=localStorage.getItem('jlptn3:v2:personal-flashcards');
+      if(raw){
+        const s=JSON.parse(raw);
+        if(typeof s.folder!=='string'||!['all','due','new','learning','mastered','starred'].includes(s.filter)||!['deck','list'].includes(s.view)||typeof s.query!=='string'||typeof s.flipped!=='boolean')throw new Error('Invalid session');
+        setSelectedFolder(s.folder);setActiveFilter(s.filter);setViewMode(s.view);setSearchQuery(s.query);setIsFlipped(s.flipped);savedCard.current=typeof s.cardId==='string'?s.cardId:null;
+      }
+    }catch{writableSession.current=false;setSessionError('Không đọc được phiên flashcard cũ; dữ liệu gốc được giữ nguyên.');}
+    setSessionLoaded(true);
+  },[]);
 
   // User persistent progress: { starred: string[], mastered: string[] }
   const [starredWords, setStarredWords] = useState<string[]>([]);
@@ -149,9 +168,20 @@ export default function FlashcardsPage() {
 
   // Reset index when folder/filter changes
   useEffect(() => {
-    setCurrentIndex(0);
-    setIsFlipped(false);
-  }, [selectedFolder, activeFilter]);
+    if(!sessionLoaded)return;
+    const nextScope=selectedFolder+':'+activeFilter+':'+searchQuery;
+    if(!sessionRestored){
+      const index=filteredCards.findIndex(c=>c.id===savedCard.current);
+      setCurrentIndex(Math.max(0,index));scope.current=nextScope;setSessionRestored(true);return;
+    }
+    if(scope.current!==nextScope){setCurrentIndex(0);setIsFlipped(false);scope.current=nextScope;}
+  }, [selectedFolder, activeFilter, searchQuery, filteredCards, sessionLoaded, sessionRestored]);
+  useEffect(()=>{
+    if(!sessionRestored||!writableSession.current)return;
+    try{localStorage.setItem('jlptn3:v2:personal-flashcards',JSON.stringify({folder:selectedFolder,filter:activeFilter,view:viewMode,query:searchQuery,cardId:currentCard?.id||null,flipped:isFlipped}));}
+    catch{setSessionError('Không lưu được vị trí flashcard trên thiết bị này.');}
+  },[sessionRestored,selectedFolder,activeFilter,viewMode,searchQuery,currentCard?.id,isFlipped]);
+  useStudySession({id:'personal:flashcards',topic:'Flashcard cá nhân',title:'Bộ thẻ cá nhân',mode:'flashcards',href:'/flashcards',position:currentIndex,total:filteredCards.length},sessionRestored&&!!currentCard);
 
   // Web Speech API
   const speakText = useCallback((text: string) => {
@@ -192,6 +222,7 @@ export default function FlashcardsPage() {
       if (!currentCard) return;
       const updated = reviewFlashcard(currentCard.id, rating, currentCard.examId);
       if (updated) {
+        recordStudyItem({id:'card:'+currentCard.id,topic:'Flashcard cá nhân',lessonId:currentCard.examId || 'cards',label:currentCard.word,href:'/flashcards',correct:rating === 'good' || rating === 'easy'},updated.dueDate);
         let label = "";
         if (rating === "again") label = `Đã xếp lịch: Ôn lại ngày mai (1 ngày)`;
         else if (rating === "hard") label = `Đã xếp lịch: Ôn sau ${updated.interval} ngày`;
@@ -322,9 +353,10 @@ export default function FlashcardsPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      {sessionError && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-950">{sessionError}</p>}
       {/* Toast notification khi chọn đánh giá SRS */}
       {reviewToast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-semibold shadow-xl backdrop-blur-xs border border-white/10 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-semibold shadow-xl backdrop-blur-xs border border-white/10 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <Check className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{reviewToast.message}</span>
         </div>

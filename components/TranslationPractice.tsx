@@ -1,4 +1,6 @@
 "use client";
+import { useStudySession } from "./useStudy";
+import { recordStudyItem } from "@/lib/study";
 
 import { useEffect, useRef, useState } from "react";
 import { Clock3, Languages, Pause, Play } from "lucide-react";
@@ -97,12 +99,14 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const timerStart = useRef<number | null>(null);
+  const canSave = useRef(true);
   const timeBeforeStart = useRef(0);
   const storageKey = `vuyanh-translation-v2:${lesson.id}:${direction}`;
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (saved && !Array.isArray(saved.rows)) throw new Error('Invalid worksheet');
       if (saved && Array.isArray(saved.rows)) {
         setRows(lesson.sentences.map((_, index) => {
           const row = saved.rows[index];
@@ -114,12 +118,12 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
       const legacy = JSON.parse(localStorage.getItem(`vuyanh-translation-v1:${lesson.id}`) || "null");
       if (legacy && typeof legacy.draft === "string") setLegacyDraft(legacy.draft);
       if (saved && typeof saved.elapsed === "number" && Number.isFinite(saved.elapsed) && saved.elapsed >= 0) setElapsed(saved.elapsed);
-    } catch { setStorageError(true); }
+    } catch { canSave.current=false; setStorageError(true); }
     setReady(true);
   }, [storageKey, lesson]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !canSave.current) return;
     try {
       localStorage.setItem(storageKey, JSON.stringify({ rows, elapsed }));
       setStorageError(false);
@@ -154,6 +158,9 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
     };
   }, [running]);
 
+  const [focusedSentence,setFocusedSentence] = useState(0);
+  useEffect(()=>{const q=new URLSearchParams(window.location.search);const n=Number(q.get('sentence'));if(Number.isInteger(n)&&n>=0&&n<lesson.sentences.length){setFocusedSentence(n);if(q.has('sentence'))setTimeout(()=>document.getElementById('sentence-input-'+n)?.focus(),0);}},[lesson.id]);
+  useStudySession({id:'translation:'+lesson.id+':'+direction,topic:'Luyện dịch',title:lesson.title,mode:direction,href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+focusedSentence,position:focusedSentence,total:rows.length,finished:rows.length>0 && rows.every(row=>!!row.grade)},ready);
   const seconds = Math.floor(elapsed / 1000);
   const time = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -187,7 +194,7 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
       </div>
       {legacyDraft && <details className="rounded-xl border border-amber-200 bg-amber-50 p-4"><summary className="cursor-pointer font-semibold text-amber-900">Bản nháp cả bài từ phiên bản trước (Nhật → Việt)</summary><p className="mt-3 whitespace-pre-wrap leading-7">{legacyDraft}</p><p className="mt-2 text-sm text-slate-600">Bạn có thể sao chép từng câu sang các ô bên dưới. Bản gốc vẫn được giữ nguyên.</p></details>}
       {lesson.sentences.map((_, index) => <SentenceCard key={index} index={index} lesson={lesson} direction={direction} furigana={furigana} work={rows[index]} ready={ready}
-        onStart={start} onPause={pause} update={(work) => setRows((current) => current.map((row, position) => position === index ? work : row))} />)}
+        onStart={start} onPause={pause} update={(work) => {setFocusedSentence(index); if(work.grade && work.grade!==rows[index].grade)recordStudyItem({id:'translation:'+lesson.id+':'+direction+':'+index,topic:'Luyện dịch',lessonId:'translation:'+lesson.id,label:lesson.title+' · Câu '+(index+1),href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+index,correct:gradeTotal(work.grade)>=8});setRows((current) => current.map((row, position) => position === index ? work : row));}} />)}
     </section>
 
     <details className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-7">
@@ -217,6 +224,7 @@ export default function TranslationPractice() {
   const [lessonId, setLessonId] = useState(translationLessons[0].id);
   const [furigana, setFurigana] = useState(false);
   const [hints, setHints] = useState(true);
+  useEffect(()=>{const q=new URLSearchParams(window.location.search);if(q.get('lesson'))setLessonId(q.get('lesson')!);if(q.get('direction')==='ja-vi'||q.get('direction')==='vi-ja')setDirection(q.get('direction') as TranslationDirection);},[]);
   const filtered = lessons.filter((lesson) => topic === "Tất cả" || lesson.topic === topic);
   const lesson = filtered.find((item) => item.id === lessonId) || filtered[0];
 

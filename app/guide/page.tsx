@@ -31,6 +31,13 @@ export default function GuidePage() {
         </p>
       </div>
 
+      <section className="study-surface space-y-3">
+        <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
+        <p>Trang chủ đưa bạn trở lại bài đang học. Trong Học bài, chọn chuyên đề; với tượng hình – tượng thanh, chọn bài rồi bấm “Bắt đầu bài học” để đi từ danh sách, flashcard đến kiểm tra. Bạn có thể chọn trực tiếp hoạt động khác hoặc học bài tiếp theo.</p>
+        <p>“Đã học” là đã học qua nội dung. “Đã nắm” ở tượng hình – tượng thanh cần kiểm tra đủ từ và đạt ít nhất 80%. Từ trả lời sai hoặc chưa nhớ vẫn có trong Ôn tập; tự đánh giá flashcard không thay thế kết quả kiểm tra.</p>
+        <p>Tiến độ được lưu trên trình duyệt và thiết bị hiện tại. Trang Tiến độ tổng hợp hoạt động mới; lịch sử luyện đề và chuyên đề cũ vẫn nằm trong báo cáo chi tiết.</p>
+        <Link href="/" className="study-secondary">Về trang chủ để học tiếp</Link>
+      </section>
       {/* Phần 1: Cấu trúc bài thi N3 */}
       <section className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200 shadow-sm space-y-6">
         <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Headphones, RotateCcw, Volume2, VolumeX, Eye, EyeOff, Copy, Check, ExternalLink, Download, Sparkles, Trash2, RefreshCw, FileText, Plus, X } from "lucide-react";
+import { useStudySession } from './useStudy';
+import { recordStudyItem } from '@/lib/study';
 import sample from "@/public/data/tango_n3_sample.json";
 import defaultChapters from "@/public/data/tango_n3.json";
 import { checkTangoAnswer, emptyProgress, progressKey, recordTangoAnswer, selectTangoQueue, tangoDataSchema, tangoProgressSchema,
@@ -66,21 +68,10 @@ export default function TangoPractice() {
       if (saved) {
         const data = tangoDataSchema.parse(JSON.parse(saved));
         const totalWords = data.reduce((acc, c) => acc + c.units.reduce((uAcc, u) => uAcc + u.words.length, 0), 0);
-        // Tự động chuyển lên bộ dữ liệu thật 1.392 từ nếu localStorage còn lưu bản mẫu cũ (<= 12 từ)
-        if (totalWords <= 12 && data.length <= 2) {
-          localStorage.removeItem(TANGO_DATA_KEY);
-          setChapters(defaultChapters as TangoChapter[]);
-          setChapterId(defaultChapters[0].chapterId);
-          setUnitId(defaultChapters[0].units[0].unitId);
-          setCustomData(false);
-        } else {
-          setChapters(data);
-          setChapterId(data[0].chapterId);
-          setUnitId(data[0].units[0].unitId);
-          setCustomData(true);
-        }
+        setChapters(data); setChapterId(data[0].chapterId); setUnitId(data[0].units[0].unitId); setCustomData(true);
       }
     } catch { setStorageMessage((old) => `${old} Kho bài riêng không đọc được; đang dùng bộ chuẩn 1.392 từ.`.trim()); }
+    try { const q = new URLSearchParams(window.location.search); const saved = JSON.parse(localStorage.getItem('jlptn3:v2:tango-location') || 'null'); const location = q.has('chapter') ? {chapterId:Number(q.get('chapter')),unitId:Number(q.get('unit')),mode:q.get('mode')} : saved; if(location){ setChapterId(location.chapterId);setUnitId(location.unitId);if(location.mode==='word'||location.mode==='example')setMode(location.mode); } } catch {}
     setReady(true);
   }, []);
 
@@ -90,6 +81,17 @@ export default function TangoPractice() {
     catch { setStorageMessage("Trình duyệt không lưu được tiến độ. Hãy kiểm tra quyền lưu trữ hoặc dung lượng; kết quả hiện chỉ giữ trong phiên này."); }
   }, [progress, ready, canSave]);
 
+  const sessionKey = 'jlptn3:v2:tango:' + chapterId + ':' + unitId + ':' + mode;
+  const loadedKey = useRef('');
+  const [restoredKey,setRestoredKey] = useState('');
+  useEffect(()=>{
+    if(!ready)return;
+    loadedKey.current='';
+    try { const raw=localStorage.getItem(sessionKey); if(raw){const v=JSON.parse(raw);if(!Array.isArray(v.ids)||!Number.isInteger(v.index)||v.index<0||v.index>v.ids.length||typeof v.answer!=='string')throw new Error();const items=v.ids.map((id:string)=>unit.words.find(w=>w.id===id));if(items.some((w:unknown)=>!w))throw new Error();setQueue(items);setIndex(v.index);setAnswer(v.answer);setResult(typeof v.result==='boolean'?v.result:null);checked.current=typeof v.result==='boolean';setSessionCorrect(Number(v.sessionCorrect)||0);}else{setQueue(null);setIndex(0);setAnswer('');setResult(null);checked.current=false;}loadedKey.current=sessionKey; }catch{setStorageMessage('Không đọc được phiên học cũ; dữ liệu gốc được giữ nguyên.');}
+    setRestoredKey(sessionKey);
+  },[sessionKey,ready]);
+  useEffect(()=>{if(!ready||restoredKey!==sessionKey||loadedKey.current!==sessionKey)return;try{localStorage.setItem('jlptn3:v2:tango-location',JSON.stringify({chapterId,unitId,mode}));if(queue)localStorage.setItem(sessionKey,JSON.stringify({ids:queue.map(w=>w.id),index,answer,result,sessionCorrect}));}catch{setStorageMessage('Không lưu được phiên học trên thiết bị này.');}},[ready,restoredKey,sessionKey,queue,index,answer,result,sessionCorrect,chapterId,unitId,mode]);
+  useStudySession({id:'tango:'+chapterId+':'+unitId+':'+mode,topic:'Tango N3',title:unit.unitTitle,mode,href:'/learn/tango?chapter='+chapterId+'&unit='+unitId+'&mode='+mode,position:index,total:queue?.length||unit.words.length,finished},ready&&restoredKey===sessionKey&&queue!==null);
   useEffect(() => { if (word) inputRef.current?.focus(); }, [word]);
   function endSession() { stop(); setQueue(null); setAnswer(""); setResult(null); checked.current = false; setInputMessage(""); }
   function begin() {
@@ -108,6 +110,7 @@ export default function TangoPractice() {
     if (!answer.trim()) { setInputMessage("Hãy nghe và nhập câu trả lời trước khi kiểm tra."); inputRef.current?.focus(); return; }
     checked.current = true;
     const correct = checkTangoAnswer(word, mode, answer);
+    recordStudyItem({id:'tango:'+word.id,topic:'Tango N3',lessonId:'tango:'+chapterId+':'+unitId,label:word.kanji,href:'/learn/tango?chapter='+chapterId+'&unit='+unitId+'&mode='+mode,correct});
     setResult(correct); setInputMessage(""); stop();
     if (soundFx) {
       if (correct) {

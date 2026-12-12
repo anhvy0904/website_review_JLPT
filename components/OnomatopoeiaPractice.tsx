@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
 import { Headphones, RotateCcw, Volume2 } from 'lucide-react';
+import { useSessionSnapshot, useStudySession } from './useStudy';
+import { recordLesson, recordStudyItem } from '@/lib/study';
 import { acceptsAnswer, type Activity, type PracticeMode } from '@/lib/onomatopoeia';
 
-export default function OnomatopoeiaPractice({ mode, activities, onComplete }: { mode: PracticeMode; activities: Activity[]; onComplete?: () => void }) {
+export default function OnomatopoeiaPractice({ mode, activities, onComplete, lessonId, lessonTitle, reviewMode = false, totalEntries }: { mode: PracticeMode; activities: Activity[]; onComplete?: () => void; lessonId: string; lessonTitle: string; reviewMode?: boolean; totalEntries: number }) {
   const [queue, setQueue] = useState(activities);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -17,6 +19,14 @@ export default function OnomatopoeiaPractice({ mode, activities, onComplete }: {
   const generation = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const current = queue[index];
+  const snapshot = { queue, index, input, results, checked, finished, speed };
+  const persisted = useSessionSnapshot('jlptn3:v2:session:' + lessonId + ':' + mode + (reviewMode ? ':review' : ''), snapshot, saved => {
+    setQueue(saved.queue); setIndex(saved.index); setInput(saved.input); setResults(saved.results); setChecked(saved.checked); setFinished(saved.finished); setSpeed(saved.speed);
+  }, (value): value is typeof snapshot => {
+    const v = value as typeof snapshot;
+    return !!v && Array.isArray(v.queue) && v.queue.length > 0 && v.queue.every(q => activities.some(a => a.id === q.id)) && Number.isInteger(v.index) && v.index >= 0 && v.index < v.queue.length && typeof v.input === 'string' && Array.isArray(v.results) && v.results.every(r => r.item && typeof r.correct === 'boolean') && typeof v.checked === 'boolean' && typeof v.finished === 'boolean' && typeof v.speed === 'number';
+  });
+  useStudySession({ id: lessonId + ':' + mode + (reviewMode ? ':review' : ''), topic: 'Tượng hình – tượng thanh', title: lessonTitle, mode, href: '/learn/onomatopoeia?lesson=' + encodeURIComponent(lessonId.replace('ono:', '')) + '&mode=' + mode + (reviewMode ? '&review=1' : ''), position: finished ? queue.length : index, total: queue.length, finished }, persisted.ready);
   function stop() {
     generation.current++;
     if (audioRef.current) { audioRef.current.pause(); audioRef.current.onerror = null; audioRef.current = null; }
@@ -46,16 +56,19 @@ export default function OnomatopoeiaPractice({ mode, activities, onComplete }: {
   function check(answer = input) {
     if (checked || !answer.trim()) return;
     setInput(answer); setChecked(true); stop();
-    setResults(previous => [...previous, { item: current, correct: acceptsAnswer(answer, current.answers) }]);
+    const correct = acceptsAnswer(answer, current.answers);
+    recordStudyItem({ id: 'ono:' + current.entryId, topic: 'Tượng hình – tượng thanh', lessonId, label: mode === 'dictation' ? current.answers[0] : current.prompt, href: '/learn/onomatopoeia?lesson=' + encodeURIComponent(lessonId.replace('ono:', '')) + '&mode=' + mode + '&review=1', correct });
+    setResults(previous => [...previous, { item: current, correct }]);
   }
   function next() {
     stop(); setNotice('');
-    if (index + 1 === queue.length) { setFinished(true); if (queue.length === activities.length) onComplete?.(); return; }
+    if (index + 1 === queue.length) { setFinished(true); recordLesson(lessonId, mode === 'quiz' && !reviewMode ? results.map(r => ({entryId:r.item.entryId, correct:r.correct})) : undefined, totalEntries); if (queue.length === activities.length) onComplete?.(); return; }
     setIndex(index + 1); setInput(''); setChecked(false); inputRef.current?.focus();
   }
   function restart(items: Activity[]) {
     stop(); setQueue(items); setIndex(0); setInput(''); setResults([]); setChecked(false); setFinished(false); setNotice('');
   }
+  if (!persisted.ready) return <p role="status">Đang khôi phục phiên học…</p>;
   if (!queue.length) return <section className="rounded-3xl border border-dashed p-10 text-center bg-white"><h2 className="font-bold text-xl">Chưa có bài cho phần này</h2><p className="mt-2 text-slate-600">Chọn phần khác hoặc bổ sung dữ liệu bài tập trong JSON.</p></section>;
   const score = results.filter(result => result.correct).length;
   const wrong = results.filter(result => !result.correct).map(result => result.item);
@@ -67,6 +80,7 @@ export default function OnomatopoeiaPractice({ mode, activities, onComplete }: {
   const correct = checked && results[results.length - 1]?.correct;
   return <section className="rounded-3xl border border-emerald-100 bg-white p-5 sm:p-8 space-y-6 shadow-sm">
     <div className="flex justify-between items-center gap-3 text-sm"><span className="font-bold text-emerald-800">Câu {index + 1} / {queue.length}</span><span className="text-slate-500">{score} câu đúng</span><button onClick={() => restart(activities)} className="flex items-center gap-2 text-slate-600"><RotateCcw className="w-4 h-4" />Bắt đầu lại</button></div>
+    {persisted.error && <p role="alert">{persisted.error}</p>}
     <progress aria-label="Tiến độ lượt luyện" value={results.length} max={queue.length} className="w-full h-2 accent-emerald-600" />
     {mode === 'dictation' && <div className="rounded-2xl bg-sky-50 py-7 text-center space-y-4"><Headphones className="h-9 w-9 mx-auto text-sky-700" /><button onClick={play} className="inline-flex items-center gap-2 rounded-full bg-sky-700 px-6 py-3 font-bold text-white"><Volume2 className="h-5 w-5" />Nghe / Phát lại</button><div><label className="text-sm text-slate-600">Tốc độ <select value={speed} onChange={e => { stop(); setSpeed(Number(e.target.value)); }} className="ml-2 rounded-lg border px-3 py-2"><option value={0.65}>Chậm · 0.65×</option><option value={0.8}>Vừa · 0.8×</option><option value={1}>Tự nhiên · 1×</option></select></label></div><p className="text-sm text-slate-500">Đáp án chỉ hiện sau khi bạn kiểm tra.</p></div>}
     <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed whitespace-pre-line">{current.prompt}</h2>

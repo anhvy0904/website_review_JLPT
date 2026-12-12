@@ -1,12 +1,12 @@
 # Tango N3 — Nghe, gõ và ôn mục sai
 
-Mở `/learn/tango` hoặc chọn **Tango N3** trên menu. Chức năng không dùng database hoặc API chấm điểm; dữ liệu học và tiến độ lưu trên trình duyệt.
+Mở `/learn/tango` hoặc chọn **Học bài → Từ vựng → Tango N3**. Chức năng không dùng database hoặc API chấm điểm; dữ liệu học và tiến độ lưu trên trình duyệt.
 
 ## Nội dung đi kèm
 
-`public/data/tango_n3_sample.json` chứa 12 từ, 2 Chapter, 4 Unit. Đây là bộ mẫu minh họa tự biên soạn, gồm câu đầu theo mẫu được yêu cầu; không phải bản sao đầy đủ 2.000 từ hay thứ tự chương chính thức của sách. Các trường audio đang để rỗng để dùng giọng Nhật trên thiết bị.
+Kho mặc định `public/data/tango_n3.json` hiện có **12 Chapter, 60 Unit và 1.392 từ**. `public/data/tango_n3_sample.json` chứa 12 từ, 2 Chapter, 4 Unit để minh họa định dạng nhập kho; đây không phải toàn bộ dữ liệu mặc định. Bộ tùy chỉnh ít từ vẫn được giữ khi tải lại trang.
 
-Hai nguồn tham khảo cấu trúc: [JTest](https://jtest.net/tu-vung-n3), [VNJPCLUB](https://www.vnjpclub.com/tango-n3-2000/). Không có dữ liệu hoặc audio được cào tự động từ hai trang trong bản này.
+Các trường audio có thể để rỗng để dùng giọng Nhật trên thiết bị. Xem dữ liệu trong JSON để biết nội dung đang được phân phối cùng bản build.
 
 ## Cách học và phím tắt
 
@@ -28,7 +28,8 @@ Nghĩa tiếng Việt mặc định ẩn khi nghe; có tùy chọn gợi ý. Đ�
 - Nút **Tôi đã thuộc mục này** cho phép đánh dấu thủ công; khi đánh dấu sẽ đưa mục khỏi danh sách sai. Có thể bỏ đánh dấu lại.
 - Từ vựng và câu ví dụ của cùng một từ có tiến độ riêng.
 - Danh sách ôn của một lượt học được giữ cố định. Một mục vừa sửa đúng không làm các mục còn lại bị nhảy hoặc mất khỏi lượt đang học.
-- Đổi Chapter, Unit, chế độ hoặc bộ lọc sẽ kết thúc lượt đang mở; kết quả đã chấm vẫn được giữ.
+- Đổi Chapter, Unit hoặc chế độ chuyển sang phiên tương ứng; quay lại có thể tiếp tục hàng đợi, vị trí và đáp án đã lưu. Hai chế độ lưu phiên riêng.
+- Chọn bộ lọc và bấm **Bắt đầu học** để tạo lượt mới. Kết quả đã chấm vẫn được giữ.
 
 Các khóa localStorage:
 
@@ -36,8 +37,11 @@ Các khóa localStorage:
 | --- | --- |
 | `vuyanh-tango-n3-progress-v1` | Số lượt làm/đúng, chuỗi đúng, cờ đang sai, đã thuộc và thời điểm học, theo `<wordId>:word` hoặc `<wordId>:example` |
 | `vuyanh-tango-n3-custom-data-v1` | Kho Chapter/Unit nhập từ JSON |
+| `jlptn3:v2:tango:<chapterId>:<unitId>:<mode>` | ID hàng đợi, vị trí, đáp án nhập, kết quả và số câu đúng trong phiên |
+| `jlptn3:v2:tango-location` | Chapter/Unit/chế độ mở gần nhất |
+| `jlptn3:v2:study` | Phiên tiếp tục học, kết quả ôn tập chung và hoạt động theo ngày |
 
-Không đồng bộ giữa trình duyệt, thiết bị hay tên miền. Nếu bộ nhớ bị chặn hoặc đầy, trang báo rõ không lưu được. Nếu tiến độ cũ không đọc được, phiên học không ghi đè dữ liệu gốc. Câu chưa bấm kiểm tra và lượt học đang mở không được khôi phục sau tải lại trang.
+Không đồng bộ giữa trình duyệt, thiết bị hay tên miền. Nếu bộ nhớ bị chặn hoặc đầy, trang báo rõ không lưu được. Nếu tiến độ hoặc phiên cũ không đọc được, dữ liệu gốc không bị ghi đè. Đáp án chưa bấm kiểm tra và lượt học đang mở được khôi phục sau tải lại trang khi lưu trữ hoạt động bình thường và ID vẫn có trong kho hiện tại. Trang chủ có nút **Tiếp tục học** dẫn về phiên đã lưu.
 
 ## JSON và cách thêm nội dung
 

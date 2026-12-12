@@ -9,6 +9,8 @@ import { formatTime } from "@/lib/utils";
 import { QuestionCard } from "@/components/QuestionCard";
 import { PassageViewer } from "@/components/PassageViewer";
 import { ExamNavigator } from "@/components/ExamNavigator";
+import { useStudySession } from '@/components/useStudy';
+import { recordStudyItem, saveStudySession } from '@/lib/study';
 import {
   Clock,
   ArrowLeft,
@@ -71,6 +73,8 @@ function PracticeContent() {
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showMobileNavigator, setShowMobileNavigator] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const session = { id:'exam:'+attemptId, topic:'Luyện đề', title:exam?.title || examId, mode, href:`/practice/${examId}?mode=${mode}`, position:Math.max(0,exam?.questions.findIndex(q=>q.id===currentQuestionId) || 0), total:exam?.questions.length || 0, finished:isSubmitting };
+  useStudySession(session, !!attemptId && !!exam && !loading);
 
   // Load Exam and Attempt
   useEffect(() => {
@@ -142,7 +146,7 @@ function PracticeContent() {
 
   // Auto-save attempt whenever state changes
   useEffect(() => {
-    if (!attemptId || !exam) return;
+    if (!attemptId || !exam || isSubmitting) return;
 
     const attempt: ExamAttempt = {
       attemptId,
@@ -170,6 +174,7 @@ function PracticeContent() {
     checkedQuestionIds,
     flaggedQuestionIds,
     currentQuestionId,
+    isSubmitting,
   ]);
 
   // Submit Handler
@@ -193,6 +198,8 @@ function PracticeContent() {
     };
 
     saveAttempt(completedAttempt);
+    saveStudySession({...session,finished:true});
+    for (const q of exam.questions) recordStudyItem({id:`exam:${exam.id}:${q.id}`,topic:'Câu hỏi sai',lessonId:exam.id,label:`${exam.title} · ${q.id}`,href:'/review#exam-review',correct:answers[q.id]===q.correctOptionId});
     router.push(`/results/${attemptId}`);
   }, [
     exam,
