@@ -1,6 +1,6 @@
 "use client";
 import StudyOverview from "@/components/StudyOverview";
-import { recordStudyItem } from '@/lib/study';
+import { readStudy, needsReview, recordStudyItem } from '@/lib/study';
 
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
@@ -27,7 +27,7 @@ interface ReviewItem {
   question: ExamQuestion;
   examTitle: string;
   examId: string;
-  sourceType: "wrong" | "flagged";
+  sourceType: "wrong" | "flagged" | "due";
   userAnswer?: string;
 }
 
@@ -60,42 +60,42 @@ export default function ReviewPage() {
 
         const itemsMap: Record<string, ReviewItem> = {};
 
-        // Find wrong answers in attempts
-        attempts.forEach((att) => {
-          const exam = examMap[att.examId];
-          if (!exam) return;
-
-          exam.questions.forEach((q) => {
-            const userAns = att.answers[q.id];
-            const isFlagged = Array.isArray(att.flaggedQuestionIds) && att.flaggedQuestionIds.includes(q.id);
-            const isBookmarked = bookmarks.has(q.id);
-
-            if (userAns && userAns !== q.correctOptionId) {
-              itemsMap[q.id] = {
-                question: q,
-                examTitle: exam.title,
-                examId: exam.id,
-                sourceType: "wrong",
-                userAnswer: userAns,
-              };
-            } else if (isFlagged || isBookmarked) {
-              if (!itemsMap[q.id]) {
-                itemsMap[q.id] = {
-                  question: q,
-                  examTitle: exam.title,
-                  examId: exam.id,
-                  sourceType: "flagged",
-                  userAnswer: userAns,
-                };
-              }
-            }
-          });
-        });
-
+        const study=readStudy();
+        const latest=new Set<string>();
+        for (const att of attempts.filter(a=>a.status==='completed').sort((a,b)=>
+          (b.submittedAt||b.startedAt).localeCompare(a.submittedAt||a.startedAt))) {
+          const exam=examMap[att.examId];
+          if (!exam) continue;
+          for (const q of exam.questions) {
+            const key='exam:'+exam.id+':'+q.id;
+            if(latest.has(key))continue;
+            const userAnswer=att.answers[q.id];
+            const pinned=att.flaggedQuestionIds?.includes(q.id)||bookmarks.has(q.id);
+            const result=study.items[key];
+            if(!userAnswer&&!pinned&&!result)continue;
+            latest.add(key);
+            const due=result ? needsReview(result) : userAnswer&&userAnswer!==q.correctOptionId;
+            if(!pinned&&!due&&window.location.hash!=='#'+key) continue;
+            itemsMap[key]={question:q,examTitle:exam.title,examId:exam.id,userAnswer,
+              sourceType:due||!pinned?(result?.correct?'due':'wrong'):'flagged'};
+          }
+        }
         setReviewItems(Object.values(itemsMap));
       })
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(()=>{
+    if(loading)return;
+    const seek=()=>{
+      if(!window.location.hash.startsWith('#exam'))return;
+      setSelectedSection('all');
+      requestAnimationFrame(()=>document.getElementById(window.location.hash.slice(1).replace(/%3A/gi,":"))?.scrollIntoView());
+    };
+    seek();
+    window.addEventListener('hashchange',seek);
+    return ()=>window.removeEventListener('hashchange',seek);
+  },[loading]);
 
   // Filter items
   const filteredItems = useMemo(() => {
@@ -114,9 +114,10 @@ export default function ReviewPage() {
     }));
   };
 
-  const handleSelectDrillOption = (qId: string, optId: string) => {
-    const item=reviewItems.find(item=>item.question.id===qId);
-    if(item) recordStudyItem({id:`exam:${item.examId}:${qId}`,topic:'Câu hỏi sai',lessonId:item.examId,label:`${item.examTitle} · ${qId}`,href:'/review#exam-review',correct:optId===item.question.correctOptionId});
+  const handleSelectDrillOption = (item:ReviewItem, optId:string) => {
+    const qId='exam:'+item.examId+':'+item.question.id;
+    recordStudyItem({id:qId,topic:'Câu hỏi đề thi',lessonId:item.examId,label:item.examTitle+' · Câu '+item.question.number,
+      href:'/review#'+encodeURIComponent(qId),correct:optId===item.question.correctOptionId});
     setDrillAnswers((prev) => ({
       ...prev,
       [qId]: optId,
@@ -128,9 +129,9 @@ export default function ReviewPage() {
     }));
   };
 
-  const handleRemoveBookmark = (qId: string) => {
-    toggleBookmarkQuestion(qId);
-    setReviewItems((prev) => prev.filter((item) => item.question.id !== qId));
+  const handleRemoveBookmark = (item:ReviewItem) => {
+    if(getBookmarkedQuestions().includes(item.question.id)) toggleBookmarkQuestion(item.question.id);
+    setReviewItems(prev=>prev.filter(i=>i!==item));
   };
 
   return (
@@ -138,18 +139,8 @@ export default function ReviewPage() {
       <h1>Ôn tập</h1>
       <StudyOverview variant="review" /><div id="exam-review" className="scroll-mt-8" />
 
-      {/* Header */}
-      <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F5E9] border border-[#A5D6A7] text-[#1B5E20] text-xs font-semibold">
-          <RotateCcw className="w-3.5 h-3.5 text-[#2E7D32]" />
-          <span>Sổ tay ôn tập câu sai & câu ghim • Cùng VuyAnh 🌸</span>
-        </div>
-        <h2 className="text-2xl font-bold text-[#1B5E20]">Luyện lại câu sai và đã ghim từ đề thi</h2>
-        <p className="text-sm text-slate-600 max-w-2xl">
-          Tập trung rèn luyện các câu hỏi bạn từng trả lời chưa chính xác để khắc phục triệt để lỗ hổng kiến thức trước kỳ thi.
-        </p>
-      </div>
-
+      {(loading||reviewItems.length>0)&&<>
+      <h2>Ôn câu hỏi đề thi và câu đã ghim</h2>
       {/* Filter Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
@@ -161,10 +152,10 @@ export default function ReviewPage() {
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setSelectedSection(tab.id)}
+              onClick={() => setSelectedSection(tab.id)} aria-pressed={selectedSection===tab.id}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                 selectedSection === tab.id
-                  ? "bg-indigo-600 text-white shadow-sm"
+                  ? "bg-emerald-800 text-white shadow-sm"
                   : "bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/60"
               }`}
             >
@@ -182,42 +173,28 @@ export default function ReviewPage() {
       {loading ? (
         <div className="py-20 text-center text-slate-400 text-sm">Đang tải danh sách câu hỏi...</div>
       ) : filteredItems.length === 0 ? (
-        <div className="py-16 text-center bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
-          <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-          <h3 className="text-lg font-bold text-slate-900">Không có câu hỏi nào cần ôn tập!</h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Tuyệt vời! Bạn chưa có câu sai nào trong danh sách hoặc đã giải đúng toàn bộ các câu hỏi.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/exams"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
-            >
-              <BookOpen className="w-4 h-4" />
-              Luyện thêm đề mới
-            </Link>
-          </div>
-        </div>
+        <p className="text-sm text-slate-600">Không có câu hỏi đề thi thuộc nhóm này.</p>
       ) : (
         <div className="space-y-6">
-          {filteredItems.map((item, index) => {
+          {filteredItems.map(item => {
             const { question, examTitle, sourceType } = item;
-            const isRevealed = Boolean(revealedIds[question.id]);
-            const selectedOpt = drillAnswers[question.id];
+            const key='exam:'+item.examId+':'+question.id;
+            const isRevealed = Boolean(revealedIds[key]);
+            const selectedOpt = drillAnswers[key];
 
             return (
               <div
-                key={question.id}
+                key={key} id={key}
                 className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6"
               >
                 {/* Meta header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-slate-900 text-base">
-                      Câu #{index + 1}
+                      Câu {question.number}
                     </span>
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                      {question.section}
+                      {question.section==='vocabulary'?'Từ vựng':question.section==='reading'?'Đọc hiểu':'Ngữ pháp'}
                     </span>
                     <span className="text-xs text-slate-400 font-normal hidden sm:inline-block">
                       • {examTitle}
@@ -225,7 +202,7 @@ export default function ReviewPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {sourceType === "wrong" ? (
+                    {selectedOpt===question.correctOptionId?<span className="text-sm text-emerald-800">Đã trả lời đúng</span>:sourceType==='due'?<span className="text-sm">Đến hạn ôn</span>:sourceType === "wrong" ? (
                       <span className="flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
                         <XCircle className="w-3.5 h-3.5" />
                         Từng làm sai
@@ -238,9 +215,9 @@ export default function ReviewPage() {
                     )}
 
                     <button
-                      onClick={() => handleRemoveBookmark(question.id)}
+                      onClick={() => handleRemoveBookmark(item)}
                       className="p-1.5 text-slate-300 hover:text-rose-600 rounded-lg hover:bg-slate-50 transition-colors"
-                      title="Xóa khỏi danh sách ôn tập"
+                      title="Ẩn khỏi lượt này và bỏ ghim nếu có"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -278,7 +255,7 @@ export default function ReviewPage() {
                         <button
                           key={opt.id}
                           type="button"
-                          onClick={() => handleSelectDrillOption(question.id, opt.id)}
+                          onClick={() => handleSelectDrillOption(item, opt.id)}
                           className={`p-3.5 rounded-xl border text-left text-sm flex items-center gap-3 transition-all ${style}`}
                         >
                           <span className="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold flex items-center justify-center shrink-0">
@@ -294,7 +271,7 @@ export default function ReviewPage() {
                 {/* Toggle show/hide explanation */}
                 <div className="pt-2">
                   <button
-                    onClick={() => toggleReveal(question.id)}
+                    onClick={() => toggleReveal(key)}
                     className="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
                   >
                     {isRevealed ? (
@@ -327,7 +304,7 @@ export default function ReviewPage() {
           })}
         </div>
       )}
+      </>}
     </div>
   );
 }
-

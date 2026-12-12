@@ -3,7 +3,8 @@ import { useStudySession } from "./useStudy";
 import { recordStudyItem } from "@/lib/study";
 
 import { useEffect, useRef, useState } from "react";
-import { Clock3, Languages, Pause, Play } from "lucide-react";
+import Link from "next/link";
+import { Clock3, ArrowLeft, Pause, Play } from "lucide-react";
 import { translationLessons } from "@/lib/translation-lessons";
 import TranslationLessonImporter from "@/components/TranslationLessonImporter";
 import { CUSTOM_LESSONS_KEY, parseLessonImport, readCustomLessons, type CustomTranslationLesson } from "@/lib/translation-import";
@@ -59,9 +60,9 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
       setBusy(false);
     }
   }
-  return <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" aria-labelledby={`sentence-title-${index}`}>
+  return <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby={`sentence-title-${index}`}>
     <div className="flex items-center justify-between gap-4"><h3 id={`sentence-title-${index}`} className="font-bold text-emerald-900">Câu {index + 1} <span className="font-normal text-slate-500">/ {lesson.sentences.length}</span></h3><span className="text-sm font-semibold text-emerald-800">{work.grade ? `${gradeTotal(work.grade)}/10 điểm` : work.revealed ? "Đã xem mẫu · Chưa chấm" : "Chưa chấm"}</span></div>
-    <div lang={toJapanese ? "vi" : "ja"} className={`mt-4 rounded-xl bg-emerald-50 p-4 text-lg leading-[2.4] text-slate-800 ${toJapanese ? "" : "font-japanese"}`}>
+    <div lang={toJapanese ? "vi" : "ja"} className={`mt-2 rounded-xl bg-emerald-50 p-3 text-lg leading-relaxed text-slate-800 ${toJapanese ? "" : "font-japanese"}`}>
       {toJapanese ? lesson.translation[index] : <JapaneseSentence text={lesson.sentences[index]} furigana={furigana} />}
     </div>
     <label htmlFor={`sentence-input-${index}`} className="mb-2 mt-4 block text-sm font-semibold text-slate-700">Bản dịch {toJapanese ? "tiếng Nhật" : "tiếng Việt"} của bạn</label>
@@ -159,42 +160,35 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
   }, [running]);
 
   const [focusedSentence,setFocusedSentence] = useState(0);
-  useEffect(()=>{const q=new URLSearchParams(window.location.search);const n=Number(q.get('sentence'));if(Number.isInteger(n)&&n>=0&&n<lesson.sentences.length){setFocusedSentence(n);if(q.has('sentence'))setTimeout(()=>document.getElementById('sentence-input-'+n)?.focus(),0);}},[lesson.id]);
-  useStudySession({id:'translation:'+lesson.id+':'+direction,topic:'Luyện dịch',title:lesson.title,mode:direction,href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+focusedSentence,position:focusedSentence,total:rows.length,finished:rows.length>0 && rows.every(row=>!!row.grade)},ready);
+  useEffect(()=>{const q=new URLSearchParams(window.location.search);const n=Number(q.get('sentence'));if(q.get("lesson")===lesson.id&&q.get("direction")===direction&&Number.isInteger(n)&&n>=0&&n<lesson.sentences.length){setFocusedSentence(n);if(q.has('sentence'))setTimeout(()=>document.getElementById('sentence-input-'+n)?.focus(),0);}},[lesson.id]);
+  const touch=useStudySession({id:'translation:'+lesson.id+':'+direction,topic:'Luyện dịch',title:lesson.title,mode:direction,href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+focusedSentence,position:focusedSentence,total:rows.length,finished:rows.length>0 && rows.every(row=>!!row.grade)},ready);
   const seconds = Math.floor(elapsed / 1000);
   const time = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
   return <>
-    <section className="flex flex-col justify-between gap-5 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:flex-row sm:items-center sm:p-6">
-      <div>
-        <p className="mb-2 text-sm font-semibold text-emerald-800">JLPT {lesson.level} · {lesson.topic} · {lesson.sentences.length} câu</p>
-        <h2 className="text-2xl font-bold tracking-tight text-emerald-950">{lesson.title}</h2>
-        <p lang="ja" className="mt-2 font-japanese text-slate-600">{lesson.japaneseTitle}</p>
-      </div>
-      <div className="shrink-0 rounded-xl border border-emerald-200 bg-white p-4">
-        <div className="flex items-center justify-between gap-6 text-sm text-slate-600"><span className="flex items-center gap-2"><Clock3 size={16} aria-hidden="true" /> Thời gian dịch</span><span>{running ? "Đang chạy" : "Tạm dừng"}</span></div>
-        <div className="mt-2 flex items-center justify-between gap-4">
-          <span role="timer" aria-label={`Thời gian dịch ${Math.floor(seconds / 60)} phút ${seconds % 60} giây`} className="font-mono text-3xl font-semibold tabular-nums text-emerald-950">{time}</span>
-          <button className={button} disabled={!ready} onClick={running ? pause : start}>{running ? <Pause size={16} /> : <Play size={16} />}{running ? "Tạm dừng" : "Bắt đầu"}</button>
-        </div>
-        <button className="mt-2 text-sm text-slate-600 underline underline-offset-4" disabled={!ready} onClick={() => { pause(); setElapsed(0); }}>Đặt lại thời gian</button>
-      </div>
-    </section>
-
+    <div className="flex items-center justify-between flex-wrap gap-2 text-sm">
+      <span className="inline-flex items-center gap-2"><Clock3 size={16}/><span role="timer" aria-label="Thời gian dịch">{time}</span></span>
+      <button className="study-back" disabled={!ready} onClick={running?pause:()=>{touch();start()}}>
+        {running?<Pause/>:<Play/>}{running?"Tạm dừng":"Bấm giờ"}
+      </button>
+      <button className="text-slate-600 underline" disabled={!ready} onClick={()=>{pause();setElapsed(0)}}>Đặt lại giờ</button>
+    </div>
     <section id="translation-hints" hidden={!hints} className={`${hints ? "grid" : "hidden"} gap-6 md:grid-cols-2`}>
       <div className="rounded-2xl border border-emerald-100 bg-white p-5 sm:p-6"><h3 className="mb-4 text-lg font-bold text-emerald-950">Từ vựng gợi ý</h3><div className="grid gap-3 sm:grid-cols-2">{lesson.vocabulary.map(([word, reading, meaning]) => <div key={word} className="rounded-xl bg-emerald-50/70 p-4"><p lang="ja" className="font-japanese text-xl font-semibold text-emerald-950">{word}</p><p lang="ja" className="mt-1 text-sm text-emerald-700">{reading}</p><p className="mt-2 text-sm leading-relaxed text-slate-700">{meaning}</p></div>)}</div></div>
       <div className="rounded-2xl border border-emerald-100 bg-white p-5 sm:p-6"><h3 className="mb-4 text-lg font-bold text-emerald-950">Ngữ pháp trọng tâm</h3><div className="space-y-3">{lesson.grammar.map(([pattern, usage]) => <div key={pattern} className="rounded-xl border border-slate-200 p-4"><p lang="ja" className="font-japanese text-lg font-semibold text-emerald-900">{pattern}</p><p className="mt-1 text-sm leading-relaxed text-slate-600">{usage}</p></div>)}</div></div>
     </section>
 
-    <section className="space-y-4" aria-label="Dịch từng câu">
-      <div className="rounded-xl border border-emerald-200 bg-white p-4">
-        <p className="font-semibold text-emerald-950">{rows.filter((row) => row.grade).length}/{rows.length} câu đã chấm{rows.some((row) => row.grade) && ` · Điểm trung bình: ${(rows.reduce((sum, row) => sum + (row.grade ? gradeTotal(row.grade) : 0), 0) / rows.filter((row) => row.grade).length).toFixed(1)}/10`}</p>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Nhập và chấm từng câu từ trên xuống. AI đánh giá đúng ý (6 điểm), ngữ pháp (2 điểm), độ tự nhiên (2 điểm); chấp nhận cách dịch khác đáp án. Điểm AI mang tính tham khảo.</p>
-        <p role="status" className="mt-2 text-sm text-slate-500">{!ready ? "Đang tải bản nháp…" : storageError ? "Không lưu được trên trình duyệt này. Hãy sao chép bản dịch trước khi rời trang." : "Tự lưu câu trả lời, điểm và thời gian riêng cho mỗi chiều dịch."}</p>
-      </div>
+    <section className="space-y-2" aria-label="Dịch từng câu">
+      <details className="text-sm text-slate-700">
+        <summary>{rows.filter(row=>row.grade).length}/{rows.length} câu đã chấm
+          {rows.some(row=>row.grade) && ' · Trung bình '+(rows.reduce((sum,row)=>sum+(row.grade?gradeTotal(row.grade):0),0)/rows.filter(row=>row.grade).length).toFixed(1)+'/10'} · Cách chấm</summary>
+        <p className="mt-2">AI chấm theo ý nghĩa (6 điểm), ngữ pháp (2 điểm) và độ tự nhiên (2 điểm). Điểm chỉ mang tính tham khảo. Bản nháp tự lưu theo từng chiều dịch.</p>
+        <p lang="ja" className="mt-2">{lesson.japaneseTitle}</p>
+      </details>
+      {storageError && <p role="alert">Không lưu được trên trình duyệt này. Hãy sao chép bản dịch trước khi rời trang.</p>}
       {legacyDraft && <details className="rounded-xl border border-amber-200 bg-amber-50 p-4"><summary className="cursor-pointer font-semibold text-amber-900">Bản nháp cả bài từ phiên bản trước (Nhật → Việt)</summary><p className="mt-3 whitespace-pre-wrap leading-7">{legacyDraft}</p><p className="mt-2 text-sm text-slate-600">Bạn có thể sao chép từng câu sang các ô bên dưới. Bản gốc vẫn được giữ nguyên.</p></details>}
       {lesson.sentences.map((_, index) => <SentenceCard key={index} index={index} lesson={lesson} direction={direction} furigana={furigana} work={rows[index]} ready={ready}
-        onStart={start} onPause={pause} update={(work) => {setFocusedSentence(index); if(work.grade && work.grade!==rows[index].grade)recordStudyItem({id:'translation:'+lesson.id+':'+direction+':'+index,topic:'Luyện dịch',lessonId:'translation:'+lesson.id,label:lesson.title+' · Câu '+(index+1),href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+index,correct:gradeTotal(work.grade)>=8});setRows((current) => current.map((row, position) => position === index ? work : row));}} />)}
+        onStart={start} onPause={pause} update={(work) => {touch();setFocusedSentence(index); if(work.grade && work.grade!==rows[index].grade)recordStudyItem({id:'translation:'+lesson.id+':'+direction+':'+index,topic:'Luyện dịch',lessonId:'translation:'+lesson.id,label:lesson.title+' · Câu '+(index+1),href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+index,correct:gradeTotal(work.grade)>=8});setRows((current) => current.map((row, position) => position === index ? work : row));}} />)}
     </section>
 
     <details className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-7">
@@ -223,7 +217,7 @@ export default function TranslationPractice() {
   const [topic, setTopic] = useState("Tất cả");
   const [lessonId, setLessonId] = useState(translationLessons[0].id);
   const [furigana, setFurigana] = useState(false);
-  const [hints, setHints] = useState(true);
+  const [hints, setHints] = useState(false);
   useEffect(()=>{const q=new URLSearchParams(window.location.search);if(q.get('lesson'))setLessonId(q.get('lesson')!);if(q.get('direction')==='ja-vi'||q.get('direction')==='vi-ja')setDirection(q.get('direction') as TranslationDirection);},[]);
   const filtered = lessons.filter((lesson) => topic === "Tất cả" || lesson.topic === topic);
   const lesson = filtered.find((item) => item.id === lessonId) || filtered[0];
@@ -242,20 +236,27 @@ export default function TranslationPractice() {
     setLessonId(validated[0].id);
   }
 
-  return <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-    <header className="max-w-3xl space-y-3"><p className="flex items-center gap-2 text-sm font-semibold text-emerald-700"><Languages size={18} /> GÓC LUYỆN DỊCH · JLPT N3</p><h1 className="text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Luyện dịch hai chiều, tiến bộ từng câu.</h1><p className="text-base leading-7 text-slate-600">Chọn Việt → Nhật hoặc Nhật → Việt. Viết từng câu, so sánh với mẫu và nhận điểm cùng nhận xét ngay bên dưới.</p></header>
+  return <div className="study-page lesson-page space-y-2">
+    <header className="flex flex-wrap items-center gap-4"><Link href="/learn" className="study-back"><ArrowLeft/>Học bài</Link><h1>Luyện dịch</h1></header>
     <div className="flex flex-wrap gap-2" aria-label="Chiều dịch">
       <button className={direction === "vi-ja" ? primaryButton : button} aria-pressed={direction === "vi-ja"} onClick={() => setDirection("vi-ja")}>Việt → Nhật</button>
       <button className={direction === "ja-vi" ? primaryButton : button} aria-pressed={direction === "ja-vi"} onClick={() => setDirection("ja-vi")}>Nhật → Việt</button>
     </div>
-    <section aria-label="Chọn bài học" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-      <div aria-label="Chủ đề" className="flex flex-wrap gap-2">{topics.map((item) => <button key={item} aria-pressed={topic === item} className={topic === item ? primaryButton : button} onClick={() => { setTopic(item); const first = lessons.find((entry) => item === "Tất cả" || entry.topic === item); if (first) setLessonId(first.id); }}>{item}</button>)}</div>
-      <div className="flex flex-col gap-4 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 sm:max-w-md sm:flex-1"><label htmlFor="lesson-select" className="mb-2 block text-sm font-semibold text-slate-600">Danh sách bài đọc · {filtered.length} bài</label><select id="lesson-select" value={lesson.id} onChange={(event) => setLessonId(event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-800 focus:outline-emerald-700">{filtered.map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {item.title}</option>)}</select></div>
-        <div className="flex flex-wrap gap-2"><button className={button} aria-pressed={furigana} onClick={() => setFurigana(!furigana)}>{furigana ? "Tắt Furigana" : "Bật Furigana"}</button><button className={button} aria-expanded={hints} aria-controls="translation-hints" onClick={() => setHints(!hints)}>{hints ? "Ẩn gợi ý" : "Hiện gợi ý"}</button></div>
-      </div>
+    <section className="grid sm:grid-cols-2 gap-2" aria-label="Chọn bài học">
+      <select className="study-select" aria-label="Chủ đề" value={topic} onChange={e=>{
+        setTopic(e.target.value);
+        setLessonId(lessons.find(l=>e.target.value==="Tất cả"||l.topic===e.target.value)!.id);
+      }}>{topics.map(t=><option key={t} value={t}>{t==='Tất cả'?'Tất cả chủ đề':t}</option>)}</select>
+      <select className="study-select" aria-label="Danh sách bài đọc" id="lesson-select" value={lesson.id} onChange={e=>setLessonId(e.target.value)}>
+        {filtered.map((l,i)=><option value={l.id} key={l.id}>{i+1}. {l.title}</option>)}
+      </select>
     </section>
+    <div className="flex gap-5 text-sm">
+      <button className="study-back" aria-pressed={furigana} onClick={()=>setFurigana(!furigana)}>{furigana?"Tắt":"Bật"} Furigana</button>
+      <button className="study-back" aria-expanded={hints} aria-controls="translation-hints" onClick={()=>setHints(!hints)}>{hints?"Ẩn":"Hiện"} gợi ý</button>
+    </div>
+    <LessonWorksheet key={lesson.id+direction} lesson={lesson} direction={direction} furigana={furigana} hints={hints}
+      hasNext={filtered.length>1} next={()=>{setLessonId(filtered[(filtered.indexOf(lesson)+1)%filtered.length].id);window.scrollTo(0,0)}}/>
     <TranslationLessonImporter existingIds={lessons.map((item) => item.id)} customLessons={customLessons} ready={importsReady} storageWarning={storageWarning} onImport={importLessons} />
-    <LessonWorksheet key={`${lesson.id}:${direction}`} lesson={lesson} direction={direction} furigana={furigana} hints={hints} hasNext={filtered.length > 1} next={() => setLessonId(filtered[(filtered.findIndex((item) => item.id === lesson.id) + 1) % filtered.length].id)} />
-  </main>;
+  </div>;
 }

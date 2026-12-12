@@ -60,9 +60,9 @@ export function getAttempt(attemptId: string): ExamAttempt | null {
   return attempts.find((a) => a.attemptId === attemptId) || null;
 }
 
-export function getActiveAttempt(examId: string): ExamAttempt | null {
+export function getActiveAttempt(examId: string, mode?: ExamAttempt["mode"]): ExamAttempt | null {
   const attempts = getAllAttempts();
-  return attempts.find((a) => a.examId === examId && a.status === "in_progress") || null;
+  return attempts.find((a) => a.examId === examId && a.status === "in_progress" && (!mode || a.mode === mode)) || null;
 }
 
 export function saveAttempt(attempt: ExamAttempt): void {

@@ -10,7 +10,7 @@ import { QuestionCard } from "@/components/QuestionCard";
 import { PassageViewer } from "@/components/PassageViewer";
 import { ExamNavigator } from "@/components/ExamNavigator";
 import { useStudySession } from '@/components/useStudy';
-import { recordStudyItem, saveStudySession } from '@/lib/study';
+import { recordStudyItems, saveStudySession } from '@/lib/study';
 import {
   Clock,
   ArrowLeft,
@@ -74,7 +74,7 @@ function PracticeContent() {
   const [showMobileNavigator, setShowMobileNavigator] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const session = { id:'exam:'+attemptId, topic:'Luyện đề', title:exam?.title || examId, mode, href:`/practice/${examId}?mode=${mode}`, position:Math.max(0,exam?.questions.findIndex(q=>q.id===currentQuestionId) || 0), total:exam?.questions.length || 0, finished:isSubmitting };
-  useStudySession(session, !!attemptId && !!exam && !loading);
+  const touch = useStudySession(session, !!attemptId && !!exam && !loading);
 
   // Load Exam and Attempt
   useEffect(() => {
@@ -89,7 +89,7 @@ function PracticeContent() {
         setExam(data);
 
         // Check if an in_progress attempt already exists in localStorage
-        const active = getActiveAttempt(examId);
+        const active = getActiveAttempt(examId, initialMode);
         if (active && active.mode === initialMode) {
           setAttemptId(active.attemptId);
           setMode(active.mode);
@@ -199,7 +199,11 @@ function PracticeContent() {
 
     saveAttempt(completedAttempt);
     saveStudySession({...session,finished:true});
-    for (const q of exam.questions) recordStudyItem({id:`exam:${exam.id}:${q.id}`,topic:'Câu hỏi sai',lessonId:exam.id,label:`${exam.title} · ${q.id}`,href:'/review#exam-review',correct:answers[q.id]===q.correctOptionId});
+    recordStudyItems(exam.questions.filter(q=>answers[q.id]).map(q => ({
+      id:'exam:'+exam.id+':'+q.id,topic:'Câu hỏi đề thi',lessonId:exam.id,
+      label:exam.title+' · Câu '+q.number,href:'/review#'+encodeURIComponent('exam:'+exam.id+':'+q.id),
+      correct:answers[q.id]===q.correctOptionId
+    })));
     router.push(`/results/${attemptId}`);
   }, [
     exam,
@@ -264,6 +268,7 @@ function PracticeContent() {
   // Options & Navigation Handlers
   const handleSelectOption = (optionId: string) => {
     if (!currentQuestion) return;
+    touch();
     setAnswers((prev) => ({
       ...prev,
       [currentQuestion.id]: optionId,
@@ -279,6 +284,7 @@ function PracticeContent() {
 
   const handleToggleFlag = () => {
     if (!currentQuestion) return;
+    touch();
     setFlaggedQuestionIds((prev) =>
       prev.includes(currentQuestion.id)
         ? prev.filter((id) => id !== currentQuestion.id)
@@ -391,6 +397,7 @@ function PracticeContent() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
+      {exam.status==='draft'&&<div role="note" className="text-center bg-amber-50 p-2 text-sm text-amber-900">Đề chưa kiểm duyệt · Điểm và lời giải chỉ mang tính tham khảo.</div>}
       {/* Sticky Test Header Bar */}
       <div className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">

@@ -1,60 +1,458 @@
-"use client";
+'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  BookOpen,
+  Search,
+  Layers,
+  Headphones,
+  ListChecks,
+  PenLine,
+} from 'lucide-react';
 import OnomatopoeiaList from './OnomatopoeiaList';
 import OnomatopoeiaPractice from './OnomatopoeiaPractice';
 import OnomatopoeiaFlashcards from './OnomatopoeiaFlashcards';
 import { useStudyData } from './useStudy';
-import { lessonStatus, recordLesson, needsReview, MASTERY_THRESHOLD } from '@/lib/study';
-import { makeActivities, type OnomatopoeiaBook, type PracticeMode } from '@/lib/onomatopoeia';
-const modes = [{id:'list',label:'Danh sách'},{id:'flashcards',label:'Flashcard'},{id:'quiz',label:'Trắc nghiệm'},{id:'dictation',label:'Chép chính tả'},{id:'exercise',label:'Bài tập'}] as const;
-type Mode = typeof modes[number]['id'];
-type Data = OnomatopoeiaBook & { lockedCount?: number };
-export default function OnomatopoeiaStudy({ data }: {data: Data}) {
-  const [section,setSection] = useState<string|null>(null);
-  const [mode,setMode] = useState<Mode|null>(null);
-  const [guided,setGuided] = useState(false);
-  const [reviewOnly,setReviewOnly] = useState(false);
-  const [reviewIds,setReviewIds] = useState<string[]>([]);
-  const [legacy,setLegacy] = useState<string[]>([]);
-  const [ready,setReady] = useState(false);
+import {
+  lessonStatus,
+  recordLesson,
+  needsReview,
+  MASTERY_THRESHOLD,
+  resumable,
+  readStudy,
+} from '@/lib/study';
+import { makeActivities, type OnomatopoeiaBook } from '@/lib/onomatopoeia';
+
+const modes = [
+  { id: 'list', label: 'Danh sách', icon: BookOpen },
+  { id: 'flashcards', label: 'Flashcard', icon: Layers },
+  { id: 'quiz', label: 'Trắc nghiệm', icon: ListChecks },
+  { id: 'dictation', label: 'Chép chính tả', icon: Headphones },
+  { id: 'exercise', label: 'Bài tập', icon: PenLine },
+] as const;
+type Mode = (typeof modes)[number]['id'];
+const normalize = (s: string) =>
+  s
+    .trim()
+    .toLowerCase()
+    .normalize('NFKC')
+    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+const chapters = [
+  'Cảm xúc và thể trạng',
+  'Hành động và thái độ',
+  'Âm thanh và trạng thái',
+  'Kiến thức bổ sung',
+];
+const base = '/learn/onomatopoeia';
+type Route = {
+  section: string;
+  mode: Mode | null;
+  guided: boolean;
+  review: boolean;
+  target: string;
+  reviewIds: string[];
+};
+const initial: Route = { section: '', mode: null, guided: false, review: false, target: '', reviewIds: [] };
+
+export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) {
   const study = useStudyData();
-  useEffect(()=>{
-    try { const saved=JSON.parse(localStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons')||'[]'); if(Array.isArray(saved))setLegacy(saved.filter(x=>typeof x==='string')); } catch {}
-    const load=()=>{const q=new URLSearchParams(window.location.search);const id=q.get('lesson');const m=q.get('mode'); setSection(data.sections.some(s=>s.id===id)?id:null);setMode(modes.some(x=>x.id===m)?m as Mode:null);setGuided(q.get('guided')==='1');setReviewOnly(q.get('review')==='1');};
-    load();setReady(true);window.addEventListener('popstate',load);return()=>window.removeEventListener('popstate',load);
-  },[data.sections]);
-  useEffect(()=>{
-    if(!study.ready || !reviewOnly || !section)return;
-    let ids=Object.values(study.data.items).filter(i=>i.lessonId==='ono:'+section && needsReview(i)).map(i=>i.id.replace('ono:',''));
-    // Keep an unfinished review queue stable even after some words are corrected.
-    try { const saved=JSON.parse(localStorage.getItem('jlptn3:v2:session:ono:'+section+':'+mode+':review')||'null');if(saved&&!saved.finished&&Array.isArray(saved.queue))ids=saved.queue.map((q:{id:string;entryId?:string})=>q.entryId||q.id); }catch{}
-    setReviewIds(ids);
-  },[section,mode,reviewOnly,study.ready]);
-  function navigate(id:string|null,m:Mode|null=null,g=false,r=false){ setSection(id);setMode(m);setGuided(g);setReviewOnly(r);const q=new URLSearchParams();if(id)q.set('lesson',id);if(m)q.set('mode',m);if(g)q.set('guided','1');if(r)q.set('review','1');window.history.pushState(null,'','/learn/onomatopoeia'+(q.size?'?'+q:'')); }
-  const current=data.sections.find(s=>s.id===section); const number=data.sections.findIndex(s=>s.id===section)+1;
-  const allEntries=data.entries.filter(e=>e.sectionId===section);
-  const entries=reviewOnly?allEntries.filter(e=>reviewIds.includes(e.id)):allEntries;
-  const lessonId='ono:'+section;
-  const status=lessonStatus(study.data,lessonId,legacy.includes(section||''));
-  const suggested=data.sections.find(s=>lessonStatus(study.data,'ono:'+s.id,legacy.includes(s.id))!=='Đã nắm')?.id;
-  const next=data.sections[number];
-  function step(){if(mode==='list'){recordLesson(lessonId);navigate(section,'flashcards',true);}else if(mode==='flashcards')navigate(section,'quiz',true);else navigate(section,'flashcards',true,true);}
-  if(!ready)return <div className="study-page" role="status">Đang tải bài học…</div>;
-  return <div className="study-page space-y-5">
-    <nav aria-label="Đường dẫn" className="flex flex-wrap items-center gap-2 text-sm text-slate-600"><Link href="/learn">Học bài</Link><span>/</span><button onClick={()=>navigate(null)}>Tượng hình – tượng thanh</button>{current&&<><span>/</span><button onClick={()=>navigate(section)}>Bài {number}</button>{mode&&<><span>/</span><span>{modes.find(m=>m.id===mode)?.label}</span></>}</>}</nav>
-    <header><h1>{current?`Bài ${number} · ${current.title}`:'Tượng hình – tượng thanh'}</h1><p className="mt-2 text-slate-600">{current?`${allEntries.length} từ · ${status}`:`Học cách diễn tả âm thanh, chuyển động và cảm xúc. ${data.sections.length} bài · ${data.entries.length} từ.`}</p></header>
-    {!current?<><p className="text-sm text-slate-600">Học theo gợi ý hoặc chọn bất kỳ bài nào. Tiến độ được lưu trên trình duyệt này.</p><ol className="divide-y rounded-2xl border bg-white">{data.sections.map((s,i)=>{const label=lessonStatus(study.data,'ono:'+s.id,legacy.includes(s.id));return <li key={s.id} className={`p-5 flex flex-wrap items-center justify-between gap-4 ${s.id===suggested?'bg-emerald-50':''}`}><div><h2>Bài {i+1} · {s.title}</h2><p className="text-sm mt-1 text-slate-600">{data.entries.filter(e=>e.sectionId===s.id).length} từ · {label}{s.id===suggested?' · Gợi ý học tiếp':''}</p></div><button className="study-secondary" onClick={()=>navigate(s.id)}>Vào bài học</button></li>})}</ol><p className="text-sm text-slate-500">“Đã nắm” cần kiểm tra đủ nội dung và đạt ít nhất {MASTERY_THRESHOLD*100}%. Đây là kết quả hiện tại, không đảm bảo ghi nhớ lâu dài.</p></>:!mode?<>
-      <section className="study-surface space-y-4"><h2>Bắt đầu từ đâu?</h2><p className="text-slate-600">Làm quen từ, ôn flashcard, kiểm tra rồi củng cố phần còn yếu. Bạn có thể bỏ qua bước bất kỳ.</p><div className="flex flex-wrap gap-3"><button className="study-primary" onClick={()=>navigate(section,'list',true)}>Bắt đầu bài học</button><button className="study-secondary" onClick={()=>navigate(section,'quiz')}>Kiểm tra nhanh</button></div></section>
-      <section><h2 className="mb-3">Tự chọn hoạt động</h2><div className="flex flex-wrap gap-3">{modes.map(m=><button key={m.id} className="study-secondary" onClick={()=>navigate(section,m.id)}>{m.label}</button>)}</div></section>
-      <button className="text-emerald-800 underline min-h-11" onClick={()=>navigate(section,'flashcards',false,true)}>Ôn riêng từ cần củng cố</button>
-    </>:<>
-      <nav aria-label="Chế độ học" className="flex gap-2 overflow-x-auto pb-2">{modes.map(m=><button key={m.id} aria-pressed={m.id===mode} className={`${m.id===mode?'study-primary':'study-secondary'} whitespace-nowrap shrink-0`} onClick={()=>navigate(section,m.id,guided,false)}>{m.label}</button>)}</nav>
-      {guided&&<div className="flex flex-wrap items-center justify-between gap-3 text-sm"><span>Học theo hướng dẫn · {reviewOnly?'Củng cố':mode==='list'?'Làm quen':mode==='flashcards'?'Ghi nhớ':'Kiểm tra'}</span><div className="flex gap-3"><button className="underline" onClick={step}>Bỏ qua bước</button><button className="underline" onClick={()=>navigate(section,mode)}>Học tự do</button></div></div>}
-      {reviewOnly&&!entries.length?<p className="study-surface">Không có từ cần ôn trong bài này. Bạn có thể luyện toàn bài bằng thanh chế độ bên trên.</p>:mode==='list'?<OnomatopoeiaList lessonId={lessonId} lessonTitle={`Bài ${number} · ${current.title}`} key={section} data={{...data,entries,sourceTotal:data.entries.length,lockedCount:data.lockedCount||0}}/>:mode==='flashcards'?<OnomatopoeiaFlashcards key={lessonId+':'+reviewOnly} entries={entries} lessonId={lessonId} reviewMode={reviewOnly} lessonTitle={`Bài ${number} · ${current.title}`} onComplete={()=>recordLesson(lessonId)}/>:<OnomatopoeiaPractice key={lessonId+mode+reviewOnly} totalEntries={allEntries.length} activities={makeActivities(data,entries,mode as PracticeMode)} mode={mode as PracticeMode} lessonId={lessonId} reviewMode={reviewOnly} lessonTitle={`Bài ${number} · ${current.title}`} />}
-      {guided&&<button className="study-primary" onClick={step}>{mode==='list'?'Tiếp tục với flashcard':mode==='flashcards'&&!reviewOnly?'Tiếp tục kiểm tra':'Ôn phần còn yếu'}</button>}
-      {next&&<button className="study-secondary ml-2" onClick={()=>navigate(next.id)}>Học bài tiếp theo</button>}
-    </>}
-    {!mode&&<footer className="pt-6 border-t text-sm text-slate-500">Nguồn: {data.sourceUrl?<a href={data.sourceUrl} className="underline">{data.sourceName}</a>:data.sourceName}. <a href="/data/learning/onomatopoeia/book-template.json" download className="underline">Tải mẫu dữ liệu sách</a></footer>}
-  </div>;
+  const [route, setRoute] = useState(initial);
+  const [legacy, setLegacy] = useState<string[]>([]);
+  const [query, setQuery] = useState('');
+  const lessons = useMemo(
+    () =>
+      data.sections.map((s, i) => {
+        const [ja, vi] = s.title.split(' — ');
+        const chapter = /^III[. ]/.test(ja) ? 2 : /^II[. ]/.test(ja) ? 1 : /^I[. ]/.test(ja) ? 0 : 3;
+        const entries = data.entries.filter((e) => e.sectionId === s.id);
+        return {
+          id: s.id,
+          key: 'ono:' + s.id,
+          number: i + 1,
+          chapter,
+          entries,
+          title: (vi?.replace(/^[^ (]+ \(([^)]+)\)$/, '$1') || ja.split(' · ').pop() || s.title).replace(
+            / \(tr\.\d+\)$/,
+            '',
+          ),
+          ja: vi ? ja.replace(/^[IVX]+(?:\.\d+)? · /, '') : ja.split(' · ')[0],
+        };
+      }),
+    [data],
+  );
+  function parseRoute() {
+    const q = new URLSearchParams(window.location.search);
+    const section = q.get('lesson') || '';
+    const lesson = lessons.find((s) => s.id === section) || (section === 'part-1' ? lessons[0] : null);
+    if (!lesson) return initial;
+    const mode = modes.find((m) => m.id === q.get('mode'))?.id || null;
+    const review = q.get('review') === '1' && !!mode && mode !== 'list';
+    const target = q.get('target') || '';
+    const saved = readStudy();
+    const fixed = q.get('ids')?.split(',');
+    const reviewIds = review
+      ? lesson.entries
+          .filter((e) => {
+            const item = saved.items['ono:' + e.id];
+            return target ? e.id === target : fixed ? fixed.includes(e.id) : item && needsReview(item);
+          })
+          .map((e) => e.id)
+      : [];
+    return { section: lesson.id, mode, guided: q.get('guided') === '1', review, target, reviewIds };
+  }
+  useEffect(() => {
+    try {
+      const old = JSON.parse(localStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons') || '[]');
+      if (Array.isArray(old)) setLegacy(old);
+    } catch {}
+    const load = () => setRoute(parseRoute());
+    load();
+    window.addEventListener('popstate', load);
+    return () => window.removeEventListener('popstate', load);
+  }, [lessons]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function go(section = '', mode: Mode | null = null, guided = false, review = false) {
+    const q = new URLSearchParams();
+    if (section) q.set('lesson', section);
+    if (mode) q.set('mode', mode);
+    if (guided) q.set('guided', '1');
+    if (review) q.set('review', '1');
+    window.history.pushState(null, '', base + (q.size ? '?' + q : ''));
+    setRoute(parseRoute());
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  const current = lessons.find((s) => s.id === route.section);
+  const statusOf = (s: (typeof lessons)[number]) => lessonStatus(study.data, s.key, legacy.includes(s.id));
+  const sessions = resumable(study.data, 0, []).filter((s) => s.id.startsWith('ono:'));
+  const active = lessons.find((l) => sessions[0]?.id.startsWith(l.key + ':'));
+  const suggested =
+    active ||
+    lessons.find((l) => statusOf(l) === 'Cần ôn') ||
+    lessons.find((l) => statusOf(l) === 'Chưa học' || statusOf(l) === 'Đang học') ||
+    lessons.find((l) => statusOf(l) !== 'Đã nắm') ||
+    lessons[0];
+  const activities = useMemo(() => {
+    const entries = current?.entries || [];
+    return {
+      quiz: makeActivities(data, entries, 'quiz'),
+      dictation: makeActivities(data, entries, 'dictation'),
+      exercise: makeActivities(data, entries, 'exercise'),
+    };
+  }, [current, data]);
+  if (!study.ready)
+    return (
+      <p className="study-page" role="status">
+        Đang tải bài học…
+      </p>
+    );
+  if (!current)
+    return (
+      <div className="study-page space-y-5">
+        <Link href="/learn" className="study-back">
+          <ArrowLeft /> Học bài
+        </Link>
+        <header>
+          <h1>Tượng hình – tượng thanh</h1>
+          <p className="mt-1 text-slate-600">
+            {lessons.length} bài · {data.entries.length} từ ·{' '}
+            {lessons.filter((l) => statusOf(l) === 'Đã nắm').length} bài đã nắm
+          </p>
+        </header>
+        <section className="study-banner flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="eyebrow">{active ? 'Đang học' : 'Bài gợi ý'}</p>
+            <h2>
+              Bài {suggested.number} · {suggested.title}
+            </h2>
+          </div>
+          {active ? (
+            <a className="study-primary" href={sessions[0].href}>
+              Học tiếp <ArrowRight />
+            </a>
+          ) : (
+            <button
+              className="study-primary"
+              onClick={() => go(suggested.id, statusOf(suggested) === 'Cần ôn' ? null : 'list', true)}
+            >
+              {statusOf(suggested) === 'Cần ôn' ? 'Củng cố bài' : 'Bắt đầu học'} <ArrowRight />
+            </button>
+          )}
+        </section>
+        <label className="flex items-center gap-3 rounded-xl border bg-white px-4">
+          <Search size={18} />
+          <input
+            className="min-w-0 flex-1 py-3"
+            placeholder="Tìm số bài, chủ đề hoặc từ tiếng Nhật"
+            type="search"
+            aria-label="Tìm bài học"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+        <div className="space-y-3">
+          {chapters.map((name, idx) => {
+            const group = lessons.filter((l) => l.chapter === idx);
+            const term = normalize(query);
+            const rows = group.filter((l) =>
+              /^\d+$/.test(term)
+                ? l.number === Number(term)
+                : [l.title, l.ja, ...l.entries.map((e) => e.word)].some((x) => normalize(x).includes(term)),
+            );
+            if (!rows.length) return null;
+            return (
+              <details
+                className="chapter"
+                key={name + Boolean(term)}
+                open={!!term || suggested.chapter === idx}
+              >
+                <summary>
+                  <span>
+                    <small className="eyebrow">
+                      {idx === 3 ? 'Mở rộng' : 'Chương ' + (idx + 1)} ·{' '}
+                      {group.filter((l) => statusOf(l) === 'Đã nắm').length}/{group.length} bài đã nắm
+                    </small>
+                    {name}
+                  </span>
+                  <ChevronDown size={18} />
+                </summary>
+                <ol>
+                  {rows.map((l) => {
+                    const state = statusOf(l);
+                    const count = Object.values(study.data.items).filter((i) => i.lessonId === l.key).length;
+                    return (
+                      <li key={l.id}>
+                        <button className="lesson-row" onClick={() => go(l.id)}>
+                          <span className="lesson-number">
+                            {state === 'Đã nắm' ? <CheckCircle2 /> : String(l.number).padStart(2, '0')}
+                          </span>
+                          <span className="min-w-0">
+                            <strong>{l.title}</strong>
+                            <small lang="ja" className="block font-japanese text-slate-500">
+                              {l.ja}
+                            </small>
+                            <small className="block text-slate-600 mt-1">
+                              {count ? count + '/' : ''}
+                              {l.entries.length} từ ·{' '}
+                              <span className={state === 'Cần ôn' ? 'text-amber-800' : ''}>{state}</span>
+                            </small>
+                          </span>
+                          <ChevronRight size={17} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </details>
+            );
+          })}
+          <p className="hidden only:block text-slate-600">
+            Không tìm thấy bài phù hợp. Hãy thử từ khóa khác.
+          </p>
+        </div>
+        <p className="text-sm text-slate-600">
+          Đã nắm khi kiểm tra đủ bài và đạt ít nhất {MASTERY_THRESHOLD * 100}% số từ. Bạn có thể vào bất kỳ
+          bài nào.
+        </p>
+        <footer className="border-t pt-4 text-sm text-slate-500">
+          {data.sourceUrl ? <a href={data.sourceUrl}>{data.sourceName}</a> : data.sourceName} ·{' '}
+          <a href="/data/learning/onomatopoeia/book-template.json" download className="underline">
+            Tải mẫu dữ liệu sách
+          </a>
+        </footer>
+      </div>
+    );
+
+  const { section, guided, review, target, reviewIds } = route;
+  const available = modes.filter((m) =>
+    m.id === 'list' || m.id === 'flashcards' ? current.entries.length > 0 : activities[m.id].length > 0,
+  );
+  const mode = available.find((m) => m.id === route.mode)?.id || null;
+  const canTest = activities.quiz.length > 0;
+  const entries = review ? current.entries.filter((e) => reviewIds.includes(e.id)) : current.entries;
+  const due = current.entries.filter((e) => {
+    const item = study.data.items['ono:' + e.id];
+    return item && needsReview(item);
+  });
+  const next = lessons[current.number];
+  const resume = sessions.find((s) => s.id.startsWith(current.key + ':'));
+  const lessonTitle = 'Bài ' + current.number + ' · ' + current.title;
+  const assessment = study.data.lessons[current.key];
+  const reviewed =
+    review && mode && mode !== 'list' && mode !== 'flashcards'
+      ? activities[mode].filter((q) => reviewIds.includes(q.entryId))
+      : [];
+  const emptyReview = review && (!entries.length || (mode !== 'flashcards' && !reviewed.length));
+  const href =
+    base +
+    '?lesson=' +
+    section +
+    '&mode=' +
+    mode +
+    (guided ? '&guided=1' : '') +
+    (review ? '&review=1' : '') +
+    (target
+      ? '&target=' + encodeURIComponent(target)
+      : review
+        ? '&ids=' + encodeURIComponent(reviewIds.join(','))
+        : '');
+  const finish = () => (next ? go(next.id) : go());
+  function advance(skip = false) {
+    if (mode === 'list') {
+      if (!skip) recordLesson(current!.key, undefined, undefined, false, lessonTitle);
+      go(section, 'flashcards', true);
+    } else if (mode === 'flashcards' && canTest && !review) go(section, 'quiz', true);
+    else finish();
+  }
+  const nextLabel =
+    mode === 'list'
+      ? 'Tiếp tục với flashcard'
+      : mode === 'flashcards' && canTest && !review
+        ? 'Kiểm tra kiến thức'
+        : next
+          ? 'Bài tiếp theo'
+          : 'Về lộ trình';
+  const endControls = (
+    <div className="flex justify-center flex-wrap gap-2">
+      <button
+        className={guided && !due.length ? 'study-primary' : 'study-back'}
+        onClick={() => (guided ? advance() : finish())}
+      >
+        {guided ? nextLabel : next ? 'Bài tiếp theo' : 'Về lộ trình'} <ArrowRight />
+      </button>
+    </div>
+  );
+  const props = { lessonId: current.key, lessonTitle, reviewMode: review, href, target, endControls };
+  return (
+    <div className="study-page lesson-page space-y-4">
+      <div className="flex justify-between items-center gap-2 text-sm">
+        <button className="study-back" onClick={() => go(mode ? section : '')}>
+          <ArrowLeft />
+          {mode ? 'Menu bài ' + current.number : 'Lộ trình'}
+        </button>
+        <span className="text-slate-600">
+          {review ? 'Ôn ' + entries.length : current.entries.length} từ · {statusOf(current)}
+        </span>
+      </div>
+      <header>
+        <h1>{lessonTitle}</h1>
+        <p lang="ja" className="mt-1 text-slate-600 font-japanese">
+          {current.ja}
+        </p>
+      </header>
+      {!mode ? (
+        <>
+          <section className="study-banner space-y-3">
+            <p className="text-slate-700">
+              {canTest
+                ? 'Làm quen với từ, ôn thẻ rồi kiểm tra trong ngữ cảnh.'
+                : 'Xem nghĩa, lật thẻ và nghe chép từ trong bài bổ sung này.'}
+            </p>
+            {current.entries.length > 10 && (
+              <p className="text-sm">Mỗi chặng tối đa 10 mục. Bạn có thể nghỉ và tiếp tục sau.</p>
+            )}
+            {assessment?.answers && (
+              <p>
+                Đã đạt {Object.values(assessment.answers).filter(Boolean).length}/{current.entries.length} từ.
+              </p>
+            )}
+            <div className="flex flex-wrap gap-2">
+              {resume ? (
+                <a className="study-primary" href={resume.href}>
+                  Học tiếp {modes.find((m) => m.id === resume.mode)?.label} · {resume.position + 1}/
+                  {resume.total}
+                </a>
+              ) : (
+                <button className="study-primary" onClick={() => go(section, 'list', true)}>
+                  Học theo lộ trình
+                </button>
+              )}
+              {resume && (
+                <button className="study-back" onClick={() => go(section, 'list', true)}>
+                  Học theo lộ trình
+                </button>
+              )}
+            </div>
+          </section>
+          <h2>Tự chọn hoạt động</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {available.map((m) => (
+              <button key={m.id} className="mode-choice" onClick={() => go(section, m.id)}>
+                <m.icon size={20} />
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {due.length > 0 && (
+            <button className="study-secondary" onClick={() => go(section, 'flashcards', false, true)}>
+              Ôn {due.length} từ cần củng cố
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          <nav aria-label="Chế độ học" className="mode-tabs">
+            {available.map((m) => (
+              <button
+                key={m.id}
+                aria-pressed={mode === m.id}
+                onClick={() => go(section, m.id, guided && m.id !== 'dictation' && m.id !== 'exercise')}
+              >
+                <m.icon size={17} />
+                {m.label}
+              </button>
+            ))}
+          </nav>
+          {guided && (
+            <div className="flex justify-between text-sm text-emerald-900 items-center gap-2">
+              <strong>
+                {review
+                  ? 'Củng cố'
+                  : mode === 'list'
+                    ? '1 · Làm quen'
+                    : mode === 'flashcards'
+                      ? '2 · Ghi nhớ'
+                      : '3 · Kiểm tra'}
+              </strong>
+              <button onClick={() => advance(true)}>Bỏ qua</button>
+              <button onClick={() => go(section, mode)}>Học tự do</button>
+            </div>
+          )}
+          {emptyReview ? (
+            <div className="study-surface">
+              Đã hết mục cần ôn.{' '}
+              <button className="study-back" onClick={() => go(section)}>
+                Về bài {current.number}
+              </button>
+            </div>
+          ) : mode === 'list' ? (
+            <OnomatopoeiaList
+              key={section}
+              lessonId={current.key}
+              dueIds={due.map((e) => e.id)}
+              entries={entries}
+            />
+          ) : mode === 'flashcards' ? (
+            <OnomatopoeiaFlashcards key={href} {...props} entries={entries} />
+          ) : (
+            <OnomatopoeiaPractice
+              key={href}
+              {...props}
+              entries={current.entries}
+              activities={review ? reviewed : activities[mode]}
+              mode={mode}
+            />
+          )}
+          {mode === 'list' && endControls}
+        </>
+      )}
+    </div>
+  );
 }

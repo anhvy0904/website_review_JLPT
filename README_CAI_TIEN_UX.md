@@ -22,9 +22,11 @@
 
 Không xóa hoặc đổi URL cũ. `/flashcards` vẫn là trang quản lý và ôn bộ cá nhân. Thanh dưới trên mobile có năm mục và chừa khoảng trống cùng safe area. Header/footer, mascot và trang chủ được thu gọn; thêm focus bàn phím, skip link, reduced motion và các kiểu nút dùng chung.
 
-Tượng hình – tượng thanh gồm danh sách bài → trang bài → hoạt động. Có luồng gợi ý danh sách → flashcard → kiểm tra → ôn phần yếu, đồng thời cho phép bỏ qua bước, chọn hoạt động trực tiếp và học bài tiếp theo. Bài được đề xuất là bài đầu tiên chưa đạt trạng thái Đã nắm.
+Lộ trình 41 bài tượng hình – tượng thanh được nhóm theo chương và có tìm kiếm. Khi quay lại, người học được ưu tiên bài dở, sau đó tới bài cần ôn và bài chưa học. Các hoạt động thiếu dữ liệu được ẩn. Các lượt dài có thể nghỉ sau 10 mục và giữ toàn bộ kết quả khi tiếp tục.
 
-Tango, dịch, bài quiz ngữ pháp và luyện đề được nối với tiến độ chung. Flashcard cá nhân giữ thuật toán SM-2 và lịch đến hạn cũ, đồng thời ghi nhận lượt ôn mới.
+Trang chủ và Tiến độ cho phép đặt mục tiêu số phút, số mục và số ngày mỗi tuần. Lịch bắt đầu vào thứ Hai. Mỗi mục chỉ tính một lần trong ngày dù được học rồi ôn lại nhiều lần. Chuỗi ngày được giữ tới hết hôm nay nếu hôm qua đã có hoạt động. Các mục có ít nhất hai lần sai được tổng hợp trên trang Tiến độ.
+
+Mở màn hình hoặc xem danh sách không đưa bài lên đầu hàng đợi. Tango lưu riêng lượt từ, câu ví dụ và ôn sai. Luyện dịch thu gọn chọn bài và mặc định ẩn gợi ý. Ngữ pháp chỉ ghi nhận hoàn thành sau khi người học đánh dấu hoặc kết thúc bài luyện phù hợp. Flashcard cá nhân giữ lịch SM-2. Kho đề mặc định hiện các đề đã xuất bản, có bộ lọc riêng cho bản nháp và đề Kanji.
 
 ## File và component
 
@@ -34,6 +36,7 @@ Tạo mới:
 - `lib/learningCatalog.ts`: danh mục kiến thức và mục tiêu.
 - `components/useStudy.ts`: đọc tiến độ, lưu snapshot, ghi phiên và thời gian hoạt động.
 - `components/StudyOverview.tsx`: dashboard trang chủ, ôn tập và tiến độ; đọc các nguồn lịch sử.
+- `components/LearningCards.tsx`, `components/StudyPlan.tsx` và `components/StudyBreak.tsx` hiển thị danh mục, mục tiêu và điểm nghỉ giữa bài.
 - `components/StudyStorageNotice.tsx`: thông báo lỗi lưu trữ chung.
 - `tests/study.test.mjs`: kiểm thử logic tiến độ và bảo toàn dữ liệu.
 
@@ -66,7 +69,7 @@ Không ghi snapshot trước khi đọc phiên cũ. Snapshot không tương thí
 - Cần ôn: kiểm tra dưới ngưỡng, hoặc có kết quả sai mới hơn bằng chứng kiểm tra gần nhất.
 - Đã nắm: kiểm tra bao phủ toàn bộ từ trong bài và chính xác ít nhất `MASTERY_THRESHOLD` (mặc định 0,8, khai báo một nơi).
 
-Độ bao phủ tính theo ID từ duy nhất, không theo số lần trả lời. Kiểm tra một vài từ hoặc làm lại riêng câu sai không được thay thế kết quả kiểm tra toàn bài. Điểm đạt 80% vẫn giữ các từ sai trong ôn tập. Lật thẻ hoặc tự đánh giá nhớ chỉ hỗ trợ chọn nội dung ôn, không tạo bằng chứng Đã nắm.
+Độ bao phủ tính theo ID từ duy nhất, không theo số lần trả lời. Kiểm tra một vài từ hoặc làm lại riêng câu sai không được thay thế kết quả kiểm tra toàn bài. Kết quả toàn bài và tỉ lệ số từ đạt được lưu riêng. Chỉ lượt trắc nghiệm kiểm tra lại đủ ngữ cảnh của từ mới cập nhật tỉ lệ, và điểm toàn bài ban đầu vẫn được giữ. Điểm đạt 80% vẫn giữ các từ sai trong ôn tập. Lật thẻ hoặc tự đánh giá nhớ chỉ hỗ trợ chọn nội dung ôn, không tạo bằng chứng Đã nắm.
 
 Quy tắc kiểm tra bao phủ hiện áp dụng cho bài tượng thanh. Không gán giả bằng chứng tương đương cho Tango hoặc luyện dịch; các chức năng đó giữ quy tắc đánh giá hiện có. Đây là chỉ báo học tập hiện thời, không chứng nhận khả năng nhớ lâu dài.
 
@@ -80,16 +83,10 @@ Hoàn thành bài tượng thanh cũ chỉ được coi là Đã học. Báo cá
 
 ## Kiểm tra và giới hạn nghiệm thu
 
-- `npm test`: 114/114 qua, gồm 11 test mới của tiến độ chung.
-- `npx tsc --noEmit`: qua.
-- `npm run build`: qua, gồm xác thực/chỉ mục 9 bộ đề và production build. Các thay đổi ngày do script sinh ra đã hoàn lại vì không sửa nội dung đề.
-- `npm run lint`: chưa chạy được lint; dự án chưa cấu hình/cài ESLint, Next hiển thị câu hỏi thiết lập rồi thoát. Không coi đây là lint đạt.
-- `git diff --check`: qua.
-- Sau các chỉnh sửa cuối, `npx next build` chạy lại thành công và sinh đủ 25 trang tĩnh. Build cảnh báo không tải được Google Fonts để tối ưu; CSS vẫn có font hệ thống dự phòng.
-- Server production trên cổng 3107 báo Ready. Kiểm tra HTTP cục bộ bị `ETIMEDOUT` cả trong và ngoài sandbox; không tính các trang là đã qua smoke test HTTP.
+- `npm test` đạt 118/118, bao gồm 15 kiểm thử logic học tập.
+- Đã kiểm tra TypeScript, bản dựng Next.js với 25 trang tĩnh và `git diff --check`. Dự án chưa cấu hình ESLint.
+- Đã xem bản dựng cục bộ ở 1280×800, 768×1024 và 390×844. Đã mở Bài 1 từ trang chủ, quay lại đúng câu 2, kiểm tra điểm 4/5 câu và 3/4 từ, sau đó ôn đúng 2/2 câu của うんざり. Trang Tiến độ hiển thị 4/4 từ và giữ điểm toàn bài.
+- Ở Bài 39, đã thử lật thẻ 8, đổi sang danh sách, quay lại flashcard và tải lại trang. Mặt sau và vị trí thẻ được giữ. Nghỉ sau 10 thẻ đưa người học quay lại thẻ thứ 11.
+- Đã kiểm tra Bài 41 chỉ có ba hoạt động dùng được, bộ lọc 6 đề xuất bản và 3 bản nháp, vị trí nút học Tango và ô nhập bản dịch ở màn hình nhỏ.
 
-Các test mới kiểm tra người mới không có thống kê giả, hoàn thành cũ không thành mastery, điểm 40%/80%, độ bao phủ và ID lặp, không thay kết quả toàn bài bằng lượt ôn ngắn, hàng đợi nội dung cần ôn không nhân đôi, phiên nhiều chế độ, khóa cũ không đổi, dữ liệu hỏng/khác phiên bản, quota và ngày hẹn SM-2.
-
-Công cụ trình duyệt báo “Local browser access is unavailable for this chat”. Vì vậy chưa xác nhận trực quan desktop/tablet/mobile, horizontal overflow, thao tác IME/âm thanh, hoặc ca bấm thực tế thẻ 8 → danh sách → thẻ 8. Kiểm tra logic lưu trữ không thay thế các ca E2E này. Cần thực hiện chúng trong trình duyệt trước khi coi phần giao diện được nghiệm thu đầy đủ.
-
-Hạn chế còn lại: chưa có đồng bộ đa thiết bị; không có lịch sử thời gian cũ đáng tin cậy; audio phụ thuộc tệp/giọng Nhật của thiết bị; chấm dịch vẫn phụ thuộc API hiện có. Một số màn chuyên đề cũ giữ bố cục riêng để bảo toàn chức năng. Các kết quả kiểm tra trong báo cáo thuộc bản local; việc cập nhật mã nguồn lên GitHub không xác nhận bản triển khai production đã hoạt động.
+Các phép thử giao diện sử dụng kích thước mô phỏng trong trình duyệt. Chưa xác nhận giọng đọc tiếng Nhật, bàn phím IME trên điện thoại thật hay chấm dịch qua API. Tiến độ lưu theo trình duyệt và chưa đồng bộ giữa thiết bị.

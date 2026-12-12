@@ -92,7 +92,7 @@ Các đường dẫn bên dưới là đường dẫn trong ứng dụng, ví d�
 | `/learn/keigo` | Học kính ngữ và khiêm nhường ngữ |
 | `/learn/translation` | Luyện dịch Việt ↔ Nhật |
 | `/learn/tango` | Nghe–gõ từ vựng, câu ví dụ và ôn mục sai Tango N3 |
-| `/learn/onomatopoeia` | Lộ trình bài tượng hình – tượng thanh và năm hoạt động trong mỗi bài |
+| `/learn/onomatopoeia` | Lộ trình bài tượng hình – tượng thanh và tối đa năm hoạt động tùy bài |
 | `/flashcards` | Quản lý và ôn bộ flashcard cá nhân |
 | `/review` | Nội dung cần ôn từ nhiều chuyên đề, câu sai và câu đã ghim |
 | `/dashboard` | Hoạt động học, mức độ nắm bài và báo cáo chi tiết cũ |
@@ -292,12 +292,12 @@ Giao diện quản trị hỗ trợ nhập và xuất bản đề qua API. Endpo
 
 ### Tượng hình – Tượng thanh
 
-Trang đầu hiển thị danh sách bài và gợi ý bài nên học tiếp. Người học có thể chọn bất kỳ bài nào, không phải hoàn thành tất cả chế độ của bài trước. Mỗi bài chứa riêng **Danh sách, Trắc nghiệm, Flashcard, Chép chính tả, Bài tập**.
+Lộ trình chia 41 bài theo chương. Có thể tìm theo số bài, chủ đề hoặc từ tiếng Nhật. Bài đang học được ưu tiên khi quay lại.
 
-- **Bắt đầu bài học:** đi theo gợi ý danh sách → flashcard → kiểm tra → củng cố phần yếu; có thể bỏ qua bước hoặc chuyển sang học tự do.
-- **Kiểm tra nhanh:** vào trắc nghiệm trực tiếp để đánh giá kiến thức đã biết.
-- **Ôn riêng từ cần củng cố:** tập trung vào các từ chưa nhớ hoặc đến hạn.
-- Mỗi hoạt động có phiên riêng. Đổi chế độ hoặc tải lại trang sẽ khôi phục vị trí, đáp án và kết quả phù hợp, thay vì bắt đầu lại.
+- **Học theo lộ trình** dẫn qua danh sách, flashcard, kiểm tra rồi ôn phần yếu. Có thể bỏ qua từng bước.
+- **Trắc nghiệm** cho phép kiểm tra ngay. Các hoạt động chỉ xuất hiện khi có nội dung phù hợp.
+- **Ôn ngay** mở đúng từ, thẻ hoặc câu cần luyện. Một từ có thể được hỏi trong nhiều ngữ cảnh.
+- Lượt dài có điểm nghỉ sau mỗi 10 mục. Từng chế độ lưu riêng vị trí và câu trả lời.
 
 Mỗi phần tử trong `sections` tương ứng một bài theo thứ tự trong mảng; giữ ID ổn định khi cập nhật để bảo toàn tiến độ. Flashcard dùng trực tiếp dữ liệu `entries`, không cần thêm trường vào JSON mẫu.
 
@@ -319,7 +319,9 @@ Cập nhật hoặc kiểm tra dữ liệu bằng `node scripts/validate-onomato
 | Cần ôn | Kiểm tra dưới ngưỡng hoặc có kết quả sai mới hơn lần đánh giá |
 | Đã nắm | Kiểm tra bao phủ đủ từ và đạt ít nhất 80% |
 
-Ngưỡng `MASTERY_THRESHOLD` được khai báo tại `lib/study.ts`. Quy tắc bao phủ/80% áp dụng cho bài tượng hình – tượng thanh; Tango, flashcard cá nhân và luyện dịch giữ quy tắc đánh giá riêng. Tự đánh giá flashcard không thay thế kiểm tra. Lượt ôn một vài câu không được thay kết quả đánh giá toàn bài, và từ trả lời sai vẫn có trong Ôn tập dù điểm toàn bài đã đạt ngưỡng.
+Ngưỡng `MASTERY_THRESHOLD` trong `lib/study.ts` áp dụng cho số từ đạt yêu cầu. Ví dụ, đúng 4/5 câu có thể tương ứng với 3/4 từ đạt nếu một từ có hai ngữ cảnh và sai một lần. Ôn trắc nghiệm đủ các ngữ cảnh của từ đó sẽ cập nhật mức độ nắm bài và giữ điểm toàn bài gốc. Tự đánh giá thẻ chỉ điều chỉnh lịch ôn. Tango, flashcard cá nhân và luyện dịch có cách đánh giá riêng.
+
+Trang chủ và Tiến độ cho phép đặt số phút, số mục mỗi ngày và số ngày mỗi tuần. Mỗi mục chỉ tính một lần mỗi ngày. Lịch tuần bắt đầu vào thứ Hai, dựa trên ngày của thiết bị.
 
 “Đã nắm” phản ánh kết quả hiện tại, không chứng nhận đã nhớ lâu dài. Bài có thể trở về Cần ôn khi kết quả sau đó cho thấy người học đã quên.
 
@@ -366,7 +368,7 @@ Dữ liệu đề trong `public/` có thể được truy cập trực tiếp, b
 
 Thư mục `tests/` có các kiểm tra về chia động từ, Kanji, Hán Việt, flashcard, tính điểm, bài đọc, Tango, tượng thanh, luyện dịch và tiến độ chung. `tests/study.test.mjs` kiểm tra ngưỡng/độ bao phủ, ôn tập, bảo toàn dữ liệu cũ và lỗi lưu trữ. Chúng không thay thế việc thử trực tiếp các luồng người dùng trên trình duyệt.
 
-Đợt cải tiến UX ngày 12/12/2026 đã qua 114 test, TypeScript và production build. Lint chưa chạy do dự án chưa cấu hình ESLint; trình duyệt/mobile và HTTP cục bộ chưa nghiệm thu được trong môi trường công cụ. Xem [báo cáo kiểm tra và giới hạn](README_CAI_TIEN_UX.md#kiểm-tra-và-giới-hạn-nghiệm-thu).
+Xem [báo cáo kiểm tra và giới hạn](README_CAI_TIEN_UX.md#kiểm-tra-và-giới-hạn-nghiệm-thu).
 
 Khi sửa giao diện luyện dịch, kiểm tra thêm: đổi chủ đề, chuyển bài, bật/tắt furigana, ẩn gợi ý, chạy/dừng đồng hồ, mở đáp án, tải lại trang để khôi phục bản nháp và bố cục trên màn hình nhỏ.
 

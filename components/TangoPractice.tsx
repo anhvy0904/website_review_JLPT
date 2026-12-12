@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Headphones, RotateCcw, Volume2, VolumeX, Eye, EyeOff, Copy, Check, ExternalLink, Download, Sparkles, Trash2, RefreshCw, FileText, Plus, X } from "lucide-react";
+import Link from "next/link";
+import { Headphones, EyeOff, Eye, ArrowLeft, Volume2, VolumeX, Copy, Check, ExternalLink, Download, Sparkles, Trash2, RefreshCw, FileText, Plus, X } from "lucide-react";
 import { useStudySession } from './useStudy';
 import { recordStudyItem } from '@/lib/study';
 import sample from "@/public/data/tango_n3_sample.json";
@@ -12,7 +13,7 @@ import { useTangoAudio } from "@/components/useTangoAudio";
 import { playCorrectSound, playWrongSound } from "@/lib/sound-effects";
 
 const button = "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50";
-const selectedButton = `${button} !border-[#B4E4D6] !bg-[#B4E4D6]`;
+const selectedButton = `${button} !border-emerald-800 !bg-emerald-800 !text-white`;
 
 export default function TangoPractice() {
   const [chapters, setChapters] = useState<TangoChapter[]>(defaultChapters as TangoChapter[]);
@@ -24,6 +25,7 @@ export default function TangoPractice() {
   const [chapterId, setChapterId] = useState(defaultChapters[0].chapterId);
   const [unitId, setUnitId] = useState(defaultChapters[0].units[0].unitId);
   const [mode, setMode] = useState<TangoMode>("word");
+  const [target,setTarget]=useState("");
   const [wrongOnly, setWrongOnly] = useState(false);
   const [speed, setSpeed] = useState<0.75 | 1>(1);
   const [queue, setQueue] = useState<TangoWord[] | null>(null);
@@ -67,11 +69,10 @@ export default function TangoPractice() {
       const saved = localStorage.getItem(TANGO_DATA_KEY);
       if (saved) {
         const data = tangoDataSchema.parse(JSON.parse(saved));
-        const totalWords = data.reduce((acc, c) => acc + c.units.reduce((uAcc, u) => uAcc + u.words.length, 0), 0);
         setChapters(data); setChapterId(data[0].chapterId); setUnitId(data[0].units[0].unitId); setCustomData(true);
       }
     } catch { setStorageMessage((old) => `${old} Kho bài riêng không đọc được; đang dùng bộ chuẩn 1.392 từ.`.trim()); }
-    try { const q = new URLSearchParams(window.location.search); const saved = JSON.parse(localStorage.getItem('jlptn3:v2:tango-location') || 'null'); const location = q.has('chapter') ? {chapterId:Number(q.get('chapter')),unitId:Number(q.get('unit')),mode:q.get('mode')} : saved; if(location){ setChapterId(location.chapterId);setUnitId(location.unitId);if(location.mode==='word'||location.mode==='example')setMode(location.mode); } } catch {}
+    try { const q = new URLSearchParams(window.location.search); setTarget(q.get("target")||"");setWrongOnly(q.get("wrong")==="1"); const saved = JSON.parse(localStorage.getItem('jlptn3:v2:tango-location') || 'null'); const location = q.has('chapter') ? {chapterId:Number(q.get('chapter')),unitId:Number(q.get('unit')),mode:q.get('mode')} : saved; if(location){ setChapterId(location.chapterId);setUnitId(location.unitId);if(location.mode==='word'||location.mode==='example')setMode(location.mode); } } catch {}
     setReady(true);
   }, []);
 
@@ -81,26 +82,52 @@ export default function TangoPractice() {
     catch { setStorageMessage("Trình duyệt không lưu được tiến độ. Hãy kiểm tra quyền lưu trữ hoặc dung lượng; kết quả hiện chỉ giữ trong phiên này."); }
   }, [progress, ready, canSave]);
 
-  const sessionKey = 'jlptn3:v2:tango:' + chapterId + ':' + unitId + ':' + mode;
+  const sessionId='tango:'+chapterId+':'+unitId+':'+mode+(target?':'+target:wrongOnly?':wrong':'');
+  const sessionKey='jlptn3:v2:'+sessionId;
   const loadedKey = useRef('');
   const [restoredKey,setRestoredKey] = useState('');
   useEffect(()=>{
     if(!ready)return;
     loadedKey.current='';
-    try { const raw=localStorage.getItem(sessionKey); if(raw){const v=JSON.parse(raw);if(!Array.isArray(v.ids)||!Number.isInteger(v.index)||v.index<0||v.index>v.ids.length||typeof v.answer!=='string')throw new Error();const items=v.ids.map((id:string)=>unit.words.find(w=>w.id===id));if(items.some((w:unknown)=>!w))throw new Error();setQueue(items);setIndex(v.index);setAnswer(v.answer);setResult(typeof v.result==='boolean'?v.result:null);checked.current=typeof v.result==='boolean';setSessionCorrect(Number(v.sessionCorrect)||0);}else{setQueue(null);setIndex(0);setAnswer('');setResult(null);checked.current=false;}loadedKey.current=sessionKey; }catch{setStorageMessage('Không đọc được phiên học cũ; dữ liệu gốc được giữ nguyên.');}
+    try {
+      const raw=localStorage.getItem(sessionKey);
+      const saved=raw?JSON.parse(raw):null;
+      if(saved){
+        if(!Array.isArray(saved.ids)||!Number.isInteger(saved.index)||saved.index<0||saved.index>saved.ids.length||typeof saved.answer!=='string') throw new Error();
+        const items=saved.ids.map((id:string)=>unit.words.find(w=>w.id===id));
+        if(items.some((w:unknown)=>!w)) throw new Error();
+        if(saved.index<items.length){
+          setQueue(items);
+          setIndex(saved.index);
+          setAnswer(saved.answer);
+          setResult(typeof saved.result==='boolean'?saved.result:null);
+          checked.current=typeof saved.result==='boolean';
+          setSessionCorrect(Number(saved.sessionCorrect)||0);
+        }
+      }
+      loadedKey.current=sessionKey;
+    } catch {
+      setStorageMessage('Không đọc được phiên học cũ. Dữ liệu gốc được giữ nguyên.');
+    }
     setRestoredKey(sessionKey);
   },[sessionKey,ready]);
   useEffect(()=>{if(!ready||restoredKey!==sessionKey||loadedKey.current!==sessionKey)return;try{localStorage.setItem('jlptn3:v2:tango-location',JSON.stringify({chapterId,unitId,mode}));if(queue)localStorage.setItem(sessionKey,JSON.stringify({ids:queue.map(w=>w.id),index,answer,result,sessionCorrect}));}catch{setStorageMessage('Không lưu được phiên học trên thiết bị này.');}},[ready,restoredKey,sessionKey,queue,index,answer,result,sessionCorrect,chapterId,unitId,mode]);
-  useStudySession({id:'tango:'+chapterId+':'+unitId+':'+mode,topic:'Tango N3',title:unit.unitTitle,mode,href:'/learn/tango?chapter='+chapterId+'&unit='+unitId+'&mode='+mode,position:index,total:queue?.length||unit.words.length,finished},ready&&restoredKey===sessionKey&&queue!==null);
+  const link='/learn/tango?chapter='+chapterId+'&unit='+unitId+'&mode='+mode;
+  const touch=useStudySession({id:sessionId,topic:'Tango N3',title:unit.unitTitle,mode,
+    href:link+(target?'&target='+encodeURIComponent(target):wrongOnly?'&wrong=1':''),
+    position:index,total:queue?.length||0,finished},ready&&restoredKey===sessionKey&&!!queue);
   useEffect(() => { if (word) inputRef.current?.focus(); }, [word]);
-  function endSession() { stop(); setQueue(null); setAnswer(""); setResult(null); checked.current = false; setInputMessage(""); }
+  function endSession() { setTarget(""); stop(); setQueue(null); setAnswer(""); setResult(null); checked.current = false; setInputMessage(""); }
   function begin() {
-    const items = selectTangoQueue(unit.words, progress, mode, wrongOnly);
+    touch();
+    const items = target ? unit.words.filter(w=>w.id===target) : selectTangoQueue(unit.words, progress, mode, wrongOnly);
+    if(!items.length){setStorageMessage("Mục này không còn trong kho đang chọn. Hãy chọn lại bài.");return}
     stop(); setQueue(items); setIndex(0); setAnswer(""); setResult(null); checked.current = false; setSessionCorrect(0); setInputMessage("");
     if (items[0]) play(items[0], mode, speed);
   }
   function submit() {
     if (!word) return;
+    touch();
     if (checked.current) {
       const next = index + 1;
       setIndex(next); setAnswer(""); setResult(null); checked.current = false; setInputMessage("");
@@ -110,7 +137,7 @@ export default function TangoPractice() {
     if (!answer.trim()) { setInputMessage("Hãy nghe và nhập câu trả lời trước khi kiểm tra."); inputRef.current?.focus(); return; }
     checked.current = true;
     const correct = checkTangoAnswer(word, mode, answer);
-    recordStudyItem({id:'tango:'+word.id,topic:'Tango N3',lessonId:'tango:'+chapterId+':'+unitId,label:word.kanji,href:'/learn/tango?chapter='+chapterId+'&unit='+unitId+'&mode='+mode,correct});
+    recordStudyItem({id:'tango:'+word.id+':'+mode,topic:'Tango N3',lessonId:'tango:'+chapterId+':'+unitId,label:word.kanji+(mode==="word"?" · Từ vựng":" · Câu ví dụ"),href:link+'&target='+encodeURIComponent(word.id),correct});
     setResult(correct); setInputMessage(""); stop();
     if (soundFx) {
       if (correct) {
@@ -190,100 +217,25 @@ export default function TangoPractice() {
     }
   }, []);
 
-  return <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-    <header className="space-y-3">
-      <p className="flex items-center gap-2 text-sm font-bold text-emerald-800">
-        <Headphones size={18} /> HỌC CÙNG VUYANH
-      </p>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-          Tango N3 · Nghe, gõ, nhớ lâu
-        </h1>
-        <button
-          type="button"
-          onClick={() => setShowJsonModal(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold shadow-sm hover:shadow transition-all active:scale-95 cursor-pointer shrink-0 self-start sm:self-auto"
-        >
-          <Plus size={18} />
-          <span>Thêm Tango N3</span>
-        </button>
-      </div>
-      <p className="max-w-3xl leading-7 text-slate-600">
-        Nghe từ vựng hoặc câu ví dụ, gõ bằng tiếng Nhật và ôn lại những mục còn sai. Tiến độ từ và câu được lưu riêng trên trình duyệt này.
-      </p>
-    </header>
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FEFDCA] p-4 text-sm leading-6 text-slate-700">
-      <span>
-        {customData
-          ? "Đang dùng kho bài bạn tự nhập bằng JSON."
-          : `Kho từ vựng đầy đủ Tango N3: 12 Chapter · 60 Unit · 1.392 từ vựng và câu ví dụ.`} Chưa có file audio sẽ dùng Web Speech API; thiết bị cần giọng đọc tiếng Nhật.
-      </span>
-      {customData && (
-        <button
-          type="button"
-          onClick={handleResetToSample}
-          className="text-xs font-bold text-amber-900 underline hover:text-amber-700 inline-flex items-center gap-1 cursor-pointer shrink-0"
-        >
-          <RefreshCw size={13} /> Khôi phục về kho chuẩn (1.392 từ)
-        </button>
-      )}
-    </div>
+  return <div className="study-page lesson-page space-y-3">
+    <Link className="study-back" href="/learn"><ArrowLeft/> Học bài</Link>
+    <header className="flex flex-wrap gap-2 justify-between items-center"><h1>Tango N3</h1>
+      <span className="text-sm text-slate-600">Đã thuộc {masteredCount}/{unit.words.length} {mode==='word'?'từ':'câu'}</span></header>
     {storageMessage && <p role="alert" className="rounded-xl border border-[#DE7272] bg-rose-50 p-4 text-sm text-rose-900">{storageMessage}</p>}
-    <section aria-label="Chọn nội dung học" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm font-semibold">Chapter<select value={chapter.chapterId} disabled={!ready} onChange={(event) => { endSession(); const next = chapters.find((item) => item.chapterId === Number(event.target.value))!; setChapterId(next.chapterId); setUnitId(next.units[0].unitId); }} className="block w-full rounded-xl border border-slate-300 p-3 text-base">{chapters.map((item) => <option key={item.chapterId} value={item.chapterId}>{item.chapterTitle}</option>)}</select></label>
-        <label className="space-y-2 text-sm font-semibold">Unit<select value={unit.unitId} disabled={!ready} onChange={(event) => { endSession(); setUnitId(Number(event.target.value)); }} className="block w-full rounded-xl border border-slate-300 p-3 text-base">{chapter.units.map((item) => <option key={item.unitId} value={item.unitId}>{item.unitTitle}</option>)}</select></label>
+    <section aria-label="Chọn nội dung học" className="study-surface space-y-3">
+      <div className="grid gap-2 sm:grid-cols-2">
+        <label className="min-w-0 text-sm font-semibold">Chương<select value={chapter.chapterId} disabled={!ready} onChange={(event) => { endSession(); const next = chapters.find((item) => item.chapterId === Number(event.target.value))!; setChapterId(next.chapterId); setUnitId(next.units[0].unitId); }} className="block w-full rounded-xl border border-slate-300 p-3 text-base">{chapters.map((item) => <option key={item.chapterId} value={item.chapterId}>{item.chapterTitle.replace(/^Chapter (\d+): /, "$1. ")}</option>)}</select></label>
+        <label className="min-w-0 text-sm font-semibold">Bài<select value={unit.unitId} disabled={!ready} onChange={(event) => { endSession(); setUnitId(Number(event.target.value)); }} className="block w-full rounded-xl border border-slate-300 p-3 text-base">{chapter.units.map((item) => <option key={item.unitId} value={item.unitId}>{item.unitTitle}</option>)}</select></label>
       </div>
-      {/* 4 Nút chức năng nằm cùng trên 1 hàng thẳng tắp */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Nhóm chế độ học: Từ vựng / Câu ví dụ */}
-          {(["word", "example"] as const).map((item) => (
-            <button
-              key={item}
-              className={mode === item ? selectedButton : button}
-              aria-pressed={mode === item}
-              onClick={() => {
-                endSession();
-                setMode(item);
-              }}
-            >
-              {item === "word" ? "Nghe – gõ từ vựng" : "Nghe – gõ câu ví dụ"}
-            </button>
-          ))}
-
-          {/* Vạch ngăn cách tinh tế giữa 2 nhóm nút */}
-          <div className="hidden md:block h-6 w-px bg-slate-200 mx-1" aria-hidden="true" />
-
-          {/* Nhóm phạm vi ôn tập: Tất cả trong Unit / Ôn mục sai */}
-          <button
-            className={wrongOnly ? button : selectedButton}
-            aria-pressed={!wrongOnly}
-            onClick={() => {
-              endSession();
-              setWrongOnly(false);
-            }}
-          >
-            Tất cả trong Unit
-          </button>
-          <button
-            className={wrongOnly ? selectedButton : button}
-            aria-pressed={wrongOnly}
-            onClick={() => {
-              endSession();
-              setWrongOnly(true);
-            }}
-          >
-            <RotateCcw size={16} />
-            <span>Ôn mục sai ({wrongCount})</span>
-          </button>
-        </div>
-
-        {/* Chỉ số Đã thuộc trong Unit */}
-        <span className="text-sm font-medium text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80 shrink-0">
-          Đã thuộc: <strong className="text-[#1B5E20]">{masteredCount}</strong>/{unit.words.length} từ
-        </span>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {(["word","example"] as const).map(m=><button key={m} className={mode===m?selectedButton:button}
+          aria-pressed={mode===m} onClick={()=>{if(mode!==m){endSession();setMode(m);}}}>{m==="word"?"Từ vựng":"Câu ví dụ"}</button>)}
+        {[false,true].map(only=><button key={String(only)} className={!target&&wrongOnly===only?selectedButton:button}
+          aria-pressed={!target&&wrongOnly===only} onClick={()=>{if(target||wrongOnly!==only){endSession();setWrongOnly(only)}}}>
+          {only?'Ôn sai ('+wrongCount+')':'Cả bài'}</button>)}
       </div>
+      {target && <p className="text-sm text-emerald-800">Đang ôn riêng một mục. Chọn “Cả bài” để quay lại.</p>}
+      <details><summary className="text-sm text-slate-600">Tốc độ {speed}× · Gợi ý nghĩa · Âm báo</summary>
       <div className="flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4">
         <label className="flex items-center gap-2 text-sm font-semibold">
           Tốc độ
@@ -307,25 +259,25 @@ export default function TangoPractice() {
           />
           <span className="flex items-center gap-1.5 font-medium text-slate-700">
             {soundFx ? <Volume2 size={16} className="text-[#1B5E20]" /> : <VolumeX size={16} className="text-slate-400" />}
-            <span>Âm thanh Ting ting khi đối chiếu</span>
+            <span>Âm báo khi kiểm tra</span>
           </span>
         </label>
-      </div>
+      </div></details>
     </section>
 
-    <section aria-label="Bài tập nghe và gõ" className="rounded-3xl border border-[#A5DEE5] bg-white p-5 shadow-sm sm:p-8">
-      {!queue && <div className="space-y-4 py-6 text-center"><Headphones className="mx-auto h-12 w-12 text-teal-700" /><h2 className="text-2xl font-bold">Sẵn sàng nghe và gõ?</h2><p className="text-slate-600">{wrongOnly ? `${wrongCount} mục cần ôn trong Unit này.` : `${unit.words.length} mục · Gõ Kanji hoặc cách đọc Hiragana.`}</p><button className={selectedButton} disabled={!ready || (wrongOnly && !wrongCount)} onClick={begin}>Bắt đầu học</button>{wrongOnly && !wrongCount && <p className="text-sm text-emerald-800">Không có mục sai. Bạn có thể chuyển sang học tất cả hoặc chọn Unit khác.</p>}</div>}
+    <section aria-label="Bài tập nghe và gõ" className="rounded-3xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-8">
+      {!queue && <div className="space-y-3 text-center"><Headphones className="hidden sm:block mx-auto h-10 w-10 text-emerald-700" /><h2 className="text-2xl font-bold">Sẵn sàng nghe và gõ?</h2><p className="text-slate-600">{target ? 'Nghe và gõ lại mục cần ôn.' : wrongOnly ? `${wrongCount} mục cần ôn trong Unit này.` : `${unit.words.length} mục · Gõ Kanji hoặc cách đọc Hiragana.`}</p><button className={selectedButton} disabled={!ready || (wrongOnly && !wrongCount)} onClick={begin}>Bắt đầu học</button>{wrongOnly && !wrongCount && <p className="text-sm text-emerald-800">Không có mục sai. Bạn có thể chuyển sang học tất cả hoặc chọn Unit khác.</p>}</div>}
       {word && <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold text-slate-800">{mode === "word" ? "Từ vựng" : "Câu ví dụ"} {index + 1}/{queue!.length} <span className="text-sm font-normal text-slate-500">· STT {word.stt}</span></h2><button className={`${button} !bg-[#A5DEE5]`} onClick={replay} aria-keyshortcuts="Alt+R"><Volume2 size={18} />Phát lại (Alt + R)</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold text-slate-800">{mode === "word" ? "Từ vựng" : "Câu ví dụ"} {index + 1}/{queue!.length} <span className="text-sm font-normal text-slate-500">· STT {word.stt}</span></h2><button className={`${button} !bg-emerald-50`} onClick={replay} aria-keyshortcuts="Alt+R"><Volume2 size={18} />Phát lại (Alt + R)</button></div>
         <p className="text-sm text-slate-600" role="status">{status}</p>
         {showMeaning && <p className="rounded-xl bg-[#FEFDCA] p-4 leading-7">{mode === "word" ? word.meaning : word.example.meaning}</p>}
         <form onSubmit={(event) => { event.preventDefault(); if (!composing.current && Date.now() - compositionEnded.current > 100) submit(); }}>
           <label htmlFor="tango-answer" className="mb-3 block font-semibold text-slate-700">{mode === "word" ? "Gõ từ bạn vừa nghe" : "Gõ toàn bộ câu bạn vừa nghe"}</label>
           <input ref={inputRef} id="tango-answer" value={answer} readOnly={result !== null} lang="ja" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={1000}
-            onChange={(event) => { setAnswer(event.target.value); setInputMessage(""); }}
+            onChange={(event) => { touch(); setAnswer(event.target.value); setInputMessage(""); }}
             onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; compositionEnded.current = Date.now(); }}
             onKeyDown={(event) => { if (event.key === "Enter" && (event.repeat || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229 || composing.current || Date.now() - compositionEnded.current < 100)) event.preventDefault(); }}
-            aria-describedby="tango-keyboard tango-input-message" className="w-full rounded-2xl border-2 border-[#A5DEE5] p-4 font-japanese text-xl leading-8 outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-50 read-only:bg-slate-50 sm:text-2xl" placeholder="日本語で入力…" />
+            aria-describedby="tango-keyboard tango-input-message" className="w-full rounded-2xl border-2 border-emerald-200 p-4 font-japanese text-xl leading-8 outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-50 read-only:bg-slate-50 sm:text-2xl" placeholder="日本語で入力…" />
           <p id="tango-input-message" role="alert" className="mt-2 text-sm text-rose-700">{inputMessage}</p>
           <button type="submit" className={`${selectedButton} mt-4`}>{result === null ? "Kiểm tra (Enter)" : index + 1 === queue!.length ? "Hoàn tất lượt học (Enter)" : "Tiếp theo (Enter)"}</button>
         </form>
@@ -342,12 +294,20 @@ export default function TangoPractice() {
           }}>{progress[progressKey(word, mode)]?.mastered ? "Bỏ đánh dấu đã thuộc" : "Tôi đã thuộc mục này"}</button>
         </div>}
       </div>}
-      {finished && <div className="space-y-4 py-6 text-center"><h2 className="text-2xl font-bold">Đã hoàn thành lượt học</h2><p className="text-lg">Đúng {sessionCorrect}/{queue!.length} mục trong lượt này.</p><p className="text-slate-600">Unit hiện còn {wrongCount} mục sai ở chế độ {mode === "word" ? "từ vựng" : "câu ví dụ"}.</p><button className={selectedButton} onClick={begin} disabled={wrongOnly && !wrongCount}>Học lại lựa chọn hiện tại</button></div>}
-      <p id="tango-keyboard" className="mt-6 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-600">Enter: kiểm tra, rồi chuyển mục · Alt + R: nghe lại · Alt + S: đổi tốc độ · Tab: chuyển điều khiển. Enter xác nhận chữ trong bộ gõ Nhật không chấm bài. Dấu câu và khoảng trắng được bỏ qua; vẫn phân biệt âm dài, âm ngắt và trợ từ.</p>
+      {finished && <div className="space-y-4 py-6 text-center"><h2 className="text-2xl font-bold">Đã hoàn thành lượt học</h2><p className="text-lg">Đúng {sessionCorrect}/{queue!.length} mục trong lượt này.</p><p className="text-slate-600">Bài hiện còn {wrongCount} mục sai ở chế độ {mode === "word" ? "từ vựng" : "câu ví dụ"}.</p><button className={selectedButton} onClick={begin} disabled={wrongOnly && !wrongCount}>Học lại lựa chọn hiện tại</button></div>}
+      <details><summary className="text-sm mt-3 text-slate-600">Phím tắt và cách chấm</summary><p id="tango-keyboard" className="mt-6 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-600">Enter: kiểm tra, rồi chuyển mục · Alt + R: nghe lại · Alt + S: đổi tốc độ · Tab: chuyển điều khiển. Enter xác nhận chữ trong bộ gõ Nhật không chấm bài. Dấu câu và khoảng trắng được bỏ qua; vẫn phân biệt âm dài, âm ngắt và trợ từ.</p></details>
     </section>
 
-    <details className="rounded-2xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-bold text-slate-800">Tiến độ Unit · {mode === "word" ? "Từ vựng" : "Câu ví dụ"}</summary><p className="my-3 text-sm leading-6 text-slate-600">Đúng 2 lần liên tiếp sẽ tự đánh dấu đã thuộc. Trả lời sai bỏ trạng thái đã thuộc; trả lời đúng khi ôn sẽ đưa mục ra khỏi danh sách sai. Hai chế độ lưu riêng.</p><ul className="divide-y divide-slate-100">{unit.words.map((item) => { const state = progress[progressKey(item, mode)]; return <li key={item.id} className="flex flex-wrap justify-between gap-3 py-3"><span lang="ja" className="font-japanese">{item.stt}. {item.kanji}（{item.hiragana}）</span><span className="text-sm text-slate-600">{state?.wrong ? "Cần ôn lại" : state?.mastered ? "Đã thuộc" : state?.attempts ? "Đang học" : "Chưa học"} · {state?.correct || 0}/{state?.attempts || 0} lượt đúng</span></li>; })}</ul></details>
+    <details className="rounded-2xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-bold text-slate-800">Tiến độ bài · {mode === "word" ? "Từ vựng" : "Câu ví dụ"}</summary><p className="my-3 text-sm leading-6 text-slate-600">Đúng 2 lần liên tiếp sẽ tự đánh dấu đã thuộc. Trả lời sai bỏ trạng thái đã thuộc; trả lời đúng khi ôn sẽ đưa mục ra khỏi danh sách sai. Hai chế độ lưu riêng.</p><ul className="divide-y divide-slate-100">{unit.words.map((item) => { const state = progress[progressKey(item, mode)]; return <li key={item.id} className="flex flex-wrap justify-between gap-3 py-3"><span lang="ja" className="font-japanese">{item.stt}. {item.kanji}（{item.hiragana}）</span><span className="text-sm text-slate-600">{state?.wrong ? "Cần ôn lại" : state?.mastered ? "Đã thuộc" : state?.attempts ? "Đang học" : "Chưa học"} · {state?.correct || 0}/{state?.attempts || 0} lượt đúng</span></li>; })}</ul></details>
 
+    <details className="study-surface">
+      <summary>Quản lý kho từ · {customData?'Kho cá nhân':'Tango N3'}</summary>
+      <div className="flex gap-3 flex-wrap pt-3">
+        <button className={button} onClick={()=>setShowJsonModal(true)}><Plus size={16}/>Thêm Tango N3</button>
+        {customData&&<button className={button} onClick={handleResetToSample}><RefreshCw size={16}/>Khôi phục kho chuẩn</button>}
+      </div>
+      <p className="mt-2 text-sm text-slate-600">Khi thiếu tệp âm thanh, thiết bị cần có giọng đọc tiếng Nhật.</p>
+    </details>
     {/* POPUP MODAL: THÊM TANGO N3 BẰNG JSON */}
     {showJsonModal && (
       <div
@@ -387,7 +347,7 @@ export default function TangoPractice() {
             <div className="rounded-2xl bg-[#E8F5E9]/60 border-2 border-[#A5D6A7] p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-bold text-[#1B5E20] flex items-center gap-1.5 uppercase tracking-wider">
-                  <Sparkles size={16} className="text-[#2E7D32]" /> Kho từ vựng chuẩn Tango N3 (Dữ liệu thật đã cào)
+                  <Sparkles size={16} className="text-[#2E7D32]" /> Kho từ vựng chuẩn Tango N3
                 </span>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1B5E20] text-white">
                   12 Chapter · 60 Unit · 1.392 Từ

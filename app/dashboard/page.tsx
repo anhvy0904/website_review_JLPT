@@ -270,10 +270,10 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="study-page space-y-6">
       <h1 className="text-3xl font-bold text-emerald-950">Tiến độ học tập</h1>
       <StudyOverview variant="progress" />
-      <details className="study-surface space-y-6"><summary className="cursor-pointer font-semibold">Báo cáo chi tiết luyện đề và chuyên đề trước đây</summary>
+      <details className="study-surface space-y-6"><summary className="cursor-pointer font-semibold">Chi tiết luyện đề và chuyên đề</summary>
 
       {/* Page Title & Navigation Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

@@ -9,6 +9,7 @@ import {
   Sparkles,
   Compass,
   Table,
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Volume2,
@@ -75,30 +76,19 @@ export default function KeigoHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f3fbf7] py-10 px-4 sm:px-6 lg:px-8 space-y-12">
-      <div className="max-w-7xl mx-auto space-y-10">
-        {/* Header Breadcrumb & Title */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-            <Crown className="w-3.5 h-3.5" />
-            <span>Chuyên Đề Kính Ngữ N3 — Module B</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            敬語（けいご）を学ぼう — Học Kính Ngữ Tiếng Nhật
-          </h1>
-
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Nắm chắc ranh giới giữa <b>尊敬語</b>, <b>謙譲語</b>, <b>丁寧語</b> và quy tắc <b>Trong – Ngoài (内・外)</b> để không bao giờ mất điểm trong kỳ thi JLPT N3 và tự tin giao tiếp thương mại.
-          </p>
-        </div>
+    <div className="study-page">
+      <div className="space-y-5">
+        <Link href="/learn" className="study-back"><ArrowLeft/>Học bài</Link>
+        <header><h1>Kính ngữ</h1>
+          <p className="text-slate-600 mt-1">Chọn cách nói theo vai trò người nói, người nghe và người thực hiện hành động.</p>
+        </header>
 
         {/* 3 MAIN CATEGORIES CARDS + 2 SPECIAL TOPICS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1: Sonkeigo */}
           <Link
             href="/learn/keigo/sonkeigo"
-            className="group bg-white p-7 rounded-3xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
+            className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -135,7 +125,7 @@ export default function KeigoHubPage() {
           {/* Card 2: Kenjougo */}
           <Link
             href="/learn/keigo/kenjougo"
-            className="group bg-white p-7 rounded-3xl border border-slate-200/90 hover:border-indigo-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
+            className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-indigo-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
@@ -172,15 +162,15 @@ export default function KeigoHubPage() {
           {/* Card 3: Teineigo */}
           <Link
             href="/learn/keigo/teineigo"
-            className="group bg-white p-7 rounded-3xl border border-slate-200/90 hover:border-blue-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
+            className="group bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Sparkles className="w-6 h-6" />
               </div>
 
               <div>
-                <span className="text-xs font-bold text-blue-600 font-japanese block">
+                <span className="text-xs font-bold text-emerald-600 font-japanese block">
                   ていねいご
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-900 font-japanese">
@@ -195,12 +185,12 @@ export default function KeigoHubPage() {
                 Lời nói trang nhã, nhã nhặn hướng tới người nghe: đuôi <b>です</b>, <b>ます</b>, và <b>でございます</b>.
               </p>
 
-              <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 text-[11px] text-blue-950 font-semibold">
+              <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 text-[11px] text-emerald-950 font-semibold">
                 Mục đích: Thái độ nhã nhặn, tôn trọng chung
               </div>
             </div>
 
-            <div className="pt-2 flex items-center text-xs font-bold text-blue-600 group-hover:text-blue-800 gap-1">
+            <div className="pt-2 flex items-center text-xs font-bold text-emerald-600 group-hover:text-emerald-800 gap-1">
               <span>Xem chi tiết công thức</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -354,4 +344,3 @@ export default function KeigoHubPage() {
     </div>
   );
 }
-

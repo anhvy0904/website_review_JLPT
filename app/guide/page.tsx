@@ -33,9 +33,10 @@ export default function GuidePage() {
 
       <section className="study-surface space-y-3">
         <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
-        <p>Trang chủ đưa bạn trở lại bài đang học. Trong Học bài, chọn chuyên đề; với tượng hình – tượng thanh, chọn bài rồi bấm “Bắt đầu bài học” để đi từ danh sách, flashcard đến kiểm tra. Bạn có thể chọn trực tiếp hoạt động khác hoặc học bài tiếp theo.</p>
-        <p>“Đã học” là đã học qua nội dung. “Đã nắm” ở tượng hình – tượng thanh cần kiểm tra đủ từ và đạt ít nhất 80%. Từ trả lời sai hoặc chưa nhớ vẫn có trong Ôn tập; tự đánh giá flashcard không thay thế kết quả kiểm tra.</p>
-        <p>Tiến độ được lưu trên trình duyệt và thiết bị hiện tại. Trang Tiến độ tổng hợp hoạt động mới; lịch sử luyện đề và chuyên đề cũ vẫn nằm trong báo cáo chi tiết.</p>
+        <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
+        <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>
+        <p>Để được ghi nhận “Đã nắm”, hãy làm đủ bài kiểm tra và đạt ít nhất 80% số từ. Mỗi từ cần đúng ở tất cả ngữ cảnh. Ôn trắc nghiệm sẽ cập nhật mức độ nắm bài, còn tự đánh giá thẻ giúp lên lịch ôn.</p>
+        <p>Tiến độ lưu trên trình duyệt của thiết bị này. Trang Tiến độ có lịch tuần, từ hay sai và báo cáo luyện đề.</p>
         <Link href="/" className="study-secondary">Về trang chủ để học tiếp</Link>
       </section>
       {/* Phần 1: Cấu trúc bài thi N3 */}
@@ -289,4 +290,3 @@ export default function GuidePage() {
     </div>
   );
 }
-

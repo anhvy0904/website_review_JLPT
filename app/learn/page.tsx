@@ -1,4 +1,6 @@
-import Link from 'next/link';
 import { learningCatalog } from '@/lib/learningCatalog';
+import { LearningHub } from '@/components/LearningCards';
 export const metadata = { title: 'Học bài | Học cùng VuyAnh' };
-export default function LearningHubPage() { return <div className="study-page space-y-8"><header><h1>Học bài</h1><p className="mt-2 text-slate-600">Chọn kiến thức bạn muốn cải thiện. Nếu chưa biết bắt đầu từ đâu, hãy thử một bài từ vựng ngắn.</p></header><Link href="/learn/onomatopoeia" className="study-primary inline-flex">Bắt đầu với tượng hình – tượng thanh</Link>{['Từ vựng','Ngữ pháp và chuyên đề','Kỹ năng'].map(group => <section key={group}><h2 className="mb-4">{group}</h2><div className="grid sm:grid-cols-2 gap-4">{learningCatalog.filter(item=>item.group===group).map(item=><Link key={item.href} href={item.href} className="study-surface hover:border-emerald-500"><h3 className="font-bold text-lg">{item.title}</h3><p className="mt-2 text-slate-600">{item.description}</p><p className="mt-3 text-sm text-emerald-800">Mục tiêu: {item.goal}</p></Link>)}</div></section>)}<p className="text-sm text-slate-600">Các bộ flashcard cá nhân vẫn có trong <Link href="/flashcards" className="underline">Ôn tập · Quản lý flashcard</Link>.</p></div>; }
+export default function LearningHubPage() {
+  return <LearningHub catalog={learningCatalog} />;
+}

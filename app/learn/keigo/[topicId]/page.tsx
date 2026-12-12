@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { LearningQuizPlayer, LearningQuizItem } from "@/components/LearningQuizPlayer";
-import { markLessonCompleted } from "@/lib/learningStorage";
+import { recordLesson } from "@/lib/study";
+import { markLessonCompleted, getLearningProgress } from "@/lib/learningStorage";
 import {
   ArrowLeft,
   Crown,
@@ -22,6 +23,7 @@ export default function KeigoTopicDetailPage() {
   const params = useParams();
   const topicId = params?.topicId as string;
 
+  const [isCompleted,setIsCompleted]=useState(false);
   const [topicData, setTopicData] = useState<any>(null);
   const [quizzes, setQuizzes] = useState<LearningQuizItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,7 +38,7 @@ export default function KeigoTopicDetailPage() {
       })
       .then((data) => {
         setTopicData(data);
-        markLessonCompleted("keigo", topicId);
+        setIsCompleted(getLearningProgress().completedKeigoLessons.includes(topicId));
       })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
@@ -47,7 +49,7 @@ export default function KeigoTopicDetailPage() {
       .then((allQuizzes: LearningQuizItem[]) => {
         if (Array.isArray(allQuizzes)) {
           const matched = allQuizzes.filter((q) => q.topicId === topicId);
-          setQuizzes(matched.length > 0 ? matched : allQuizzes);
+          setQuizzes(matched);
         }
       })
       .catch((err) => console.error(err));
@@ -84,44 +86,25 @@ export default function KeigoTopicDetailPage() {
     );
   }
 
+  function complete() {
+    markLessonCompleted('keigo',topicId);
+    recordLesson("grammar:keigo:"+topicId,undefined,undefined,false,topicData?.titleVi);
+    setIsCompleted(true);
+  }
+
   return (
-    <div className="min-h-screen bg-[#f3fbf7] py-10 px-4 sm:px-6 lg:px-8 space-y-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between">
-          <Link
-            href="/learn/keigo"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Quay lại trang Kính ngữ tổng quan</span>
-          </Link>
+    <div className="study-page lesson-page">
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link href="/learn/keigo" className="study-back"><ArrowLeft/>Kính ngữ</Link>
 
-          <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Đã ghi nhận hoàn thành</span>
-          </span>
+          {quizzes.length>0&&<a href="#practice" className="study-back">Luyện tập ↓</a>}
         </div>
-
-        {/* HERO TITLE CARD */}
-        <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              Kính Ngữ & Khiêm Nhường Ngữ N3
-            </span>
-            <span className="text-xs font-semibold text-slate-400 font-mono">
-              /learn/keigo/{topicId}
-            </span>
-          </div>
-
-          <div className="border-b border-slate-100 pb-4">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-japanese">
-              {topicData.titleJa}
-            </h1>
-            <h2 className="text-xl font-bold text-emerald-700 mt-1">
-              {topicData.titleVi}
-            </h2>
-          </div>
+        <div className="study-surface space-y-3">
+          <header>
+            <h1>{topicData.titleVi}</h1>
+            <p lang="ja" className="font-japanese mt-1 text-emerald-800 text-xl">{topicData.titleJa}</p>
+          </header>
 
           {topicData.conceptVi && (
             <p className="text-sm text-slate-700 leading-relaxed">
@@ -144,7 +127,7 @@ export default function KeigoTopicDetailPage() {
 
         {/* FORMULA RULES SECTION */}
         {topicData.formulaRules && topicData.formulaRules.length > 0 && (
-          <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/90 shadow-sm space-y-5">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-5">
             <div className="flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-emerald-600" />
               <h2 className="text-lg font-bold text-slate-900">
@@ -201,7 +184,7 @@ export default function KeigoTopicDetailPage() {
 
         {/* SPECIAL VERBS TABLE IF AVAILABLE */}
         {(topicData.specialVerbs || topicData.verbs) && (
-          <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/90 shadow-sm space-y-5">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-5">
             <div className="flex items-center gap-2">
               <Table className="w-5 h-5 text-amber-600" />
               <h2 className="text-lg font-bold text-slate-900">
@@ -274,7 +257,7 @@ export default function KeigoTopicDetailPage() {
 
         {/* SITUATIONS IN BUSINESS */}
         {topicData.situationsVi && topicData.situationsVi.length > 0 && (
-          <div className="bg-white p-7 sm:p-9 rounded-3xl border border-slate-200/90 shadow-sm space-y-5">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-5">
             <h2 className="text-lg font-bold text-slate-900">
               Tình Huống Hội Thoại & Công Sở Thực Tế
             </h2>
@@ -332,8 +315,13 @@ export default function KeigoTopicDetailPage() {
         )}
 
         {/* QUIZZES FOR THIS TOPIC */}
+        <div className="flex justify-center">
+          {isCompleted ? <span className="study-back" role="status"><CheckCircle2/>Đã học bài này</span>
+            :<button className="study-secondary" onClick={complete}>Đánh dấu đã học</button>}
+        </div>
         {quizzes.length > 0 && (
           <LearningQuizPlayer
+            onFinish={complete}
             module="keigo"
             quizzes={quizzes}
             title={`Luyện Tập: ${topicData.titleJa} (${topicData.titleVi})`}
@@ -343,4 +331,3 @@ export default function KeigoTopicDetailPage() {
     </div>
   );
 }
-

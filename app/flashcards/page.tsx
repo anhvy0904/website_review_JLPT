@@ -65,7 +65,9 @@ export default function FlashcardsPage() {
   useEffect(()=>{
     try {
       const raw=localStorage.getItem('jlptn3:v2:personal-flashcards');
-      if(raw){
+      const target=new URLSearchParams(window.location.search).get('target');
+      if(target){savedCard.current=target;setActiveFilter('all');}
+      else if(raw){
         const s=JSON.parse(raw);
         if(typeof s.folder!=='string'||!['all','due','new','learning','mastered','starred'].includes(s.filter)||!['deck','list'].includes(s.view)||typeof s.query!=='string'||typeof s.flipped!=='boolean')throw new Error('Invalid session');
         setSelectedFolder(s.folder);setActiveFilter(s.filter);setViewMode(s.view);setSearchQuery(s.query);setIsFlipped(s.flipped);savedCard.current=typeof s.cardId==='string'?s.cardId:null;
@@ -181,7 +183,7 @@ export default function FlashcardsPage() {
     try{localStorage.setItem('jlptn3:v2:personal-flashcards',JSON.stringify({folder:selectedFolder,filter:activeFilter,view:viewMode,query:searchQuery,cardId:currentCard?.id||null,flipped:isFlipped}));}
     catch{setSessionError('Không lưu được vị trí flashcard trên thiết bị này.');}
   },[sessionRestored,selectedFolder,activeFilter,viewMode,searchQuery,currentCard?.id,isFlipped]);
-  useStudySession({id:'personal:flashcards',topic:'Flashcard cá nhân',title:'Bộ thẻ cá nhân',mode:'flashcards',href:'/flashcards',position:currentIndex,total:filteredCards.length},sessionRestored&&!!currentCard);
+  const touch = useStudySession({id:'personal:flashcards',topic:'Flashcard cá nhân',title:'Bộ thẻ cá nhân',mode:'flashcards',href:'/flashcards',position:currentIndex,total:filteredCards.length},sessionRestored&&!!currentCard);
 
   // Web Speech API
   const speakText = useCallback((text: string) => {
@@ -196,17 +198,18 @@ export default function FlashcardsPage() {
   // Navigation handlers
   const handleNext = useCallback(() => {
     if (filteredCards.length === 0) return;
-    setIsFlipped(false);
+    touch(); setIsFlipped(false);
     setCurrentIndex((prev) => (prev + 1) % filteredCards.length);
-  }, [filteredCards.length]);
+  }, [filteredCards.length,touch]);
 
   const handlePrev = useCallback(() => {
     if (filteredCards.length === 0) return;
-    setIsFlipped(false);
+    touch(); setIsFlipped(false);
     setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
-  }, [filteredCards.length]);
+  }, [filteredCards.length,touch]);
 
   const handleFlip = useCallback(() => {
+    touch();
     setIsFlipped((prev) => {
       const next = !prev;
       if (next && autoSpeech && currentCard) {
@@ -214,12 +217,13 @@ export default function FlashcardsPage() {
       }
       return next;
     });
-  }, [autoSpeech, currentCard, speakText]);
+  }, [autoSpeech, currentCard, speakText, touch]);
 
   // Review flashcard according to Anki SM-2 rating
   const handleRateCard = useCallback(
     (rating: FlashcardRating) => {
       if (!currentCard) return;
+      touch();
       const updated = reviewFlashcard(currentCard.id, rating, currentCard.examId);
       if (updated) {
         recordStudyItem({id:'card:'+currentCard.id,topic:'Flashcard cá nhân',lessonId:currentCard.examId || 'cards',label:currentCard.word,href:'/flashcards',correct:rating === 'good' || rating === 'easy'},updated.dueDate);
@@ -245,7 +249,7 @@ export default function FlashcardsPage() {
         }
       }
     },
-    [currentCard, reloadCards, filteredCards.length, currentIndex]
+    [currentCard, reloadCards, filteredCards.length, currentIndex, touch]
   );
 
   // Toggle Starred
@@ -352,31 +356,19 @@ export default function FlashcardsPage() {
   const currentFolderInfo = folders.find((f) => f.examId === selectedFolder);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="study-page lesson-page space-y-3">
       {sessionError && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-950">{sessionError}</p>}
       {/* Toast notification khi chọn đánh giá SRS */}
       {reviewToast && (
-        <div className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-semibold shadow-xl backdrop-blur-xs border border-white/10 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-semibold shadow-xl backdrop-blur-xs border border-white/10 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <Check className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{reviewToast.message}</span>
         </div>
       )}
 
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F5E9] border border-[#A5D6A7] text-[#1B5E20] text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-[#2E7D32]" />
-            <span>Sổ Tay Flashcard JLPT N3 • Lặp Lại Ngắt Quãng Anki (SRS) 🌸</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1B5E20] tracking-tight">
-            Flashcard Từ Vựng & Chu Kỳ Ôn Tập Anki
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600">
-            Tính toán ngày ôn lặp lại chuẩn thuật toán SM-2 của Anki, tự động nhắc nhở từ vựng đến hạn mỗi ngày.
-          </p>
-        </div>
-
+      <Link href="/review" className="study-back">← Ôn tập</Link>
+      <div className="flex flex-wrap gap-2 justify-between items-center">
+        <h1>Flashcard cá nhân</h1>
         <div className="flex flex-wrap items-center gap-2">
           {allCards.length > 0 && (
             <>
@@ -412,7 +404,8 @@ export default function FlashcardsPage() {
         </div>
       </div>
 
-      {/* ANKI SRS STATS DASHBOARD BANNER */}
+      {allCards.length>0&&<details className="study-surface">
+        <summary className="font-semibold">{srsStats.dueToday} thẻ đến hạn · Thống kê và thư mục</summary>
       {allCards.length > 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {/* Cần ôn hôm nay */}
@@ -574,6 +567,7 @@ export default function FlashcardsPage() {
         </div>
       </div>
 
+      </details>}
       {allCards.length === 0 ? (
         /* EMPTY STATE KHI CHƯA CÓ FLASHCARD */
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm text-center space-y-6">

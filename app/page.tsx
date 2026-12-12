@@ -1,2 +1,10 @@
 import StudyOverview from '@/components/StudyOverview';
-export default function HomePage(){return <div className="study-page space-y-6"><header className="flex items-center gap-3"><img src="/images/mascot-frog.jpg" width={48} height={48} alt="Ếch VuyAnh" className="rounded-xl"/><div><h1>Hôm nay bạn muốn tiến thêm một chút?</h1><p className="text-slate-600 mt-1">Tiếp tục từ nơi bạn đã dừng, hoặc dành ít phút ôn lại.</p></div></header><StudyOverview/></div>;}
+import { learningCatalog, firstLesson } from '@/lib/learningCatalog';
+
+export default function HomePage() {
+  return (
+    <div className="study-page">
+      <StudyOverview catalog={learningCatalog} firstLesson={firstLesson} />
+    </div>
+  );
+}

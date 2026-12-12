@@ -189,19 +189,11 @@ export default function ExamDetailPage() {
             {exam.title}
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed">
-            {exam.description}
+            {exam.id.includes('kanji')?'Chuyên đề Kanji':'Từ vựng, ngữ pháp và đọc hiểu'} · Không có phần nghe. Đáp án và lời giải dùng để tham khảo.
           </p>
         </div>
 
-        {/* Provenance info */}
-        {exam.source && (
-          <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-100">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="truncate">
-              Nguồn: <strong className="text-slate-700">{exam.source.fileName}</strong> • Đã xác minh đáp án chuẩn
-            </span>
-          </div>
-        )}
+        {exam.status==='draft'&&<p className="rounded-xl bg-amber-50 p-3 text-amber-900">Bản nháp chưa kiểm duyệt. Đáp án và giải thích có thể thay đổi.</p>}
       </div>
 
       {/* Mode Selection */}
@@ -295,4 +287,3 @@ export default function ExamDetailPage() {
     </div>
   );
 }
-

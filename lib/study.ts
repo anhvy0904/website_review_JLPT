@@ -1,69 +1,296 @@
 export const STUDY_KEY = 'jlptn3:v2:study';
 export const MASTERY_THRESHOLD = 0.8;
-export type StudySession = { id: string; topic: string; title: string; mode: string; href: string; position: number; total: number; updatedAt: string; finished?: boolean };
-export type StudyItem = { id: string; topic: string; lessonId: string; label: string; href: string; correct: boolean | null; due: string; streak: number; updatedAt: string };
-export type StudyLesson = { id: string; exposed: boolean; accuracy?: number; coverage?: number; updatedAt: string };
-export type StudyData = { version: 2; sessions: Record<string, StudySession>; items: Record<string, StudyItem>; lessons: Record<string, StudyLesson>; days: Record<string, { seconds: number; learned: string[]; reviewed: string[] }> };
-export function emptyStudy(): StudyData { return { version: 2, sessions: {}, items: {}, lessons: {}, days: {} }; }
+export type StudySession = {
+  id: string;
+  topic: string;
+  title: string;
+  mode: string;
+  href: string;
+  position: number;
+  total: number;
+  updatedAt: string;
+  finished?: boolean;
+  engaged?: boolean;
+};
+export type StudyItem = {
+  id: string;
+  topic: string;
+  lessonId: string;
+  label: string;
+  href: string;
+  correct: boolean | null;
+  due: string;
+  streak: number;
+  mistakes?: number;
+  updatedAt: string;
+};
+export type StudyLesson = {
+  id: string;
+  title?: string;
+  exposed: boolean;
+  accuracy?: number;
+  coverage?: number;
+  answers?: Record<string, boolean>;
+  score?: number;
+  questions?: number;
+  assessedAt?: string;
+  updatedAt: string;
+};
+export type StudyData = {
+  version: 2;
+  goals?: Goals;
+  sessions: Record<string, StudySession>;
+  items: Record<string, StudyItem>;
+  lessons: Record<string, StudyLesson>;
+  days: Record<string, { seconds: number; learned: string[]; reviewed: string[] }>;
+};
+export function emptyStudy(): StudyData {
+  return { version: 2, sessions: {}, items: {}, lessons: {}, days: {} };
+}
 const record = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v);
 export function validStudy(v: unknown): v is StudyData {
-  if (!record(v) || v.version !== 2 || !['sessions','items','lessons','days'].every(k => record(v[k]))) return false;
-  const strings = (x: Record<string, any>, keys: string[]) => keys.every(k => typeof x[k] === 'string');
-  return Object.values(v.sessions).every(s => record(s) && strings(s,['id','topic','title','mode','href','updatedAt']) && s.href.startsWith('/') && Number.isFinite(s.position) && s.position >= 0 && Number.isFinite(s.total) && s.total >= 0)
-    && Object.values(v.items).every(i => record(i) && strings(i,['id','topic','lessonId','label','href','due','updatedAt']) && i.href.startsWith('/') && (i.correct === null || typeof i.correct === 'boolean') && Number.isFinite(i.streak))
-    && Object.values(v.lessons).every(l => record(l) && strings(l,['id','updatedAt']) && typeof l.exposed === 'boolean' && (l.accuracy === undefined || (Number.isFinite(l.accuracy) && l.accuracy >= 0 && l.accuracy <= 1)))
-    && Object.values(v.days).every(d => record(d) && Number.isFinite(d.seconds) && d.seconds >= 0 && Array.isArray(d.learned) && d.learned.every((id: unknown) => typeof id === 'string') && Array.isArray(d.reviewed) && d.reviewed.every((id: unknown) => typeof id === 'string'));
+  if (!record(v) || v.version !== 2 || !['sessions', 'items', 'lessons', 'days'].every((k) => record(v[k])))
+    return false;
+  const strings = (x: Record<string, any>, keys: string[]) => keys.every((k) => typeof x[k] === 'string');
+  return (
+    Object.values(v.sessions).every(
+      (s) =>
+        record(s) &&
+        strings(s, ['id', 'topic', 'title', 'mode', 'href', 'updatedAt']) &&
+        s.href.startsWith('/') &&
+        Number.isFinite(s.position) &&
+        s.position >= 0 &&
+        Number.isFinite(s.total) &&
+        s.total >= 0,
+    ) &&
+    Object.values(v.items).every(
+      (i) =>
+        record(i) &&
+        strings(i, ['id', 'topic', 'lessonId', 'label', 'href', 'due', 'updatedAt']) &&
+        i.href.startsWith('/') &&
+        (i.correct === null || typeof i.correct === 'boolean') &&
+        Number.isFinite(i.streak),
+    ) &&
+    Object.values(v.lessons).every(
+      (l) =>
+        record(l) &&
+        strings(l, ['id', 'updatedAt']) &&
+        typeof l.exposed === 'boolean' &&
+        (l.title === undefined || typeof l.title === 'string') &&
+        (l.answers === undefined ||
+          (record(l.answers) && Object.values(l.answers).every((v) => typeof v === 'boolean'))) &&
+        (l.accuracy === undefined || (Number.isFinite(l.accuracy) && l.accuracy >= 0 && l.accuracy <= 1)),
+    ) &&
+    Object.values(v.days).every(
+      (d) =>
+        record(d) &&
+        Number.isFinite(d.seconds) &&
+        d.seconds >= 0 &&
+        Array.isArray(d.learned) &&
+        d.learned.every((id: unknown) => typeof id === 'string') &&
+        Array.isArray(d.reviewed) &&
+        d.reviewed.every((id: unknown) => typeof id === 'string'),
+    )
+  );
 }
-export function dayKey(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+export function dayKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
 export function readStudy(): StudyData {
   if (typeof window === 'undefined') return emptyStudy();
   try {
     const value = JSON.parse(localStorage.getItem(STUDY_KEY) || 'null');
     if (!validStudy(value)) return emptyStudy();
-    return { ...emptyStudy(), ...value, sessions: value.sessions || {}, items: value.items || {}, lessons: value.lessons || {}, days: value.days || {} };
-  } catch { return emptyStudy(); }
+    return {
+      ...emptyStudy(),
+      ...value,
+      sessions: value.sessions || {},
+      items: value.items || {},
+      lessons: value.lessons || {},
+      days: value.days || {},
+    };
+  } catch {
+    return emptyStudy();
+  }
 }
 export function updateStudy(change: (data: StudyData) => void) {
   if (typeof window === 'undefined') return;
   try {
     // Preserve malformed original data; never silently replace it.
-    const raw = localStorage.getItem(STUDY_KEY); if (raw && !validStudy(JSON.parse(raw))) throw new Error('Unsupported study data');
-    const data = readStudy(); change(data); localStorage.setItem(STUDY_KEY, JSON.stringify(data));
+    const raw = localStorage.getItem(STUDY_KEY);
+    const data: unknown = raw === null ? emptyStudy() : JSON.parse(raw);
+    if (!validStudy(data)) throw new Error('Unsupported study data');
+    change(data);
+    localStorage.setItem(STUDY_KEY, JSON.stringify(data));
     window.dispatchEvent(new Event('study-updated'));
-  } catch { window.dispatchEvent(new Event('study-storage-error')); }
+  } catch {
+    window.dispatchEvent(new Event('study-storage-error'));
+  }
 }
 export function saveStudySession(session: Omit<StudySession, 'updatedAt'>) {
-  updateStudy(data => { data.sessions[session.id] = { ...session, updatedAt: new Date().toISOString() }; });
-}
-export function recordStudyItem(item: Omit<StudyItem, 'due' | 'streak' | 'updatedAt'>, scheduledDue?: string) {
-  updateStudy(data => {
-    const old = data.items[item.id]; const now = new Date();
-    const streak = item.correct === true ? (old?.streak || 0) + 1 : 0;
-    const due = new Date(now); due.setDate(due.getDate() + (item.correct === true ? Math.min(30, 2 ** Math.min(streak, 4)) : 0));
-    data.items[item.id] = { ...item, streak, due: scheduledDue || dayKey(due), updatedAt: now.toISOString() };
-    const day = data.days[dayKey()] ||= { seconds: 0, learned: [], reviewed: [] };
-    const list = old ? day.reviewed : day.learned; if (!list.includes(item.id)) list.push(item.id);
+  if (!session.total || session.mode === 'list') return;
+  updateStudy((data) => {
+    data.sessions[session.id] = { ...session, engaged: true, updatedAt: new Date().toISOString() };
   });
 }
-export function recordLesson(id: string, results?: { entryId: string; correct: boolean }[], total?: number) {
-  updateStudy(data => {
-    const lesson: StudyLesson = { ...data.lessons[id], id, exposed: true, updatedAt: new Date().toISOString() };
+
+// Only promote deliberate work. Older sessions never had an engagement flag.
+export function resumable(data: StudyData, cardCount: number, activeExamIds: string[]) {
+  return Object.values(data.sessions)
+    .filter((s) => {
+      if (s.finished || !s.total || s.mode === 'list') return false;
+      if (s.id === 'personal:flashcards' && !cardCount) return false;
+      if (s.id.startsWith('exam:')) return activeExamIds.includes(s.id);
+      if (s.id.endsWith(':review') && !s.engaged) {
+        const lesson = s.id.split(':').slice(0, 2).join(':');
+        if (!Object.values(data.items).some((i) => i.lessonId === lesson && needsReview(i))) return false;
+      }
+      return s.engaged || s.position > 0;
+    })
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+type Result = Omit<StudyItem, 'due' | 'streak' | 'updatedAt'>;
+export function recordStudyItems(items: Result[], scheduledDue?: string) {
+  if (!items.length) return;
+  updateStudy((data) => {
+    const now = new Date();
+    const day = (data.days[dayKey(now)] ||= { seconds: 0, learned: [], reviewed: [] });
+    for (const item of items) {
+      const old = data.items[item.id];
+      const streak = item.correct === true ? (old?.streak || 0) + 1 : 0;
+      const due = new Date(now);
+      due.setDate(due.getDate() + (streak ? 2 ** Math.min(streak, 4) : 0));
+      const mistakes = (old?.mistakes ?? (old?.correct === false ? 1 : 0)) + Number(item.correct === false);
+      data.items[item.id] = {
+        ...item,
+        mistakes,
+        streak,
+        due: scheduledDue || dayKey(due),
+        updatedAt: now.toISOString(),
+      };
+      const list = old || item.id.startsWith('card:') ? day.reviewed : day.learned;
+      if (!list.includes(item.id)) list.push(item.id);
+    }
+  });
+}
+export function recordStudyItem(item: Result, scheduledDue?: string) {
+  recordStudyItems([item], scheduledDue);
+}
+
+export type CheckedEntry = { entryId: string; correct: boolean };
+// Repeated prompts test different contexts. Require all of them for this word.
+export function evidence(results: CheckedEntry[]) {
+  const words: Record<string, boolean> = Object.create(null);
+  for (const r of results) words[r.entryId] = (words[r.entryId] ?? true) && r.correct;
+  return words;
+}
+export function recordLesson(
+  id: string,
+  results?: CheckedEntry[],
+  total?: number,
+  retest = false,
+  title?: string,
+) {
+  updateStudy((data) => {
+    const now = new Date().toISOString();
+    const previous = data.lessons[id];
+    const lesson: StudyLesson = {
+      ...previous,
+      id,
+      title: title || previous?.title,
+      exposed: true,
+      updatedAt: now,
+    };
     if (results?.length && total) {
-      const unique = new Map(results.map(item => [item.entryId, item.correct]));
-      const coverage = unique.size / total;
-      // A partial review cannot replace the evidence from a full assessment.
-      if (coverage >= 1) { lesson.coverage = coverage; lesson.accuracy = Array.from(unique.values()).filter(Boolean).length / unique.size; }
+      const checked = evidence(results);
+      const ids = Object.keys(checked);
+      if (ids.length === total && !retest) {
+        lesson.answers = checked;
+        lesson.coverage = 1;
+        lesson.questions = results.length;
+        lesson.score = results.filter((r) => r.correct).length;
+      } else if (
+        retest &&
+        previous?.answers &&
+        Object.keys(previous.answers).length === total &&
+        ids.every((key) => Object.prototype.hasOwnProperty.call(previous.answers, key))
+      ) {
+        // Only a graded retest can revise specific words. Keep original quiz score.
+        lesson.answers = { ...previous.answers, ...checked };
+      }
+      if (lesson.answers && lesson.answers !== previous?.answers) {
+        const values = Object.values(lesson.answers);
+        lesson.accuracy = values.filter(Boolean).length / values.length;
+        lesson.assessedAt = now;
+      }
     }
     data.lessons[id] = lesson;
   });
 }
 export function lessonStatus(data: StudyData, id: string, legacyCompleted = false) {
-  const lesson = data.lessons[id];
-  const items = Object.values(data.items).filter(item => item.lessonId === id);
-  if (items.some(item => item.correct === false && (!lesson?.accuracy || item.updatedAt > lesson.updatedAt)) || (lesson?.accuracy !== undefined && lesson.accuracy < MASTERY_THRESHOLD)) return 'Cần ôn';
-  if (lesson?.accuracy !== undefined && lesson.accuracy >= MASTERY_THRESHOLD && (lesson.coverage || 0) >= 1) return 'Đã nắm';
-  if (lesson?.exposed || legacyCompleted) return 'Đã học';
-  if (Object.values(data.sessions).some(session => session.id.startsWith(`${id}:`))) return 'Đang học';
+  const l = data.lessons[id];
+  const failed = Object.values(data.items).some(
+    (i) =>
+      i.lessonId === id &&
+      i.correct === false &&
+      (l?.accuracy === undefined || i.updatedAt > (l.assessedAt || l.updatedAt)),
+  );
+  if (failed || (l?.accuracy !== undefined && l.accuracy < MASTERY_THRESHOLD)) return 'Cần ôn';
+  if (l?.accuracy !== undefined && l.accuracy >= MASTERY_THRESHOLD && l.coverage === 1) return 'Đã nắm';
+  if (l?.exposed || legacyCompleted) return 'Đã học';
+  if (
+    Object.values(data.sessions).some(
+      (s) => s.id.startsWith(id + ':') && s.total && s.mode !== 'list' && (s.engaged || s.position),
+    )
+  )
+    return 'Đang học';
   return 'Chưa học';
 }
-export function needsReview(item: StudyItem, today = dayKey()) { return item.correct !== true || item.due <= today; }
+export function needsReview(item: StudyItem, today = dayKey()) {
+  return item.correct !== true || item.due <= today;
+}
+export function retests(data: StudyData) {
+  return Object.values(data.lessons).filter(
+    (l) =>
+      l.id.startsWith('ono:') &&
+      lessonStatus(data, l.id) === 'Cần ôn' &&
+      !Object.values(data.items).some((i) => i.lessonId === l.id && needsReview(i)),
+  );
+}
+
+export type Goals = { minutes: number; items: number; days: number };
+export function studyPlan(data: StudyData, date = new Date()) {
+  const today = dayKey(date);
+  const offset = (n: number) => {
+    const next = new Date(date);
+    next.setDate(next.getDate() + n);
+    return dayKey(next);
+  };
+  const active = (key: string) => {
+    const d = data.days[key];
+    return !!d && (d.seconds > 0 || !!d.learned.length || !!d.reviewed.length);
+  };
+  const monday = -((date.getDay() + 6) % 7);
+  const week = Array.from({ length: 7 }, (_, i) => offset(monday + i));
+  let streak = 0;
+  const start = active(today) ? 0 : 1;
+  while (active(offset(-streak - start))) streak++;
+  const d = data.days[today];
+  const count = new Set([...(d?.learned || []), ...(d?.reviewed || [])]).size;
+  const g = data.goals;
+  const goals: Goals =
+    g && [g.days, g.minutes, g.items].every((n) => Number.isInteger(n) && n > 0) && g.days <= 7
+      ? g
+      : { minutes: 15, items: 10, days: 5 };
+  return {
+    goals,
+    count,
+    minutes: Math.floor((d?.seconds || 0) / 60),
+    streak,
+    week,
+    today,
+    activeDays: week.filter(active),
+    hasHistory: Object.keys(data.days).some(active),
+  };
+}

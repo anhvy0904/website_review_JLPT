@@ -40,13 +40,23 @@ interface Props {
   className?: string;
 }
 
-export function LearningQuizPlayer({
+export function LearningQuizPlayer(props: Props) {
+  const [target,setTarget]=useState<string|null>(null);
+  React.useEffect(()=>{setTarget(new URLSearchParams(window.location.search).get('target')||'')},[]);
+  if(target===null) return null;
+  const review=props.quizzes.find(q=>q.id===target);
+  return <QuizSession {...props} key={review?.id||'full'} quizzes={review?[review]:props.quizzes}
+    target={review?.id} onFinish={review?undefined:props.onFinish}/>;
+}
+
+function QuizSession({
+  target,
   module,
   quizzes,
   title = "Bài Luyện Tập Tương Tác",
   onFinish,
   className = "",
-}: Props) {
+}: Props & {target?:string}) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
@@ -58,15 +68,23 @@ export function LearningQuizPlayer({
   const pathname = usePathname();
   const lesson = pathname.split('/')[3] || 'all';
   const lessonId = `grammar:${module}:${lesson}`;
-  const href = pathname + '#practice';
+  const href = pathname + (target?'?target='+encodeURIComponent(target):'')+'#practice';
+  const scope=lessonId+(target?':'+target:'');
+  React.useEffect(()=>{
+    if(window.location.hash==='#practice') {
+      const task=window.setTimeout(()=>document.getElementById('practice')?.scrollIntoView(),100);
+      return ()=>window.clearTimeout(task);
+    }
+  },[]);
   const snapshot = { currentIdx, selectedOptionId, isAnswered, score, isFinished, isSaved, ids: quizzes.map(q => q.id) };
-  const persisted = useSessionSnapshot('jlptn3:v2:session:' + lessonId, snapshot, s => {
+  const persisted = useSessionSnapshot('jlptn3:v2:session:' + scope, snapshot, s => {
+    if(target) return;
     setCurrentIdx(s.currentIdx); setSelectedOptionId(s.selectedOptionId); setIsAnswered(s.isAnswered); setScore(s.score); setIsFinished(s.isFinished); setIsSaved(s.isSaved);
   }, (value): value is typeof snapshot => {
     const s = value as typeof snapshot;
     return !!s && JSON.stringify(s.ids) === JSON.stringify(snapshot.ids) && Number.isInteger(s.currentIdx) && s.currentIdx >= 0 && s.currentIdx < quizzes.length && typeof s.isAnswered === 'boolean' && typeof s.isFinished === 'boolean' && typeof s.score === 'number' && (s.selectedOptionId === null || typeof s.selectedOptionId === 'string');
   });
-  useStudySession({id: lessonId + ':quiz', topic:'Ngữ pháp', title, mode:'quiz', href, position:currentIdx, total:quizzes.length, finished:isFinished}, persisted.ready && quizzes.length > 0);
+  const touch = useStudySession({id: scope + ':quiz', topic:'Ngữ pháp', title, mode:'quiz', href, position:currentIdx, total:quizzes.length, finished:isFinished || (!!target&&isAnswered)}, persisted.ready && quizzes.length > 0);
 
   if (!persisted.ready) return <p role="status">Đang khôi phục bài luyện tập…</p>;
 
@@ -81,11 +99,12 @@ export function LearningQuizPlayer({
   const handleSelectOption = (optionId: string) => {
     if (isAnswered) return;
 
+    touch();
     setSelectedOptionId(optionId);
     setIsAnswered(true);
 
     const isCorrect = String(optionId) === String(currentQ.correctOptionId);
-    recordStudyItem({id:'grammar:'+currentQ.id,topic:'Ngữ pháp',lessonId,label:currentQ.promptJa,href,correct:isCorrect});
+    recordStudyItem({id:'grammar:'+currentQ.id,topic:'Ngữ pháp',lessonId,label:currentQ.promptJa,href:pathname+'?target='+encodeURIComponent(currentQ.id)+'#practice',correct:isCorrect});
     if (isCorrect) {
       setScore((prev) => prev + 1);
     }
@@ -110,6 +129,7 @@ export function LearningQuizPlayer({
   };
 
   const handleNext = () => {
+    touch();
     if (currentIdx + 1 < quizzes.length) {
       setCurrentIdx((prev) => prev + 1);
       setSelectedOptionId(null);
@@ -117,12 +137,13 @@ export function LearningQuizPlayer({
       setIsSaved(false);
     } else {
       setIsFinished(true);
-      recordLesson(lessonId);
+      if(!target)recordLesson(lessonId,undefined,undefined,false,title);
       if (onFinish) onFinish();
     }
   };
 
   const handleRestart = () => {
+    touch();
     setCurrentIdx(0);
     setSelectedOptionId(null);
     setIsAnswered(false);
@@ -136,8 +157,8 @@ export function LearningQuizPlayer({
     const percent = Math.round((score / quizzes.length) * 100);
 
     return (
-      <div className={`bg-white rounded-3xl border border-slate-200/90 p-8 text-center space-y-6 ${className}`}>
-        <div className="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-sm">
+      <div id="practice" className={`bg-white rounded-3xl border border-slate-200/90 p-8 text-center space-y-6 ${className}`}>
+        <div className="w-16 h-16 rounded-3xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
           <Award className="w-8 h-8" />
         </div>
 
@@ -151,7 +172,7 @@ export function LearningQuizPlayer({
         </div>
 
         <div className="max-w-xs mx-auto p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-          <div className="text-3xl font-extrabold text-indigo-600">
+          <div className="text-3xl font-extrabold text-emerald-600">
             {score} / {quizzes.length}
           </div>
           <span className="text-xs font-semibold text-slate-600 block">
@@ -171,7 +192,7 @@ export function LearningQuizPlayer({
           <button
             type="button"
             onClick={handleRestart}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-100 flex items-center gap-2 active:scale-95 transition-all"
+            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-100 flex items-center gap-2 active:scale-95 transition-all"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Luyện tập lại</span>
@@ -189,7 +210,7 @@ export function LearningQuizPlayer({
       {/* Top Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-indigo-600" />
+          <Sparkles className="w-4 h-4 text-emerald-600" />
           <h3 className="text-sm font-bold text-slate-900">{title}</h3>
         </div>
 
@@ -228,7 +249,7 @@ export function LearningQuizPlayer({
           const isSelected = selectedOptionId === opt.id;
           const isCorrectChoice = opt.id === currentQ.correctOptionId;
 
-          let btnClass = "bg-white border-slate-200 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/20";
+          let btnClass = "bg-white border-slate-200 text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/20";
 
           if (isAnswered) {
             if (isCorrectChoice) {
@@ -313,7 +334,7 @@ export function LearningQuizPlayer({
             <button
               type="button"
               onClick={handleNext}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-100 flex items-center gap-1.5 transition-all"
+              className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-100 flex items-center gap-1.5 transition-all"
             >
               <span>{currentIdx + 1 < quizzes.length ? "Câu tiếp theo" : "Xem kết quả"}</span>
               <ChevronRight className="w-4 h-4" />
@@ -324,4 +345,3 @@ export function LearningQuizPlayer({
     </div>
   );
 }
-
