@@ -32,6 +32,16 @@ export default function GuidePage() {
       </div>
 
       <section className="study-surface space-y-3">
+        <h2 className="text-xl font-bold">Tạo và mở hồ sơ học viên</h2>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>Trên máy tính, dùng thanh bên trái. Trên điện thoại, nhấn biểu tượng menu góc trên bên trái.</li>
+          <li>Chọn <Link href="/register" className="font-semibold text-emerald-800 underline">Đăng ký</Link>, nhập tên, email, mật khẩu từ 10 ký tự và xác nhận mật khẩu. Nhấn “Tạo tài khoản” để mở hồ sơ.</li>
+          <li>Nếu đã có tài khoản, chọn <Link href="/login" className="font-semibold text-emerald-800 underline">Đăng nhập</Link> và nhập email cùng mật khẩu.</li>
+          <li>Nhấn tên hoặc ảnh đại diện để thay đổi tên, ghi mục tiêu cá nhân hoặc đăng xuất.</li>
+        </ol>
+        <p>Hồ sơ theo tài khoản trên các thiết bị. Tiến độ học lưu riêng trên từng trình duyệt. Bài học trước khi đăng nhập được giữ trong chế độ khách.</p>
+      </section>
+      <section className="study-surface space-y-3">
         <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
         <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
         <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>

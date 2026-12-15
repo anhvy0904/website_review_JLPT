@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState } from "react";
 import { ExamDetail, ExamQuestion, ExamPassage } from "@/lib/types";
@@ -120,7 +121,7 @@ export function AdminReviewEditor({
     try {
       const adminSecret =
         typeof window !== "undefined"
-          ? localStorage.getItem("jlpt_admin_secret") || "admin123"
+          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
           : "admin123";
 
       const res = await fetch("/api/admin/exams/save", {
@@ -158,11 +159,11 @@ export function AdminReviewEditor({
     try {
       const adminSecret =
         typeof window !== "undefined"
-          ? localStorage.getItem("jlpt_admin_secret") || "admin123"
+          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
           : "admin123";
       const customApiKey =
         typeof window !== "undefined"
-          ? localStorage.getItem("jlpt_gemini_api_key") || ""
+          ? learnerStorage.getItem("jlpt_gemini_api_key") || ""
           : "";
 
       const res = await fetch("/api/admin/ai/explain", {
@@ -277,7 +278,7 @@ export function AdminReviewEditor({
 
       const adminSecret =
         typeof window !== "undefined"
-          ? localStorage.getItem("jlpt_admin_secret") || "admin123"
+          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
           : "admin123";
 
       const res = await fetch("/api/admin/exams/publish", {

@@ -1,4 +1,5 @@
 'use client';
+import { learnerStorage } from '@/lib/learnerStorage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { dayKey, emptyStudy, readStudy, saveStudySession, updateStudy, type StudySession } from '@/lib/study';
 
@@ -84,7 +85,7 @@ export function useSessionSnapshot<T>(
     writable.current = true;
     setError('');
     try {
-      const raw = localStorage.getItem(key);
+      const raw = learnerStorage.getItem(key);
       if (raw) {
         const value: unknown = JSON.parse(raw);
         if (valid(value)) restore(value);
@@ -103,7 +104,7 @@ export function useSessionSnapshot<T>(
   useEffect(() => {
     if (loadedKey !== key || !writable.current) return;
     try {
-      localStorage.setItem(key, serialized);
+      learnerStorage.setItem(key, serialized);
     } catch {
       setError('Không lưu được phiên học trên thiết bị này.');
     }

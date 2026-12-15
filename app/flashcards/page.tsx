@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
@@ -64,7 +65,7 @@ export default function FlashcardsPage() {
   const scope = useRef('');
   useEffect(()=>{
     try {
-      const raw=localStorage.getItem('jlptn3:v2:personal-flashcards');
+      const raw=learnerStorage.getItem('jlptn3:v2:personal-flashcards');
       const target=new URLSearchParams(window.location.search).get('target');
       if(target){savedCard.current=target;setActiveFilter('all');}
       else if(raw){
@@ -180,7 +181,7 @@ export default function FlashcardsPage() {
   }, [selectedFolder, activeFilter, searchQuery, filteredCards, sessionLoaded, sessionRestored]);
   useEffect(()=>{
     if(!sessionRestored||!writableSession.current)return;
-    try{localStorage.setItem('jlptn3:v2:personal-flashcards',JSON.stringify({folder:selectedFolder,filter:activeFilter,view:viewMode,query:searchQuery,cardId:currentCard?.id||null,flipped:isFlipped}));}
+    try{learnerStorage.setItem('jlptn3:v2:personal-flashcards',JSON.stringify({folder:selectedFolder,filter:activeFilter,view:viewMode,query:searchQuery,cardId:currentCard?.id||null,flipped:isFlipped}));}
     catch{setSessionError('Không lưu được vị trí flashcard trên thiết bị này.');}
   },[sessionRestored,selectedFolder,activeFilter,viewMode,searchQuery,currentCard?.id,isFlipped]);
   const touch = useStudySession({id:'personal:flashcards',topic:'Flashcard cá nhân',title:'Bộ thẻ cá nhân',mode:'flashcards',href:'/flashcards',position:currentIndex,total:filteredCards.length},sessionRestored&&!!currentCard);

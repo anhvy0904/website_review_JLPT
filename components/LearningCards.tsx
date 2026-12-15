@@ -1,4 +1,5 @@
 'use client';
+import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
@@ -59,9 +60,9 @@ export function LearningCards({
       .filter((l) => l.exposed && l.id.startsWith('ono:'))
       .map((l) => l.id.slice(4));
     try {
-      const old = JSON.parse(localStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons') || '[]');
+      const old = JSON.parse(learnerStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons') || '[]');
       if (Array.isArray(old)) lessons.push(...old);
-      const tango = JSON.parse(localStorage.getItem('vuyanh-tango-n3-progress-v1') || '{}');
+      const tango = JSON.parse(learnerStorage.getItem('vuyanh-tango-n3-progress-v1') || '{}');
       counts.tango = new Set(
         Object.keys(tango)
           .filter((k) => tango[k]?.attempts)

@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -44,13 +45,13 @@ export default function AdminImportPage() {
 
   // Load custom API key from localStorage if saved
   useEffect(() => {
-    const savedKey = localStorage.getItem("jlpt_gemini_api_key");
+    const savedKey = learnerStorage.getItem("jlpt_gemini_api_key");
     if (savedKey) setCustomApiKey(savedKey);
   }, []);
 
   const handleSaveApiKey = (key: string) => {
     setCustomApiKey(key);
-    localStorage.setItem("jlpt_gemini_api_key", key);
+    learnerStorage.setItem("jlpt_gemini_api_key", key);
   };
 
   // Handler: Run Module 1 AI Extraction
@@ -75,7 +76,7 @@ export default function AdminImportPage() {
 
       const adminSecret =
         typeof window !== "undefined"
-          ? localStorage.getItem("jlpt_admin_secret") || "admin123"
+          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
           : "admin123";
 
       const res = await fetch("/api/admin/ai/import", {

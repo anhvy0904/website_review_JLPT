@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState } from "react";
 import {
@@ -41,7 +42,7 @@ export function GeminiConnectionChecker({
 }: Props) {
   const [adminSecret, setAdminSecret] = useState(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("jlpt_admin_secret") || "admin123";
+      return learnerStorage.getItem("jlpt_admin_secret") || "admin123";
     }
     return "admin123";
   });
@@ -53,7 +54,7 @@ export function GeminiConnectionChecker({
   const handleSaveAdminSecret = (secret: string) => {
     setAdminSecret(secret);
     if (typeof window !== "undefined") {
-      localStorage.setItem("jlpt_admin_secret", secret);
+      learnerStorage.setItem("jlpt_admin_secret", secret);
     }
   };
 

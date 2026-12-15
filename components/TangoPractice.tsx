@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -56,29 +57,29 @@ export default function TangoPractice() {
 
   useEffect(() => {
     try {
-      const savedFx = localStorage.getItem("vuyanh-tango-sound-fx");
+      const savedFx = learnerStorage.getItem("vuyanh-tango-sound-fx");
       if (savedFx !== null) setSoundFx(JSON.parse(savedFx));
     } catch {}
     try {
-      const saved = localStorage.getItem(TANGO_PROGRESS_KEY);
+      const saved = learnerStorage.getItem(TANGO_PROGRESS_KEY);
       if (saved) setProgress(tangoProgressSchema.parse(JSON.parse(saved)));
     } catch {
       setCanSave(false); setStorageMessage("Không đọc được tiến độ đã lưu. Bạn vẫn có thể học trong phiên này; dữ liệu gốc sẽ không bị ghi đè.");
     }
     try {
-      const saved = localStorage.getItem(TANGO_DATA_KEY);
+      const saved = learnerStorage.getItem(TANGO_DATA_KEY);
       if (saved) {
         const data = tangoDataSchema.parse(JSON.parse(saved));
         setChapters(data); setChapterId(data[0].chapterId); setUnitId(data[0].units[0].unitId); setCustomData(true);
       }
     } catch { setStorageMessage((old) => `${old} Kho bài riêng không đọc được; đang dùng bộ chuẩn 1.392 từ.`.trim()); }
-    try { const q = new URLSearchParams(window.location.search); setTarget(q.get("target")||"");setWrongOnly(q.get("wrong")==="1"); const saved = JSON.parse(localStorage.getItem('jlptn3:v2:tango-location') || 'null'); const location = q.has('chapter') ? {chapterId:Number(q.get('chapter')),unitId:Number(q.get('unit')),mode:q.get('mode')} : saved; if(location){ setChapterId(location.chapterId);setUnitId(location.unitId);if(location.mode==='word'||location.mode==='example')setMode(location.mode); } } catch {}
+    try { const q = new URLSearchParams(window.location.search); setTarget(q.get("target")||"");setWrongOnly(q.get("wrong")==="1"); const saved = JSON.parse(learnerStorage.getItem('jlptn3:v2:tango-location') || 'null'); const location = q.has('chapter') ? {chapterId:Number(q.get('chapter')),unitId:Number(q.get('unit')),mode:q.get('mode')} : saved; if(location){ setChapterId(location.chapterId);setUnitId(location.unitId);if(location.mode==='word'||location.mode==='example')setMode(location.mode); } } catch {}
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready || !canSave) return;
-    try { localStorage.setItem(TANGO_PROGRESS_KEY, JSON.stringify(progress)); }
+    try { learnerStorage.setItem(TANGO_PROGRESS_KEY, JSON.stringify(progress)); }
     catch { setStorageMessage("Trình duyệt không lưu được tiến độ. Hãy kiểm tra quyền lưu trữ hoặc dung lượng; kết quả hiện chỉ giữ trong phiên này."); }
   }, [progress, ready, canSave]);
 
@@ -90,7 +91,7 @@ export default function TangoPractice() {
     if(!ready)return;
     loadedKey.current='';
     try {
-      const raw=localStorage.getItem(sessionKey);
+      const raw=learnerStorage.getItem(sessionKey);
       const saved=raw?JSON.parse(raw):null;
       if(saved){
         if(!Array.isArray(saved.ids)||!Number.isInteger(saved.index)||saved.index<0||saved.index>saved.ids.length||typeof saved.answer!=='string') throw new Error();
@@ -111,7 +112,7 @@ export default function TangoPractice() {
     }
     setRestoredKey(sessionKey);
   },[sessionKey,ready]);
-  useEffect(()=>{if(!ready||restoredKey!==sessionKey||loadedKey.current!==sessionKey)return;try{localStorage.setItem('jlptn3:v2:tango-location',JSON.stringify({chapterId,unitId,mode}));if(queue)localStorage.setItem(sessionKey,JSON.stringify({ids:queue.map(w=>w.id),index,answer,result,sessionCorrect}));}catch{setStorageMessage('Không lưu được phiên học trên thiết bị này.');}},[ready,restoredKey,sessionKey,queue,index,answer,result,sessionCorrect,chapterId,unitId,mode]);
+  useEffect(()=>{if(!ready||restoredKey!==sessionKey||loadedKey.current!==sessionKey)return;try{learnerStorage.setItem('jlptn3:v2:tango-location',JSON.stringify({chapterId,unitId,mode}));if(queue)learnerStorage.setItem(sessionKey,JSON.stringify({ids:queue.map(w=>w.id),index,answer,result,sessionCorrect}));}catch{setStorageMessage('Không lưu được phiên học trên thiết bị này.');}},[ready,restoredKey,sessionKey,queue,index,answer,result,sessionCorrect,chapterId,unitId,mode]);
   const link='/learn/tango?chapter='+chapterId+'&unit='+unitId+'&mode='+mode;
   const touch=useStudySession({id:sessionId,topic:'Tango N3',title:unit.unitTitle,mode,
     href:link+(target?'&target='+encodeURIComponent(target):wrongOnly?'&wrong=1':''),
@@ -183,7 +184,7 @@ export default function TangoPractice() {
       const parsed = tangoDataSchema.safeParse(JSON.parse(json));
       if (!parsed.success) throw new Error(parsed.error.issues.slice(0, 3).map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("\n"));
       // Persist first. A failed write must not replace the current data on screen.
-      localStorage.setItem(TANGO_DATA_KEY, JSON.stringify(parsed.data));
+      learnerStorage.setItem(TANGO_DATA_KEY, JSON.stringify(parsed.data));
       endSession(); setChapters(parsed.data); setChapterId(parsed.data[0].chapterId); setUnitId(parsed.data[0].units[0].unitId); setCustomData(true);
       setJson(""); setImportMessage("Đã lưu và mở kho bài JSON. Tiến độ vẫn giữ theo ID từ và chế độ học.");
     } catch (err) { setImportMessage(`Chưa nhập được: ${err instanceof Error ? err.message : "JSON hoặc bộ nhớ không hợp lệ."}`); }
@@ -205,7 +206,7 @@ export default function TangoPractice() {
 
   const handleResetToSample = useCallback(() => {
     try {
-      localStorage.removeItem(TANGO_DATA_KEY);
+      learnerStorage.removeItem(TANGO_DATA_KEY);
       endSession();
       setChapters(defaultChapters as TangoChapter[]);
       setChapterId(defaultChapters[0].chapterId);
@@ -254,7 +255,7 @@ export default function TangoPractice() {
             checked={soundFx}
             onChange={(event) => {
               setSoundFx(event.target.checked);
-              try { localStorage.setItem("vuyanh-tango-sound-fx", JSON.stringify(event.target.checked)); } catch {}
+              try { learnerStorage.setItem("vuyanh-tango-sound-fx", JSON.stringify(event.target.checked)); } catch {}
             }}
           />
           <span className="flex items-center gap-1.5 font-medium text-slate-700">

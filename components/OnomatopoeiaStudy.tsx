@@ -1,4 +1,5 @@
 'use client';
+import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -110,7 +111,7 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
   }
   useEffect(() => {
     try {
-      const old = JSON.parse(localStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons') || '[]');
+      const old = JSON.parse(learnerStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons') || '[]');
       if (Array.isArray(old)) setLegacy(old);
     } catch {}
     const load = () => setRoute(parseRoute());

@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 import { useStudySession } from "./useStudy";
 import { recordStudyItem } from "@/lib/study";
 
@@ -106,7 +107,7 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      const saved = JSON.parse(learnerStorage.getItem(storageKey) || "null");
       if (saved && !Array.isArray(saved.rows)) throw new Error('Invalid worksheet');
       if (saved && Array.isArray(saved.rows)) {
         setRows(lesson.sentences.map((_, index) => {
@@ -116,7 +117,7 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
           return { answer: row.answer.slice(0, 1500), revealed: row.revealed === true, ...(grade.success ? { grade: grade.data } : {}) };
         }));
       }
-      const legacy = JSON.parse(localStorage.getItem(`vuyanh-translation-v1:${lesson.id}`) || "null");
+      const legacy = JSON.parse(learnerStorage.getItem(`vuyanh-translation-v1:${lesson.id}`) || "null");
       if (legacy && typeof legacy.draft === "string") setLegacyDraft(legacy.draft);
       if (saved && typeof saved.elapsed === "number" && Number.isFinite(saved.elapsed) && saved.elapsed >= 0) setElapsed(saved.elapsed);
     } catch { canSave.current=false; setStorageError(true); }
@@ -126,7 +127,7 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
   useEffect(() => {
     if (!ready || !canSave.current) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ rows, elapsed }));
+      learnerStorage.setItem(storageKey, JSON.stringify({ rows, elapsed }));
       setStorageError(false);
     } catch { setStorageError(true); }
   }, [rows, elapsed, ready, storageKey]);
@@ -205,7 +206,7 @@ export default function TranslationPractice() {
   const [storageWarning, setStorageWarning] = useState("");
   useEffect(() => {
     try {
-      setCustomLessons(readCustomLessons(localStorage.getItem(CUSTOM_LESSONS_KEY), translationLessons.map((item) => item.id)));
+      setCustomLessons(readCustomLessons(learnerStorage.getItem(CUSTOM_LESSONS_KEY), translationLessons.map((item) => item.id)));
       setImportsReady(true);
     } catch {
       setStorageWarning("Không đọc được kho bài tự thêm. Dữ liệu gốc được giữ nguyên. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt hoặc dùng trình duyệt khác để nhập bản JSON đã sao lưu.");
@@ -225,11 +226,11 @@ export default function TranslationPractice() {
   function importLessons(incoming: CustomTranslationLesson[]) {
     if (!importsReady) throw new Error("Chưa đọc xong kho bài tự thêm.");
     // Re-read before saving so importing in another tab cannot silently lose lessons.
-    const existing = readCustomLessons(localStorage.getItem(CUSTOM_LESSONS_KEY), translationLessons.map((item) => item.id));
+    const existing = readCustomLessons(learnerStorage.getItem(CUSTOM_LESSONS_KEY), translationLessons.map((item) => item.id));
     const validated = parseLessonImport(JSON.stringify(incoming), [...translationLessons, ...existing].map((item) => item.id));
     if (existing.length + validated.length > 100) throw new Error("Kho cá nhân tối đa 100 bài. Hãy giữ bản JSON sao lưu để sử dụng ở trình duyệt khác.");
     const updated = [...existing, ...validated];
-    try { localStorage.setItem(CUSTOM_LESSONS_KEY, JSON.stringify(updated)); }
+    try { learnerStorage.setItem(CUSTOM_LESSONS_KEY, JSON.stringify(updated)); }
     catch { throw new Error("Chưa lưu được bài: trình duyệt chặn lưu trữ hoặc đã đầy. Hãy giữ lại JSON, kiểm tra bộ nhớ rồi thử lại."); }
     setCustomLessons(updated);
     setTopic("Tất cả");

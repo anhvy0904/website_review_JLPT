@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 import { useEffect, useState } from 'react';
 import { STUDY_KEY, validStudy } from '@/lib/study';
 
@@ -6,7 +7,7 @@ export default function StudyStorageNotice() {
   const [failed,setFailed] = useState(false);
   useEffect(()=>{
     const error=()=>setFailed(true);
-    try { const raw=localStorage.getItem(STUDY_KEY);if(raw&&!validStudy(JSON.parse(raw)))error(); } catch { error(); }
+    try { const raw=learnerStorage.getItem(STUDY_KEY);if(raw&&!validStudy(JSON.parse(raw)))error(); } catch { error(); }
     window.addEventListener('study-storage-error',error);
     return()=>window.removeEventListener('study-storage-error',error);
   },[]);

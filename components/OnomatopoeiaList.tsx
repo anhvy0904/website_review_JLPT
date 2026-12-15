@@ -1,4 +1,5 @@
 'use client';
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import { useEffect, useState } from 'react';
 import { BookOpen, Check, Volume2 } from 'lucide-react';
@@ -96,7 +97,7 @@ export default function OnomatopoeiaList({
   );
   useEffect(() => {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      const saved: unknown = JSON.parse(learnerStorage.getItem(storageKey) || '[]');
       if (Array.isArray(saved)) setLearned(saved.filter((id): id is string => typeof id === 'string'));
     } catch {
       setNotice('Không đọc được tiến độ đã lưu. Bạn vẫn có thể học trong phiên này.');
@@ -110,7 +111,7 @@ export default function OnomatopoeiaList({
     const next = learned.includes(id) ? learned.filter((item) => item !== id) : [...learned, id];
     setLearned(next);
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      learnerStorage.setItem(storageKey, JSON.stringify(next));
     } catch {
       setNotice('Không lưu được tiến độ trên trình duyệt này.');
     }

@@ -1,3 +1,4 @@
+import { learnerStorage } from '@/lib/learnerStorage';
 export const STUDY_KEY = 'jlptn3:v2:study';
 export const MASTERY_THRESHOLD = 0.8;
 export type StudySession = {
@@ -99,7 +100,7 @@ export function dayKey(date = new Date()) {
 export function readStudy(): StudyData {
   if (typeof window === 'undefined') return emptyStudy();
   try {
-    const value = JSON.parse(localStorage.getItem(STUDY_KEY) || 'null');
+    const value = JSON.parse(learnerStorage.getItem(STUDY_KEY) || 'null');
     if (!validStudy(value)) return emptyStudy();
     return {
       ...emptyStudy(),
@@ -117,11 +118,11 @@ export function updateStudy(change: (data: StudyData) => void) {
   if (typeof window === 'undefined') return;
   try {
     // Preserve malformed original data; never silently replace it.
-    const raw = localStorage.getItem(STUDY_KEY);
+    const raw = learnerStorage.getItem(STUDY_KEY);
     const data: unknown = raw === null ? emptyStudy() : JSON.parse(raw);
     if (!validStudy(data)) throw new Error('Unsupported study data');
     change(data);
-    localStorage.setItem(STUDY_KEY, JSON.stringify(data));
+    learnerStorage.setItem(STUDY_KEY, JSON.stringify(data));
     window.dispatchEvent(new Event('study-updated'));
   } catch {
     window.dispatchEvent(new Event('study-storage-error'));

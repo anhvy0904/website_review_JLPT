@@ -1,3 +1,4 @@
+import { learnerStorage } from '@/lib/learnerStorage';
 export interface LearningQuizResult {
   quizId: string;
   module: "verb-forms" | "keigo";
@@ -29,7 +30,7 @@ const DEFAULT_PROGRESS: LearningProgress = {
 export function getLearningProgress(): LearningProgress {
   if (typeof window === "undefined") return DEFAULT_PROGRESS;
   try {
-    const raw = localStorage.getItem(LEARNING_STORAGE_KEY);
+    const raw = learnerStorage.getItem(LEARNING_STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw);
     return {
@@ -54,7 +55,7 @@ export function getLearningProgress(): LearningProgress {
 export function saveLearningProgress(progress: LearningProgress): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(LEARNING_STORAGE_KEY, JSON.stringify(progress));
+    learnerStorage.setItem(LEARNING_STORAGE_KEY, JSON.stringify(progress));
   } catch (err) {
     console.error("Lỗi lưu tiến độ học chuyên đề:", err);
   }

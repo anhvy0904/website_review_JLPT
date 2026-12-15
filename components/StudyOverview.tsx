@@ -1,4 +1,5 @@
 'use client';
+import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useStudyData } from './useStudy';
@@ -101,12 +102,11 @@ export default function StudyOverview({
     let cancelled = false;
     async function loadLegacy() {
       try {
-        for (let index = 0; index < localStorage.length; index++) {
-          const key = localStorage.key(index);
+        for (const key of learnerStorage.keys()) {
           if (!key?.startsWith('vuyanh-translation-v2:')) continue;
           try {
             const [, lesson, direction] = key.split(':');
-            const saved = JSON.parse(localStorage.getItem(key) || 'null');
+            const saved = JSON.parse(learnerStorage.getItem(key) || 'null');
             if (!Array.isArray(saved?.rows)) continue;
             saved.rows.forEach((row: { grade?: unknown }, i: number) => {
               const grade = gradeSchema.safeParse(row?.grade);
@@ -131,9 +131,9 @@ export default function StudyOverview({
         setStorageError(true);
       }
       try {
-        const raw = JSON.parse(localStorage.getItem('vuyanh-tango-n3-progress-v1') || '{}');
+        const raw = JSON.parse(learnerStorage.getItem('vuyanh-tango-n3-progress-v1') || '{}');
         if (Object.values(raw).some((v: any) => v?.wrong)) {
-          const custom = localStorage.getItem('vuyanh-tango-n3-custom-data-v1');
+          const custom = learnerStorage.getItem('vuyanh-tango-n3-custom-data-v1');
           const chapters = custom
             ? JSON.parse(custom)
             : await fetch('/data/tango_n3.json').then((r) => r.json());

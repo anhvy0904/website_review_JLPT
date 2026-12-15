@@ -1,3 +1,4 @@
+import { learnerStorage } from '@/lib/learnerStorage';
 import { ExamAttempt, ExamSurvey, QuestionReport } from "./types";
 
 const ATTEMPTS_KEY = "jlptn3:v1:attempts";
@@ -34,8 +35,8 @@ function isLocalStorageAvailable(): boolean {
   if (typeof window === "undefined") return false;
   try {
     const testKey = "__jlpt_storage_test__";
-    window.localStorage.setItem(testKey, "1");
-    window.localStorage.removeItem(testKey);
+    learnerStorage.setItem(testKey, "1");
+    learnerStorage.removeItem(testKey);
     return true;
   } catch {
     return false;
@@ -45,7 +46,7 @@ function isLocalStorageAvailable(): boolean {
 export function getAllAttempts(): ExamAttempt[] {
   if (!isLocalStorageAvailable()) return [];
   try {
-    const raw = window.localStorage.getItem(ATTEMPTS_KEY);
+    const raw = learnerStorage.getItem(ATTEMPTS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -77,7 +78,7 @@ export function saveAttempt(attempt: ExamAttempt): void {
       attempts.unshift(attempt);
     }
 
-    window.localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
+    learnerStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
   } catch (err) {
     console.error("Lỗi khi lưu attempt vào localStorage:", err);
   }
@@ -87,7 +88,7 @@ export function deleteAttempt(attemptId: string): void {
   if (!isLocalStorageAvailable()) return;
   try {
     const attempts = getAllAttempts().filter((a) => a.attemptId !== attemptId);
-    window.localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
+    learnerStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
   } catch (err) {
     console.error("Lỗi khi xóa attempt:", err);
   }
@@ -97,7 +98,7 @@ export function deleteAttempt(attemptId: string): void {
 export function getAllSurveys(): ExamSurvey[] {
   if (!isLocalStorageAvailable()) return [];
   try {
-    const raw = window.localStorage.getItem(SURVEYS_KEY);
+    const raw = learnerStorage.getItem(SURVEYS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -121,7 +122,7 @@ export function saveSurvey(survey: ExamSurvey): void {
     } else {
       surveys.unshift(survey);
     }
-    window.localStorage.setItem(SURVEYS_KEY, JSON.stringify(surveys));
+    learnerStorage.setItem(SURVEYS_KEY, JSON.stringify(surveys));
   } catch (err) {
     console.error("Lỗi khi lưu survey:", err);
   }
@@ -131,7 +132,7 @@ export function saveSurvey(survey: ExamSurvey): void {
 export function getBookmarkedQuestions(): string[] {
   if (!isLocalStorageAvailable()) return [];
   try {
-    const raw = window.localStorage.getItem(BOOKMARKS_KEY);
+    const raw = learnerStorage.getItem(BOOKMARKS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -152,7 +153,7 @@ export function toggleBookmarkQuestion(questionId: string): boolean {
       bookmarks.add(questionId);
       isBookmarked = true;
     }
-    window.localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(Array.from(bookmarks)));
+    learnerStorage.setItem(BOOKMARKS_KEY, JSON.stringify(Array.from(bookmarks)));
     return isBookmarked;
   } catch {
     return false;
@@ -163,7 +164,7 @@ export function toggleBookmarkQuestion(questionId: string): boolean {
 export function getAllQuestionReports(): (QuestionReport & { createdAt: string })[] {
   if (!isLocalStorageAvailable()) return [];
   try {
-    const raw = window.localStorage.getItem(REPORTS_KEY);
+    const raw = learnerStorage.getItem(REPORTS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -180,7 +181,7 @@ export function saveQuestionReport(report: QuestionReport): void {
       ...report,
       createdAt: new Date().toISOString(),
     });
-    window.localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+    learnerStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
   } catch (err) {
     console.error("Lỗi khi lưu report:", err);
   }
@@ -383,7 +384,7 @@ export function getFlashcardSRSStats(cards: FlashcardItem[]): {
 export function getAllFlashcards(): FlashcardItem[] {
   if (!isLocalStorageAvailable()) return [];
   try {
-    const raw = window.localStorage.getItem(FLASHCARDS_LIST_KEY);
+    const raw = learnerStorage.getItem(FLASHCARDS_LIST_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -431,7 +432,7 @@ export function saveFlashcard(
   }
 
   if (isLocalStorageAvailable()) {
-    window.localStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
+    learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
   }
 
   return newCard;
@@ -458,7 +459,7 @@ export function reviewFlashcard(
   };
 
   cards[index] = updatedCard;
-  window.localStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
+  learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
   return updatedCard;
 }
 
@@ -467,7 +468,7 @@ export function removeFlashcard(word: string, examId?: string): void {
   const cards = getAllFlashcards().filter(
     (c) => !(c.word === word && (examId ? c.examId === examId : true))
   );
-  window.localStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
+  learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
 }
 
 export function toggleFlashcard(
@@ -485,14 +486,14 @@ export function toggleFlashcard(
 
 export function clearAllFlashcards(): void {
   if (!isLocalStorageAvailable()) return;
-  window.localStorage.removeItem(FLASHCARDS_LIST_KEY);
-  window.localStorage.removeItem(FLASHCARDS_PROGRESS_KEY);
+  learnerStorage.removeItem(FLASHCARDS_LIST_KEY);
+  learnerStorage.removeItem(FLASHCARDS_PROGRESS_KEY);
 }
 
 export function clearFlashcardsByExam(examId: string): void {
   if (!isLocalStorageAvailable()) return;
   const cards = getAllFlashcards().filter((c) => c.examId !== examId);
-  window.localStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
+  learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
 }
 
 export function getFlashcardFolders(): { examId: string; examTitle: string; count: number }[] {
@@ -519,7 +520,7 @@ export function getFlashcardFolders(): { examId: string; examTitle: string; coun
 export function getFlashcardsProgress(): { starred: string[]; mastered: string[] } {
   if (!isLocalStorageAvailable()) return { starred: [], mastered: [] };
   try {
-    const raw = window.localStorage.getItem(FLASHCARDS_PROGRESS_KEY);
+    const raw = learnerStorage.getItem(FLASHCARDS_PROGRESS_KEY);
     if (!raw) return { starred: [], mastered: [] };
     const parsed = JSON.parse(raw);
     return {
@@ -533,7 +534,7 @@ export function getFlashcardsProgress(): { starred: string[]; mastered: string[]
 
 export function saveFlashcardsProgress(progress: { starred: string[]; mastered: string[] }): void {
   if (!isLocalStorageAvailable()) return;
-  window.localStorage.setItem(FLASHCARDS_PROGRESS_KEY, JSON.stringify(progress));
+  learnerStorage.setItem(FLASHCARDS_PROGRESS_KEY, JSON.stringify(progress));
 }
 
 // BACKUP & RESTORE
@@ -572,21 +573,21 @@ export function importUserData(jsonString: string): { success: boolean; message:
       return { success: false, message: "Định dạng file sao lưu không hợp lệ" };
     }
 
-    window.localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(parsed.attempts));
+    learnerStorage.setItem(ATTEMPTS_KEY, JSON.stringify(parsed.attempts));
     if (Array.isArray(parsed.surveys)) {
-      window.localStorage.setItem(SURVEYS_KEY, JSON.stringify(parsed.surveys));
+      learnerStorage.setItem(SURVEYS_KEY, JSON.stringify(parsed.surveys));
     }
     if (Array.isArray(parsed.bookmarks)) {
-      window.localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsed.bookmarks));
+      learnerStorage.setItem(BOOKMARKS_KEY, JSON.stringify(parsed.bookmarks));
     }
     if (Array.isArray(parsed.reports)) {
-      window.localStorage.setItem(REPORTS_KEY, JSON.stringify(parsed.reports));
+      learnerStorage.setItem(REPORTS_KEY, JSON.stringify(parsed.reports));
     }
     if (Array.isArray(parsed.flashcards)) {
-      window.localStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(parsed.flashcards));
+      learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(parsed.flashcards));
     }
     if (parsed.flashcardsProgress) {
-      window.localStorage.setItem(FLASHCARDS_PROGRESS_KEY, JSON.stringify(parsed.flashcardsProgress));
+      learnerStorage.setItem(FLASHCARDS_PROGRESS_KEY, JSON.stringify(parsed.flashcardsProgress));
     }
 
     return {

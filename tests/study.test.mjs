@@ -16,7 +16,10 @@ function setup() {
   vm.runInNewContext(compiled, {
     module,
     exports: module.exports,
-    localStorage: storage,
+    require: (path) => {
+      assert.equal(path, '@/lib/learnerStorage');
+      return { learnerStorage: storage };
+    },
     window: { dispatchEvent: (e) => events.push(e.type) },
     Event: class {
       constructor(type) {

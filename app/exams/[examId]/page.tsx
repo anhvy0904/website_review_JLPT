@@ -1,4 +1,5 @@
 "use client";
+import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export default function ExamDetailPage() {
   const [adminError, setAdminError] = useState("");
 
   useEffect(() => {
-    const secret = localStorage.getItem("jlpt_admin_secret");
+    const secret = learnerStorage.getItem("jlpt_admin_secret");
     if (secret === "admin123" || (secret && secret.trim().length > 0)) {
       setIsAdmin(true);
     }
@@ -46,7 +47,7 @@ export default function ExamDetailPage() {
   const handleUnlockAdmin = (e: React.FormEvent) => {
     e.preventDefault();
     if (adminSecretInput.trim() === "admin123" || adminSecretInput.trim().length > 0) {
-      localStorage.setItem("jlpt_admin_secret", adminSecretInput.trim());
+      learnerStorage.setItem("jlpt_admin_secret", adminSecretInput.trim());
       setIsAdmin(true);
       setAdminError("");
     } else {

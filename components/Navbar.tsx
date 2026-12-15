@@ -1,59 +1,114 @@
 'use client';
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, BookOpen, ClipboardList, RotateCcw, ChartNoAxesCombined } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  BookOpen, ChartNoAxesCombined, ChevronRight, CircleHelp, ClipboardList,
+  House, Layers3, LogIn, Menu, PanelLeftClose, PanelLeftOpen, RotateCcw, UserPlus, X,
+} from 'lucide-react';
+import { useAccount } from './AccountProvider';
+
 const links = [
-  { href: '/', label: 'Trang chủ', icon: Home },
+  { href: '/', label: 'Trang chủ', icon: House },
   { href: '/learn', label: 'Học bài', icon: BookOpen },
+  { href: '/flashcards', label: 'Flashcard', icon: Layers3 },
   { href: '/exams', label: 'Luyện đề', icon: ClipboardList },
   { href: '/review', label: 'Ôn tập', icon: RotateCcw },
   { href: '/dashboard', label: 'Tiến độ', icon: ChartNoAxesCombined },
 ];
-export function Navbar() {
+const preference = 'jlpt:sidebar-collapsed';
+
+export function Avatar({ name }: { name: string }) {
+  return <span className="learner-avatar" aria-hidden>{Array.from(name)[0]?.toUpperCase()}</span>;
+}
+
+export function Navbar({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const active = (href: string) =>
-    href === '/'
-      ? path === '/'
-      : href === '/review'
-        ? path.startsWith('/review') || path.startsWith('/flashcards')
-        : href === '/exams'
-          ? ['/exams', '/practice', '/results'].some((prefix) => path.startsWith(prefix))
-          : path.startsWith(href);
-  function items(mobile = false) {
-    return links.map((link) => (
-      <Link
-        key={link.href}
-        href={link.href}
-        aria-current={active(link.href) ? 'page' : undefined}
-        className={`${mobile ? 'flex-1 flex-col gap-1 px-1 text-xs' : 'gap-2 px-4 text-sm'} flex whitespace-nowrap min-h-12 items-center justify-center rounded-xl py-2 font-semibold ${active(link.href) ? 'bg-emerald-50 text-emerald-900' : 'text-slate-600 hover:bg-slate-50'}`}
-      >
-        <link.icon className="h-5 w-5" aria-hidden="true" />
-        {link.label}
+  const { user } = useAccount();
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    try { setCollapsed(localStorage.getItem(preference) === '1'); } catch {}
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const resize = () => { if (desktop.matches) drawer.current?.close(); };
+    desktop.addEventListener('change', resize);
+    return () => desktop.removeEventListener('change', resize);
+  }, []);
+  useEffect(() => { drawer.current?.close(); }, [path]);
+
+  function toggle() {
+    setCollapsed(!collapsed);
+    try { localStorage.setItem(preference, collapsed ? '0' : '1'); } catch {}
+  }
+  function active(href: string) {
+    return path === href || (href !== '/' && path.startsWith(href + '/')) ||
+      (href === '/exams' && /^\/(practice|results)\//.test(path));
+  }
+  function item({ href, label, icon: Icon }: typeof links[number]) {
+    return (
+      <Link href={href} key={href} aria-label={label} title={label}
+        className="sidebar-item" aria-current={active(href) ? 'page' : undefined}
+        onClick={() => drawer.current?.close()}>
+        <Icon size={20} aria-hidden />
+        <span>{label}</span>
       </Link>
-    ));
+    );
+  }
+  function sidebar(mobile: boolean) {
+    const caption = collapsed ? 'Mở rộng thanh bên' : 'Thu gọn';
+    const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
+    return <>
+      <div className="flex items-center justify-between">
+        <Link href="/" aria-label="Học cùng VuyAnh" className="sidebar-brand" onClick={() => drawer.current?.close()}>
+          <img src="/images/mascot-frog.jpg" width={42} height={42} alt="" className="rounded-2xl" />
+          <span>Học cùng VuyAnh<small>Luyện thi JLPT N3</small></span>
+        </Link>
+        {mobile && <button aria-label="Đóng menu" className="p-2" onClick={() => drawer.current?.close()}><X /></button>}
+      </div>
+      <nav aria-label="Điều hướng chính" className="my-6 space-y-1">
+        {links.map(item)}
+      </nav>
+      <div className="mt-auto space-y-1">
+        {item({ href: '/guide', label: 'Hướng dẫn', icon: CircleHelp })}
+        {!mobile && <button className="sidebar-item" onClick={toggle} title={caption} aria-label={caption}>
+          <CollapseIcon size={20} aria-hidden /><span>{caption}</span>
+        </button>}
+        <div className="sidebar-account">
+          {user ? (
+            <Link className="sidebar-item" href="/profile" aria-label="Hồ sơ của tôi" title="Hồ sơ của tôi"
+              onClick={() => drawer.current?.close()} aria-current={active('/profile') ? 'page' : undefined}>
+              <Avatar name={user.name} />
+              <span className="min-w-0 flex-1"><strong className="block truncate">{user.name}</strong>
+                <small className="block font-normal">Hồ sơ của tôi</small></span>
+              <ChevronRight size={16} aria-hidden />
+            </Link>
+          ) : <>
+            {item({ href: '/login', label: 'Đăng nhập', icon: LogIn })}
+            {item({ href: '/register', label: 'Đăng ký', icon: UserPlus })}
+          </>}
+        </div>
+      </div>
+    </>;
   }
   return (
-    <>
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1 lg:py-3">
-          <Link href="/" className="flex items-center gap-2 font-bold text-emerald-900">
-            <img src="/images/mascot-frog.jpg" width={36} height={36} alt="" className="rounded-xl" />
-            Học cùng VuyAnh
-          </Link>
-          <nav aria-label="Điều hướng chính" className="hidden lg:flex gap-1">
-            {items()}
-          </nav>
-          <Link href="/guide" className="lg:hidden text-sm text-slate-600 p-3">
-            Hướng dẫn
-          </Link>
-        </div>
+    <div className={collapsed ? 'app-frame compact' : 'app-frame'}>
+      <aside className="sidebar hidden lg:flex">{sidebar(false)}</aside>
+      <header className="flex items-center gap-2 border-b bg-white p-2 lg:hidden">
+        <button className="p-2.5" aria-label="Mở menu" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
+          <Menu size={22} />
+        </button>
+        <Link href="/" className="font-bold text-emerald-900">Học cùng VuyAnh</Link>
+        <Link href={user ? '/profile' : '/login'} className="ml-auto px-2 py-1 text-sm font-semibold text-emerald-800"
+          aria-label={user ? 'Hồ sơ của tôi' : 'Đăng nhập'}>
+          {user ? <Avatar name={user.name} /> : 'Đăng nhập'}
+        </Link>
       </header>
-      <nav
-        aria-label="Điều hướng trên điện thoại"
-        className="mobile-nav fixed bottom-0 inset-x-0 z-40 flex border-t bg-white/95 px-2 pt-1 lg:hidden"
-      >
-        {items(true)}
-      </nav>
-    </>
+      <dialog ref={drawer} aria-label="Menu học tập" className="sidebar-drawer"
+        onClick={e => { if (e.target === e.currentTarget) drawer.current?.close(); }}>
+        <div className="sidebar flex">{sidebar(true)}</div>
+      </dialog>
+      {children}
+    </div>
   );
 }

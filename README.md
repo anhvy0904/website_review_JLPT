@@ -4,7 +4,9 @@ Website học và luyện thi tiếng Nhật dành cho người Việt, xây d�
 
 Đề thi và bài học được lưu trong mã nguồn dưới dạng JSON hoặc mảng JavaScript. Các chức năng học cơ bản chạy không cần khóa API; AI là phần mở rộng tùy chọn. Tiến độ cá nhân được lưu trên trình duyệt, không tự đồng bộ giữa thiết bị.
 
-Điều hướng chính gồm **Trang chủ · Học bài · Luyện đề · Ôn tập · Tiến độ**. Trang chủ ưu tiên tiếp tục phiên đang học và nội dung cần ôn. Trên điện thoại, năm mục này nằm ở thanh điều hướng phía dưới.
+Thanh bên trái gồm **Trang chủ · Học bài · Flashcard · Luyện đề · Ôn tập · Tiến độ**. Dùng **Thu gọn** để chỉ hiện biểu tượng. Trên điện thoại, nhấn nút menu góc trên bên trái để mở thanh này.
+
+Chọn **Đăng ký** để tạo hồ sơ bằng tên, email và mật khẩu từ 10 ký tự. Sau khi đăng nhập, chọn tên hoặc ảnh đại diện để sửa hồ sơ và đăng xuất. Xem [hướng dẫn bật tài khoản trên Vercel với Turso](HUONG_DAN_TURSO.md) và [checklist kiểm thử](CHECKLIST_TAI_KHOAN.md).
 
 Người mới có thể chọn **Bắt đầu học** để làm quen với tượng hình – tượng thanh theo từng bước. Người học quay lại chọn **Tiếp tục học** để trở về bài, chế độ và vị trí đã lưu.
 
@@ -83,6 +85,8 @@ Các đường dẫn bên dưới là đường dẫn trong ứng dụng, ví d�
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `/` | Tiếp tục học, ôn hôm nay, hoạt động hôm nay và khám phá nội dung |
+| `/register`, `/login` | Tạo tài khoản, đăng nhập bằng email và mật khẩu |
+| `/profile` | Xem và sửa hồ sơ cá nhân, xem mục tiêu, đăng xuất |
 | `/exams` | Kho đề thi |
 | `/exams/[examId]` | Thông tin một đề |
 | `/practice/[examId]` | Giao diện làm bài |
@@ -349,9 +353,9 @@ Hoạt động theo ngày là số liệu ghi nhận từ phiên bản mới. Th
 | Dấu nhớ từ và hoàn thành tượng thanh cũ | `jlptn3:v1:onomatopoeia-learned`, `jlptn3:v1:onomatopoeia-completed-lessons` |
 | Bản nháp, điểm và thời gian dịch | `vuyanh-translation-v2:<lessonId>:<direction>`; bản nháp cũ giữ ở khóa v1 |
 
-Dữ liệu cá nhân gắn với trình duyệt và origin của website. Đổi thiết bị, trình duyệt, tên miền hoặc cổng local có thể khiến dữ liệu không xuất hiện. Xóa dữ liệu website sẽ xóa tiến độ đã lưu; chế độ riêng tư có thể chỉ giữ dữ liệu trong phiên.
+Email, tên, mục tiêu cá nhân, ngày tạo và phiên đăng nhập được lưu trong cơ sở dữ liệu tài khoản. Các khóa tiến độ nêu trên giữ nguyên cho khách. Với người đăng nhập, `lib/learnerStorage.ts` thêm tiền tố `jlpt:user:<id>:` cho từng tài khoản. Tiến độ gắn với trình duyệt và origin của website. Đổi thiết bị, trình duyệt, tên miền hoặc cổng local có thể khiến tiến độ không xuất hiện. Xóa dữ liệu website sẽ xóa tiến độ đã lưu.
 
-Dữ liệu đề trong `public/` có thể được truy cập trực tiếp, bao gồm lời giải. Chế độ thi thử dùng cho tự luyện, không phải hệ thống thi có cơ chế bảo mật đáp án. Giới hạn tần suất API hiện lưu trong bộ nhớ tiến trình, không phải bộ đếm dùng chung giữa nhiều máy chủ.
+Dữ liệu đề trong `public/` có thể được truy cập trực tiếp, bao gồm lời giải. Chế độ thi thử dùng cho tự luyện. Giới hạn tần suất API AI lưu trong bộ nhớ tiến trình. Bộ đếm đăng nhập và đăng ký được lưu trong cơ sở dữ liệu tài khoản.
 
 ## Lệnh phát triển và kiểm tra
 
