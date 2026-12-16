@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Frog } from './Frog';
 export default function StudyBreak({
   position,
   total,
@@ -10,6 +11,7 @@ export default function StudyBreak({
 }) {
   return (
     <section className="study-surface space-y-4 text-center" role="status">
+      <Frog pose="sleep" className="w-24 mx-auto" />
       <h2>
         Xong chặng {position / 10} · {position}/{total} mục
       </h2>

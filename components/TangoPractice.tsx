@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Headphones, EyeOff, Eye, ArrowLeft, Volume2, VolumeX, Copy, Check, ExternalLink, Download, Sparkles, Trash2, RefreshCw, FileText, Plus, X } from "lucide-react";
 import { useStudySession } from './useStudy';
+import { Frog } from './Frog';
 import { recordStudyItem } from '@/lib/study';
 import sample from "@/public/data/tango_n3_sample.json";
 import defaultChapters from "@/public/data/tango_n3.json";
@@ -283,7 +284,10 @@ export default function TangoPractice() {
           <button type="submit" className={`${selectedButton} mt-4`}>{result === null ? "Kiểm tra (Enter)" : index + 1 === queue!.length ? "Hoàn tất lượt học (Enter)" : "Tiếp theo (Enter)"}</button>
         </form>
         {result !== null && <div role="status" className={`space-y-3 rounded-2xl p-5 ${result ? "bg-[#E0F9B5]" : "bg-[#FFCFDF]"}`}>
-          <h3 className="font-bold text-slate-900">{result ? "Chính xác!" : "Chưa đúng · Đã thêm vào danh sách ôn sai"}</h3>
+          <h3 className="flex items-center gap-3 font-bold text-slate-900">
+            <Frog pose={result ? 'cheer' : 'think'} className="w-14" />
+            {result ? "Chính xác!" : "Chưa đúng · Đã thêm vào danh sách ôn sai"}
+          </h3>
           <p className="text-sm text-slate-700">Bạn đã gõ: <span lang="ja">{answer}</span></p>
           <p lang="ja" className="font-japanese text-2xl leading-10">{mode === "word" ? word.kanji : word.example.japanese}</p>
           <p lang="ja" className="font-japanese leading-7 text-slate-700">{mode === "word" ? word.hiragana : word.example.hiragana}</p>
@@ -295,7 +299,13 @@ export default function TangoPractice() {
           }}>{progress[progressKey(word, mode)]?.mastered ? "Bỏ đánh dấu đã thuộc" : "Tôi đã thuộc mục này"}</button>
         </div>}
       </div>}
-      {finished && <div className="space-y-4 py-6 text-center"><h2 className="text-2xl font-bold">Đã hoàn thành lượt học</h2><p className="text-lg">Đúng {sessionCorrect}/{queue!.length} mục trong lượt này.</p><p className="text-slate-600">Bài hiện còn {wrongCount} mục sai ở chế độ {mode === "word" ? "từ vựng" : "câu ví dụ"}.</p><button className={selectedButton} onClick={begin} disabled={wrongOnly && !wrongCount}>Học lại lựa chọn hiện tại</button></div>}
+      {finished && <div className="space-y-4 py-6 text-center">
+        <Frog pose={sessionCorrect === queue!.length ? 'cheer' : 'wink'} className="w-24 mx-auto" />
+        <h2 className="text-2xl font-bold">Đã hoàn thành lượt học</h2>
+        <p className="text-lg">Đúng {sessionCorrect}/{queue!.length} mục trong lượt này.</p>
+        <p className="text-slate-600">Bài hiện còn {wrongCount} mục sai ở chế độ {mode === "word" ? "từ vựng" : "câu ví dụ"}.</p>
+        <button className={selectedButton} onClick={begin} disabled={wrongOnly && !wrongCount}>Học lại lựa chọn hiện tại</button>
+      </div>}
       <details><summary className="text-sm mt-3 text-slate-600">Phím tắt và cách chấm</summary><p id="tango-keyboard" className="mt-6 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-600">Enter: kiểm tra, rồi chuyển mục · Alt + R: nghe lại · Alt + S: đổi tốc độ · Tab: chuyển điều khiển. Enter xác nhận chữ trong bộ gõ Nhật không chấm bài. Dấu câu và khoảng trắng được bỏ qua; vẫn phân biệt âm dài, âm ngắt và trợ từ.</p></details>
     </section>
 

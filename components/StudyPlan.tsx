@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Target, Settings2, Check } from 'lucide-react';
+import { Target, Settings2, Check, Leaf } from 'lucide-react';
 import { studyPlan, updateStudy, type StudyData } from '@/lib/study';
 export default function StudyPlan({ data, action, href, showStreak = true }: {
   data: StudyData; action: string; href: string; showStreak?: boolean;
@@ -11,7 +11,7 @@ export default function StudyPlan({ data, action, href, showStreak = true }: {
     [count, goals.items, 'mục'],
   ];
   return (
-    <section className="study-surface space-y-4">
+    <section className="study-surface daily-goals space-y-4">
       <div className="flex justify-between items-center gap-2">
         <h2 className="flex items-center gap-2">
           <Target size={21} className="text-emerald-700" />
@@ -19,7 +19,7 @@ export default function StudyPlan({ data, action, href, showStreak = true }: {
         </h2>
         {showStreak && streak > 0 && <strong className="text-sm text-emerald-800">{streak} ngày liên tiếp</strong>}
       </div>
-      {hasHistory ? (
+      {hasHistory || !showStreak ? (
         <div className="grid grid-cols-2 gap-4">
           {metrics.map(([done, total, unit]) => (
             <div key={unit}>
@@ -41,12 +41,26 @@ export default function StudyPlan({ data, action, href, showStreak = true }: {
           {goals.days} ngày mỗi tuần.
         </p>
       )}
-      {hasHistory && (
+      {(hasHistory || !showStreak) && (
         <div>
-          <p className="text-sm mb-2">
+          <p className="text-sm mb-2 flex items-center flex-wrap justify-between gap-2">
             Tuần này · {activeDays.length}/{goals.days} ngày học
+            {!showStreak && (
+              <span className="flex items-center gap-1">
+                {week.map((d, i) => {
+                  const studied = activeDays.includes(d);
+                  const label = (i === 6 ? 'Chủ nhật' : 'Thứ ' + (i + 2)) +
+                    (studied ? ' · Đã học' : d > today ? '' : ' · Chưa học');
+                  return (
+                    <span key={d} title={label} aria-label={label} role="img">
+                      <Leaf size={16} className={studied ? 'text-green-700 fill-lime-300' : 'text-[#bfccb7]'} />
+                    </span>
+                  );
+                })}
+              </span>
+            )}
           </p>
-          <ol className="grid grid-cols-7 gap-1 text-center text-xs">
+          {showStreak && <ol className="grid grid-cols-7 gap-1 text-center text-xs">
             {week.map((d, i) => (
               <li
                 key={d}
@@ -70,14 +84,14 @@ export default function StudyPlan({ data, action, href, showStreak = true }: {
                 </span>
               </li>
             ))}
-          </ol>
+          </ol>}
         </div>
       )}
       {hasHistory &&
         (count >= goals.items && minutes >= goals.minutes ? (
           <p className="font-medium text-emerald-800">Bạn đã đạt mục tiêu hôm nay!</p>
         ) : (
-          <Link href={href} className="study-back">
+          showStreak && <Link href={href} className="study-back">
             {action} · Còn{' '}
             {count < goals.items ? goals.items - count + ' mục' : goals.minutes - minutes + ' phút'}
           </Link>

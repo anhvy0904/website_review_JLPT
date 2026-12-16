@@ -4,6 +4,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { ExamIndexItem, ExamAttempt } from "@/lib/types";
 import { getAllAttempts } from "@/lib/storage";
+import { PondHeader } from '@/components/PondGreeting';
 import {Search,BookOpen,Clock,ArrowRight} from "lucide-react";
 
 export default function ExamsPage() {
@@ -73,9 +74,8 @@ export default function ExamsPage() {
 
   return (
     <div className="study-page space-y-5">
-      <header><h1>Luyện đề N3</h1>
-        <p className="text-slate-600 mt-1">Chọn đề tổng hợp hoặc luyện riêng Kanji. Các đề hiện chưa có phần nghe.</p>
-      </header>
+      <PondHeader title="Luyện đề N3" pose="think" />
+      <p className="text-slate-600">Chọn đề tổng hợp hoặc luyện riêng Kanji. Các đề hiện chưa có phần nghe.</p>
       <section className="study-surface space-y-3" aria-label="Tìm và lọc đề">
         <div className="flex flex-wrap gap-2 text-sm">
           {['published','draft','all'].map((status,i)=><button key={status} aria-pressed={selectedStatus===status}

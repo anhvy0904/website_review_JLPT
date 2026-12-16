@@ -5,6 +5,8 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 import Link from "next/link";
 import { recordStudyItem } from '@/lib/study';
 import { useStudySession } from '@/components/useStudy';
+import { PondHeader } from '@/components/PondGreeting';
+import { Frog } from '@/components/Frog';
 import {
   Volume2,
   Star,
@@ -367,9 +369,9 @@ export default function FlashcardsPage() {
         </div>
       )}
 
-      <Link href="/review" className="study-back">← Ôn tập</Link>
+      <PondHeader title="Flashcard cá nhân" pose="listen" />
       <div className="flex flex-wrap gap-2 justify-between items-center">
-        <h1>Flashcard cá nhân</h1>
+        <Link href="/review" className="study-back">← Ôn tập</Link>
         <div className="flex flex-wrap items-center gap-2">
           {allCards.length > 0 && (
             <>
@@ -1062,9 +1064,7 @@ export default function FlashcardsPage() {
                 <div className="bg-white p-10 sm:p-14 rounded-3xl border border-slate-200 text-center space-y-4">
                   {activeFilter === "due" ? (
                     <div className="space-y-3 max-w-md mx-auto">
-                      <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl shadow-xs">
-                        🎉
-                      </div>
+                    <Frog pose="cheer" className="w-24 mx-auto" />
                       <h3 className="text-xl font-extrabold text-slate-800">
                         Đã hoàn thành mục tiêu ôn tập hôm nay!
                       </h3>

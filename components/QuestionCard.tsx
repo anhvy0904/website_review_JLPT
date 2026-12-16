@@ -423,6 +423,7 @@ export function QuestionCard({
       {/* Practice Mode: Show Answer Explanation after checking */}
       {mode === "practice" && isChecked && (
         <AnswerExplanation
+          showReaction
           question={question}
           selectedOptionId={selectedOptionId}
           examId={examId}

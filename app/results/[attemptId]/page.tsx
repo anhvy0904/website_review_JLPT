@@ -10,6 +10,7 @@ import { formatTime } from "@/lib/utils";
 import { AnswerExplanation } from "@/components/AnswerExplanation";
 import { PassageViewer } from "@/components/PassageViewer";
 import { SurveyModal } from "@/components/SurveyModal";
+import { Frog } from '@/components/Frog';
 import { FormattedQuestionText } from "@/components/FormattedQuestionText";
 import confetti from "canvas-confetti";
 import {
@@ -200,9 +201,7 @@ export default function ResultsPage() {
         {/* Header & Mascot */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-100/80 pb-5">
           <div className="flex items-center gap-3">
-            <span className="text-3xl select-none" role="img" aria-label="mascot">
-              🐸🌸
-            </span>
+            <Frog pose={scoring.jlptScore.isOverallPassed ? 'cheer' : 'wink'} className="w-16" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1B5E20] bg-[#E8F5E9] px-2.5 py-0.5 rounded-full border border-[#A5D6A7]">

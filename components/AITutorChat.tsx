@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ExamQuestion } from "@/lib/types";
+import { Frog } from './Frog';
 import {
   Sparkles,
   Send,
@@ -108,11 +109,7 @@ export function AITutorChat({
           <div className="flex items-center justify-between pb-3 border-b border-[#A5D6A7]/40">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl overflow-hidden border border-[#A5D6A7] bg-[#E8F5E9] shadow-sm">
-                <img
-                  src="/images/mascot-frog.jpg"
-                  alt="Sensei Ếch VuyAnh"
-                  className="w-full h-full object-cover"
-                />
+                <Frog pose="read" className="w-full h-full" />
               </div>
               <div>
                 <h4 className="font-bold text-[#1B5E20] text-sm flex items-center gap-1.5">
@@ -180,11 +177,7 @@ export function AITutorChat({
                     {m.role === "user" ? (
                       <User className="w-3.5 h-3.5" />
                     ) : (
-                      <img
-                        src="/images/mascot-frog.jpg"
-                        alt="Sensei Ếch"
-                        className="w-full h-full object-cover"
-                      />
+                      <Frog className="w-full h-full" />
                     )}
                   </div>
 

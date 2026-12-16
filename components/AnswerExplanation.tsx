@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ExamQuestion } from "@/lib/types";
 import { FuriganaRuby } from "./FuriganaRuby";
 import { AITutorChat } from "./AITutorChat";
+import { Frog } from './Frog';
 import { AnnotatedTextWithHanViet } from "./AnnotatedTextWithHanViet";
 import { FormattedQuestionText, getStarSlotInfo } from "./FormattedQuestionText";
 import { getHanViet, getQuestionKanjiTarget } from "@/lib/hanviet";
@@ -32,6 +33,7 @@ import {
 } from "lucide-react";
 
 interface AnswerExplanationProps {
+  showReaction?: boolean;
   question: ExamQuestion;
   selectedOptionId?: string;
   examId?: string;
@@ -40,6 +42,7 @@ interface AnswerExplanationProps {
 }
 
 export function AnswerExplanation({
+  showReaction,
   question,
   selectedOptionId,
   examId,
@@ -196,7 +199,9 @@ export function AnswerExplanation({
     >
       {/* Header Status */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200/80">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center flex-wrap gap-3">
+          {showReaction && hasVerifiedAnswer && !isSkipped &&
+            <Frog className="w-14" pose={isCorrect ? 'cheer' : 'think'} />}
           {!hasVerifiedAnswer ? (
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 text-sm font-bold border border-amber-300">
               <AlertTriangle className="w-5 h-5 text-amber-600" />

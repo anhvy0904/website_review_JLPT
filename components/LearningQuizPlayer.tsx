@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { usePathname } from 'next/navigation';
 import { useSessionSnapshot, useStudySession } from './useStudy';
+import { Frog } from './Frog';
 import { recordLesson, recordStudyItem } from '@/lib/study';
 import {
   CheckCircle2,
@@ -12,7 +13,6 @@ import {
   RotateCcw,
   ChevronRight,
   Sparkles,
-  Award,
 } from "lucide-react";
 import {
   recordQuizAttempt,
@@ -158,9 +158,7 @@ function QuizSession({
 
     return (
       <div id="practice" className={`bg-white rounded-3xl border border-slate-200/90 p-8 text-center space-y-6 ${className}`}>
-        <div className="w-16 h-16 rounded-3xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
-          <Award className="w-8 h-8" />
-        </div>
+        <Frog pose={percent >= 80 ? 'cheer' : 'wink'} className="w-24 mx-auto" />
 
         <div className="space-y-2">
           <h3 className="text-2xl font-extrabold text-slate-900">
@@ -297,6 +295,7 @@ function QuizSession({
           }`}
         >
           <div className="flex items-center gap-2 font-bold text-sm">
+            <Frog pose={isCurrentCorrect ? 'cheer' : 'think'} className="w-14" />
             {isCurrentCorrect ? (
               <>
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
