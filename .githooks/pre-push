@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+while read -r local_ref oid remote_ref remote_oid; do
+  case "$oid" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+  paths=$(git log --format= --name-only --no-renames "$oid" -- ':(icase,glob)**/*.json' '*.bundle' '.jlpt-data' ':(exclude,top)package.json' ':(exclude,top)package-lock.json' ':(exclude,top)vercel.json' ':(exclude,top)tsconfig.json')
+  if test -n "$paths"; then
+    echo "Blocked $local_ref: data JSON or local backup found in history." >&2
+    exit 1
+  fi
+done
