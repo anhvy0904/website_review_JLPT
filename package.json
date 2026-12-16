@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "data:restore": "node scripts/restore-content.mjs",
+    "prebuild": "npm run data:restore",
+    "predev": "npm run data:restore",
+    "pretest": "npm run data:restore",
     "dev": "next dev",
     "build": "node scripts/sync-exams.mjs && next build",
     "start": "next start",
