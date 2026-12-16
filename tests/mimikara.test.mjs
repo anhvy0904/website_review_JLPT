@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 
 const lessons = JSON.parse(await readFile(new URL('../public/data/learning/mimikara-n3.json', import.meta.url), 'utf8'));
-const source = await readFile(new URL('../lib/mimikara.ts', import.meta.url), 'utf8');
+const source = await readFile(new URL('../lib/vocabulary.ts', import.meta.url), 'utf8');
 const api = {};
 vm.runInNewContext(ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
@@ -23,24 +23,19 @@ test('15 Mimikara lessons cover exactly 880 numbered words including three suppl
     assert.match(w.word, /^[ぁ-ヿ一-龯々]+$/u);
     assert.match(w.reading, /^[ぁ-ゟァ-ヿ]+$/u);
     assert.match(w.meaning, /[a-zà-ỹ]/i);
-    assert.equal(api.wordKey(w.id), 'mimikara:word:' + w.id);
+    assert.equal(api.vocabulary.mimikara.prefix + w.id, 'mimikara:word:' + w.id);
   });
 });
 
-test('search recognizes word number, kana, kanji, katakana and Vietnamese without tone marks', () => {
-  const words = lessons.flatMap(l => l.words);
-  for (const query of ['1', '男性', 'だんせい', 'dan ong']) assert.equal(api.findWords(words, query)[0].id, 1);
-  assert.equal(api.findWords(words, 'チーム')[0].id, 513);
-  assert.equal(api.findWords(words, 'さくしゃ')[0].id, 90);
-  assert.equal(api.findWords(words, '880')[0].id, 880);
-  assert.equal(api.findWords(words, 'xyz123').length, 0);
-});
-
-test('each quiz question offers four distinct meanings with one exact answer', () => {
-  for (const lesson of lessons) for (const w of lesson.words) {
-    const choices = api.meaningChoices(w, lesson.words);
-    assert.equal(new Set(choices).size, 4);
-    assert.equal(choices.length, 4);
-    assert.ok(choices.includes(w.meaning));
+test('the shared course maps the correct reading, word number and dictionary meaning', () => {
+  const book = api.fromMimikara(lessons);
+  assert.equal(book.entries.length, 880);
+  for (const lesson of lessons) for (const word of lesson.words) {
+    const entry = book.entries[word.id - 1];
+    assert.equal(entry.sectionId, String(lesson.id));
+    assert.equal(entry.id, String(word.id));
+    assert.equal(entry.word, word.word);
+    assert.equal(entry.reading, word.reading);
+    assert.equal(entry.meaning, word.meaning);
   }
 });

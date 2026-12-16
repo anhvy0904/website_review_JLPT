@@ -1,7 +1,8 @@
-import TangoPractice from "@/components/TangoPractice";
+import chapters from '@/public/data/tango_n3.json';
+import OnomatopoeiaStudy from '@/components/OnomatopoeiaStudy';
+import { fromTango } from '@/lib/vocabulary';
 
-export const metadata = {
-  title: "Tango N3 · Nghe, gõ và ôn từ sai | VuyAnh",
-  description: "Luyện nghe–gõ từ vựng và câu ví dụ theo Chapter, Unit. Ôn mục sai và lưu tiến độ trên trình duyệt.",
-};
-export default function TangoPage() { return <TangoPractice />; }
+export const metadata = { title: 'Tango N3 | Học cùng VuyAnh' };
+export default function TangoPage() {
+  return <OnomatopoeiaStudy course="tango" data={fromTango(chapters)} />;
+}

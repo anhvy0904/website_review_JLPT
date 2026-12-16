@@ -1,4 +1,5 @@
 'use client';
+import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import { useEffect, useState } from 'react';
@@ -13,7 +14,6 @@ type Entry = {
   explanation: string;
   conversations: { context: string; dialogues: { speaker: string; ja: string; vi: string }[] }[];
 };
-const storageKey = 'jlptn3:v1:onomatopoeia-learned';
 const normalize = (text: string) =>
   text
     .normalize('NFKC')
@@ -66,6 +66,8 @@ export default function OnomatopoeiaList({
   lessonId: string;
   dueIds: string[];
 }) {
+  const course = lessonId.split(':')[0];
+  const storageKey = 'jlptn3:v1:' + (course === 'ono' ? 'onomatopoeia' : course) + '-learned';
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
@@ -106,7 +108,7 @@ export default function OnomatopoeiaList({
     return () => {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     };
-  }, []);
+  }, [storageKey]);
   function toggleLearned(id: string) {
     const next = learned.includes(id) ? learned.filter((item) => item !== id) : [...learned, id];
     setLearned(next);
@@ -139,7 +141,8 @@ export default function OnomatopoeiaList({
   }
   const entries = source.filter(
     (entry) =>
-      normalize(`${entry.word} ${entry.meaning}`).includes(normalize(query.trim())) &&
+      (normalize(`${entry.word} ${entry.reading} ${entry.meaning}`).includes(normalize(query.trim())) ||
+        (course === 'mimikara' && entry.id === query.trim())) &&
       (filter === 'all' ||
         (filter === 'due'
           ? dueIds.includes(entry.id)
@@ -150,6 +153,9 @@ export default function OnomatopoeiaList({
   const group = Math.max(0, Math.min(page, Math.ceil(entries.length / 10) - 1));
   return (
     <section className="space-y-3">
+      <p className="text-sm font-semibold text-emerald-800">
+        Tự đánh giá đã nhớ · {progressPercent(source.filter(e => learned.includes(e.id)).length, source.length)}
+      </p>
       {persisted.error && <p role="alert">{persisted.error}</p>}
       <details className="rounded-xl border bg-white px-4 pb-2 space-y-3">
         <summary className="text-sm py-2 cursor-pointer font-semibold">
@@ -165,7 +171,7 @@ export default function OnomatopoeiaList({
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              placeholder="Ví dụ: ペラペラ, ぺらぺら, trôi chảy…"
+              placeholder="Từ, cách đọc hoặc nghĩa tiếng Việt…"
               className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal"
             />
           </label>
@@ -206,7 +212,7 @@ export default function OnomatopoeiaList({
           </span>
         </div>
         <p className="text-sm text-slate-500">
-          Tiến độ được lưu trên trình duyệt này. Mở “Cách dùng và hội thoại” để xem lời giải khi tự ôn.
+          Tiến độ được lưu trên trình duyệt này. Tự đánh giá không thay đổi điểm trắc nghiệm.
         </p>
       </details>
       {notice && (
@@ -254,14 +260,14 @@ export default function OnomatopoeiaList({
                   <h2 lang="ja" className="font-japanese text-2xl font-bold text-emerald-950 break-words">
                     {entry.word}
                   </h2>
-                  {entry.reading !== entry.word && (
+                  {furigana && entry.reading !== entry.word && (
                     <p lang="ja" className="text-slate-600">
                       {entry.reading}
                     </p>
                   )}
                 </div>
                 <button
-                  onClick={() => speak(entry.word)}
+                  onClick={() => speak(entry.reading.split(/[／/・]/)[0])}
                   aria-label={`Nghe ${entry.word}`}
                   className="rounded-full bg-emerald-50 p-3 text-emerald-800 hover:bg-emerald-100"
                 >
@@ -278,10 +284,10 @@ export default function OnomatopoeiaList({
                 <Check className="h-4 w-4" />
                 {learned.includes(entry.id) ? 'Tự đánh giá đã nhớ' : 'Tôi đã nhớ'}
               </button>
-              <details className="border-t pt-4">
+              {!!entry.conversations.length && <details className="border-t pt-4">
                 <summary className="cursor-pointer font-semibold text-emerald-800">
                   <BookOpen className="mr-2 inline h-4 w-4" />
-                  Cách dùng và hội thoại
+                  {course === 'tango' ? 'Câu ví dụ' : 'Cách dùng và hội thoại'}
                 </summary>
                 <div className="mt-4 space-y-5">
                   <p className="whitespace-pre-line text-base leading-relaxed text-slate-700">
@@ -304,7 +310,7 @@ export default function OnomatopoeiaList({
                     </section>
                   ))}
                 </div>
-              </details>
+              </details>}
             </article>
           ))}
         </div>

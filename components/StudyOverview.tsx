@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useStudyData } from './useStudy';
 import {
   dayKey,
+  canResume,
   needsReview,
   lessonStatus,
   resumable,
@@ -226,24 +227,24 @@ export default function StudyOverview({
       examSessions.map((s) => s.id),
     ),
     ...examSessions.filter((s) => !data.sessions[s.id]),
-  ].filter(s => included(s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  ].filter(s => included(s.id) && canResume(data, catalog, s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const active = sessions[0];
   const items = Object.values(data.items);
   const merged = new Map(legacyReviews.map((i) => [i.id, i]));
   for (const item of items) {
-    if (item.id.startsWith('tango:') && !/:(word|example)$/.test(item.id)) {
+    if (item.id.startsWith('tango:') && !item.id.startsWith('tango:word:') && !/:(word|example)$/.test(item.id)) {
       const id = item.id + ':' + (item.href.includes('mode=example') ? 'example' : 'word');
       if (!data.items[id])
         merged.set(id, { ...item, id, href: item.href + '&target=' + encodeURIComponent(item.id.slice(6)) });
     } else merged.set(item.id, item);
   }
   const reviews = Array.from(merged.values())
-    .filter((i) => included(i.id) && needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
+    .filter((i) => included(i.id) && canResume(data, catalog, i.lessonId) && needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
     .sort(
       (a, b) =>
         Number(a.correct === true) - Number(b.correct === true) || (b.mistakes || 0) - (a.mistakes || 0),
     );
-  const followUps = retests(data);
+  const followUps = retests(data).filter(l => canResume(data, catalog, l.id));
   const total = reviews.length + followUps.length;
   const topics = Array.from(
     new Set([...reviews.map((i) => i.topic), ...followUps.map(() => 'Tượng hình – tượng thanh')]),
@@ -462,7 +463,7 @@ export default function StudyOverview({
                   const due = reviews.find((i) => i.lessonId === l.id);
                   const weak = Object.entries(l.answers || {})
                     .filter(([, ok]) => !ok)
-                    .map(([id]) => data.items['ono:' + id]?.label)
+                            .map(([id]) => data.items[(l.id.startsWith('ono:') ? 'ono:' : l.id.split(':')[0] + ':word:') + id]?.label)
                     .filter(Boolean);
                   return (
                     <li key={l.id} className="review-row">

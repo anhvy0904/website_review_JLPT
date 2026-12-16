@@ -14,6 +14,29 @@ const { onomatopoeiaBookSchema, makeActivities, acceptsAnswer, unlockedLesson, r
 const template = JSON.parse(await readFile(new URL('../public/data/learning/onomatopoeia/book-template.json', import.meta.url), 'utf8'));
 
 const data = JSON.parse(await readFile(new URL('../public/data/learning/onomatopoeia/index.json', import.meta.url), 'utf8'));
+test('all three courses provide full quizzes, dictation and exercises for every lesson', async () => {
+  const api = {};
+  vm.runInNewContext(ts.transpileModule(await readFile(new URL('../lib/vocabulary.ts', import.meta.url), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
+  }).outputText, { exports: api });
+  const tango = api.fromTango(JSON.parse(await readFile(new URL('../public/data/tango_n3.json', import.meta.url), 'utf8')));
+  const mimi = api.fromMimikara(JSON.parse(await readFile(new URL('../public/data/learning/mimikara-n3.json', import.meta.url), 'utf8')));
+  for (const [book, count] of [[data, 41], [tango, 60], [mimi, 15]]) {
+    assert.equal(book.sections.length, count);
+    for (const section of book.sections) {
+      const entries = book.entries.filter(e => e.sectionId === section.id);
+      assert.ok(entries.length);
+      const quiz = makeActivities(book, entries, 'quiz');
+      assert.equal(new Set(quiz.map(q => q.entryId)).size, entries.length, section.title);
+      for (const q of quiz) assert.equal(q.options.filter(o => acceptsAnswer(o, q.answers)).length, 1);
+      for (const mode of ['dictation','exercise']) {
+        const activities = makeActivities(book, entries, mode);
+        if (book !== data) assert.equal(activities.length, entries.length);
+        for (const q of activities) assert.ok(acceptsAnswer(q.answers[0], q.answers));
+      }
+    }
+  }
+});
 test('live book data has valid entries, IDs, and bilingual conversations', () => {
   assert.ok(data.entries.length > 0);
   assert.equal(new Set(data.entries.map(entry => entry.id)).size, data.entries.length);
