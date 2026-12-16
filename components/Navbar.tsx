@@ -5,9 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   BookOpen, ChartNoAxesCombined, ChevronRight, CircleHelp, ClipboardList,
-  House, Layers3, LogIn, Menu, PanelLeftClose, PanelLeftOpen, RotateCcw, UserPlus, X,
+  House, Layers3, LogIn, Menu, PanelLeftClose, PanelLeftOpen, RotateCcw, Sprout, UserPlus, X,
 } from 'lucide-react';
 import { useAccount } from './AccountProvider';
+import { useCompanion } from './companionSettings';
+import { Frog } from './Frog';
 
 const links = [
   { href: '/', label: 'Trang chủ', icon: House },
@@ -26,6 +28,7 @@ export function Avatar({ name }: { name: string }) {
 export function Navbar({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { user } = useAccount();
+  const { customize } = useCompanion();
   const drawer = useRef<HTMLDialogElement>(null);
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => {
@@ -61,7 +64,7 @@ export function Navbar({ children }: { children: ReactNode }) {
     return <>
       <div className="flex items-center justify-between">
         <Link href="/" aria-label="Học cùng VuyAnh" className="sidebar-brand" onClick={() => drawer.current?.close()}>
-          <img src="/images/mascot-frog.jpg" width={42} height={42} alt="" className="rounded-2xl" />
+          <Frog className="brand-frog" />
           <span>Học cùng VuyAnh<small>JLPT · N3 · N2 · N1</small></span>
         </Link>
         {mobile && <button aria-label="Đóng menu" className="p-2" onClick={() => drawer.current?.close()}><X /></button>}
@@ -70,6 +73,10 @@ export function Navbar({ children }: { children: ReactNode }) {
         {links.map(item)}
       </nav>
       <div className="mt-auto space-y-1">
+        <button type="button" className="sidebar-item" title="Bạn đồng hành" aria-label="Bạn đồng hành"
+          onClick={() => { drawer.current?.close(); customize(); }}>
+          <Sprout size={20} aria-hidden /><span>Bạn đồng hành</span>
+        </button>
         {item({ href: '/guide', label: 'Hướng dẫn', icon: CircleHelp })}
         {!mobile && <button className="sidebar-item" onClick={toggle} title={caption} aria-label={caption}>
           <CollapseIcon size={20} aria-hidden /><span>{caption}</span>
@@ -98,7 +105,9 @@ export function Navbar({ children }: { children: ReactNode }) {
         <button className="p-2.5" aria-label="Mở menu" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
           <Menu size={22} />
         </button>
-        <Link href="/" className="font-bold text-emerald-900">Học cùng VuyAnh</Link>
+        <Link href="/" className="flex items-center gap-1 font-extrabold text-emerald-900">
+          <Frog className="w-8" />Học cùng VuyAnh
+        </Link>
         <Link href={user ? '/profile' : '/login'} className="ml-auto px-2 py-1 text-sm font-semibold text-emerald-800"
           aria-label={user ? 'Hồ sơ của tôi' : 'Đăng nhập'}>
           {user ? <Avatar name={user.name} /> : 'Đăng nhập'}

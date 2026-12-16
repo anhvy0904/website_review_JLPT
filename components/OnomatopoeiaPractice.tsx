@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Headphones, RotateCcw, Volume2 } from 'lucide-react';
 import { useSessionSnapshot, useStudySession } from './useStudy';
+import { Frog } from './Frog';
 import { MASTERY_THRESHOLD, recordLesson, recordStudyItem } from '@/lib/study';
 import { acceptsAnswer, type Activity, type PracticeMode } from '@/lib/onomatopoeia';
 
@@ -243,6 +244,7 @@ export default function OnomatopoeiaPractice({
   if (finished)
     return (
       <section className="study-surface text-center space-y-4" role="status">
+        <Frog pose={wrong.length ? 'wink' : 'cheer'} className="w-24 mx-auto" />
         <p className="eyebrow">Kết quả lượt này</p>
         <h2>
           {score}/{queue.length} câu đúng · {Math.round((score * 100) / queue.length)}%
@@ -412,7 +414,10 @@ export default function OnomatopoeiaPractice({
           role="status"
           className={`rounded-2xl p-5 space-y-3 ${correct ? 'bg-emerald-50' : 'bg-amber-50'}`}
         >
-          <h3 className="font-bold text-lg">{correct ? 'Chính xác!' : 'Chưa đúng, cùng ghi nhớ lại nhé.'}</h3>
+          <h3 className="font-bold text-lg flex items-center gap-3">
+            <Frog pose={correct ? 'cheer' : 'think'} className="w-14" />
+            {correct ? 'Chính xác!' : 'Chưa đúng, cùng ghi nhớ lại nhé.'}
+          </h3>
           <p className="text-lg font-semibold text-emerald-900">Đáp án: {current.answers[0]}</p>
           <details>
             <summary className="cursor-pointer text-sm font-semibold">Xem giải thích</summary>

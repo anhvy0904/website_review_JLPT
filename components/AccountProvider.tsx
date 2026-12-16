@@ -74,7 +74,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   // Do not mount any study effect until the server has selected the identity.
   if (!account) return (
     <div className="m-auto p-6 text-center text-emerald-900" role="status">
-      <img src="/images/mascot-frog.jpg" width="58" height="58" className="mx-auto mb-4 rounded-2xl" alt="" />
+      <img src="/images/sen.svg" width="58" height="58" className="mx-auto mb-4" alt="" />
       {failed ? <>
         <p className="mb-4">Chưa xác định được phiên đăng nhập. Hãy kiểm tra kết nối.</p>
         <button className="study-primary" onClick={() => window.location.reload()}>Thử lại</button>

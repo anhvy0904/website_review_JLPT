@@ -17,6 +17,7 @@ import type { Catalog } from '@/lib/learningCatalog';
 import { matchesLevel, resumable, studyLevel, studySuggestion, type StudyData } from '@/lib/study';
 import { useStudyData } from './useStudy';
 import { StudyLevelPicker } from './StudyLevelPicker';
+import { PondHeader } from './PondGreeting';
 
 const icons: Record<string, typeof BookOpen> = {
   tango: Headphones,
@@ -107,7 +108,7 @@ export function LearningCards({
                   s.id.startsWith((c.group === 'Ngữ pháp' ? 'grammar:' : '') + c.id + ':'),
                 );
                 return (
-                  <article className="catalog-card" key={c.href}>
+                  <article className="catalog-card" data-course={c.id} key={c.href}>
                     <Link href={c.href} className="block space-y-2">
                       <div className="flex items-center gap-3">
                         <span className="lesson-number">
@@ -159,13 +160,10 @@ export function LearningHub({ catalog }: { catalog: Catalog }) {
   const suggestion = studySuggestion(data, catalog);
   return (
     <div className="study-page space-y-6">
-      <header className="flex flex-wrap justify-between items-center gap-3">
-        <div>
-          <h1>Học bài</h1>
-          <p className="mt-1 text-slate-600">Tango dành riêng cho N3. Các bài khác dùng chung tiến độ.</p>
-        </div>
+      <PondHeader title="Học bài" pose="read" level={level}>
         <StudyLevelPicker level={level} />
-      </header>
+      </PondHeader>
+      <p className="text-slate-600">Tango dành riêng cho N3. Các bài khác dùng chung tiến độ.</p>
       {active ? (
         <div className="study-banner flex flex-wrap items-center justify-between gap-3">
           <div>

@@ -1,6 +1,7 @@
 "use client";
 import { learnerStorage } from '@/lib/learnerStorage';
 import { useStudySession } from "./useStudy";
+import { Frog } from './Frog';
 import { recordStudyItem } from "@/lib/study";
 
 import { useEffect, useRef, useState } from "react";
@@ -79,7 +80,10 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
     {error && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
     <div id={`sentence-result-${index}`} hidden={!work.revealed} className="mt-5 space-y-4 border-t border-slate-200 pt-5">
       {work.grade && <div className="rounded-xl bg-emerald-50 p-4" role="status">
-        <h4 className="font-bold text-emerald-950">Đánh giá câu {index + 1}: {gradeTotal(work.grade)}/10</h4>
+        <h4 className="flex items-center gap-2 font-bold text-emerald-950">
+          <Frog className="w-12" pose={gradeTotal(work.grade) >= 8 ? 'cheer' : 'read'} />
+          Đánh giá câu {index + 1}: {gradeTotal(work.grade)}/10
+        </h4>
         <p className="mt-2 text-sm text-emerald-800">Đúng ý: {work.grade.meaning}/6 · Ngữ pháp: {work.grade.grammar}/2 · Tự nhiên: {work.grade.naturalness}/2</p>
         <p className="mt-3 whitespace-pre-wrap leading-7 text-slate-700">{work.grade.feedback}</p>
         <p className="mt-3 text-sm font-semibold text-emerald-900">Gợi ý sửa câu của bạn</p>

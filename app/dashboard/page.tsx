@@ -1,5 +1,7 @@
 "use client";
 import StudyOverview from "@/components/StudyOverview";
+import { Frog } from '@/components/Frog';
+import { PondHeader } from '@/components/PondGreeting';
 
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
@@ -271,7 +273,7 @@ export default function DashboardPage() {
 
   return (
     <div className="study-page space-y-6">
-      <h1 className="text-3xl font-bold text-emerald-950">Tiến độ học tập</h1>
+      <PondHeader title="Tiến độ học tập" pose="cheer" />
       <StudyOverview variant="progress" />
       <details className="study-surface space-y-6"><summary className="cursor-pointer font-semibold">Chi tiết luyện đề và chuyên đề</summary>
 
@@ -374,9 +376,7 @@ export default function DashboardPage() {
             <div className="p-6 rounded-3xl bg-gradient-to-r from-[#E8F5E9] via-white to-emerald-50/40 border-2 border-[#A5D6A7] shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-2xl" role="img" aria-label="frog">
-                    🐸🌸
-                  </span>
+                  <Frog pose="read" className="w-16" />
                   <div>
                     <h3 className="font-extrabold text-slate-900 text-base">
                       Ước Tính Năng Lực JLPT N3 Tích Lũy

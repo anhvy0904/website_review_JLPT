@@ -19,8 +19,8 @@ import { getAllAttempts, getAllFlashcards, isCardDueToday } from '@/lib/storage'
 import { getLearningProgress } from '@/lib/learningStorage';
 import type { Catalog } from '@/lib/learningCatalog';
 import { LearningCards } from './LearningCards';
-import { StudyLevelPicker } from './StudyLevelPicker';
-import { useAccount } from './AccountProvider';
+import PondGreeting from './PondGreeting';
+import { Frog } from './Frog';
 import StudyCalendar from './StudyCalendar';
 import StudyPlan from './StudyPlan';
 import { ArrowRight, BookmarkCheck, RotateCcw } from 'lucide-react';
@@ -47,7 +47,6 @@ export default function StudyOverview({
   variant?: 'home' | 'review' | 'progress';
 }) {
   const { data, ready } = useStudyData();
-  const { user } = useAccount();
   const level = studyLevel(data);
   const suggestion = studySuggestion(data, catalog);
   const included = (id: string) => variant !== 'home' || matchesLevel(id, level);
@@ -285,7 +284,10 @@ export default function StudyOverview({
       ? testLink(followUps[0].id)
       : active?.href || suggestion.href;
   const resume = (
-    <section className="study-banner space-y-3">
+    <section className="study-banner lesson-pick space-y-3">
+      <div className="lesson-friend">
+        <Frog pose={(active ? active.id.startsWith('tango:') : suggestion.id === 'tango') ? 'listen' : 'read'} />
+      </div>
       <p className="eyebrow flex gap-2 items-center">
         <BookmarkCheck size={17} />
         {active ? 'Học tiếp · ' + active.topic : 'Gợi ý cho bạn · ' + level}
@@ -380,21 +382,13 @@ export default function StudyOverview({
       )}
       {variant === 'home' && (
         <>
-          <header className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 basis-72">
-              <h1 className="break-words">{user ? `Chào ${user.name}!` : 'Góc học tập của bạn'}</h1>
-              <p className="mt-1 text-slate-600">
-                {user?.goal || 'Chọn cấp độ để nhận gợi ý bài học hôm nay.'}
-              </p>
-            </div>
-            <StudyLevelPicker level={level} />
-          </header>
-          <StudyCalendar data={data} />
-          <div className="grid gap-4 md:grid-cols-2">
+          <PondGreeting data={data} />
+          <div className="home-actions">
             {total && !active ? review : resume}
             {total && active ? review : plan}
           </div>
           {!!total && !!active && plan}
+          <StudyCalendar data={data} />
         </>
       )}
       {variant === 'progress' && (

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { Frog } from './Frog';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { accountAction, changeAccount, useAccount } from './AccountProvider';
@@ -47,7 +48,8 @@ export default function AccountForm({ register = false }: { register?: boolean }
   return <div className="study-page">
     <section className="study-surface mx-auto max-w-md shadow-sm sm:mt-8">
       <div className="mb-6">
-        <p className="eyebrow mb-2">Học cùng VuyAnh · JLPT N3</p>
+        <Frog className="w-20 float-right" pose={register ? 'wave' : 'smile'} />
+        <p className="eyebrow mb-2">Học cùng VuyAnh</p>
         <h1>{caption}</h1>
         <p className="mt-2 text-sm text-slate-600">{register
           ? 'Tạo hồ sơ riêng bằng email và mật khẩu của bạn.'

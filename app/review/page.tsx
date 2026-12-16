@@ -1,5 +1,6 @@
 "use client";
 import StudyOverview from "@/components/StudyOverview";
+import { PondHeader } from '@/components/PondGreeting';
 import { readStudy, needsReview, recordStudyItem } from '@/lib/study';
 
 import React, { useEffect, useState, useMemo } from "react";
@@ -136,7 +137,7 @@ export default function ReviewPage() {
 
   return (
     <div className="study-page space-y-8">
-      <h1>Ôn tập</h1>
+      <PondHeader title="Ôn tập" pose="wink" />
       <StudyOverview variant="review" /><div id="exam-review" className="scroll-mt-8" />
 
       {(loading||reviewItems.length>0)&&<>

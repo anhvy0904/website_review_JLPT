@@ -127,6 +127,31 @@ test('configured Vercel selects the HTTP adapter and passes Turso credentials on
   assert.match(a.header, /Secure/i);
 });
 
+test('companion preferences follow the active learner and safely handle invalid local data', () => {
+  const store = new Map();
+  const storage = load('lib/learnerStorage.ts', {}, { localStorage: {
+    getItem: key => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, value),
+  } });
+  const { companionKey, readCompanion, defaults } = load('components/companionSettings.ts', {
+    '@/lib/learnerStorage': storage,
+  });
+  const preferences = { name: 'Mochi', nickname: 'Vy', accessory: 'flower', motion: false };
+  storage.selectLearner('A');
+  storage.learnerStorage.setItem(companionKey, JSON.stringify(preferences));
+  assert.deepEqual(readCompanion(), preferences);
+  storage.selectLearner('B');
+  assert.deepEqual(readCompanion(), defaults);
+  storage.learnerStorage.setItem(companionKey, '{"name":42,"accessory":"other","motion":"bad"}');
+  assert.deepEqual(readCompanion(), defaults);
+  storage.selectLearner();
+  storage.learnerStorage.setItem(companionKey, '{broken');
+  assert.deepEqual(readCompanion(), defaults);
+  assert.equal(storage.learnerStorage.getItem(companionKey), '{broken');
+  storage.selectLearner('A');
+  assert.deepEqual(readCompanion(), preferences);
+});
+
 test('guest, A and B isolate old keys, lesson scans, goals, cards and attempts', () => {
   const store = new Map([['jlptn3:v1:attempts', 'guest']]);
   const localStorage = {
