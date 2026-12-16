@@ -101,8 +101,8 @@ Các đường dẫn bên dưới là đường dẫn trong ứng dụng, ví d�
 | `/review` | Nội dung cần ôn từ nhiều chuyên đề, câu sai và câu đã ghim |
 | `/dashboard` | Hoạt động học, mức độ nắm bài và báo cáo chi tiết cũ |
 | `/guide` | Hướng dẫn sử dụng |
-| `/admin` | Khu vực quản trị |
-| `/admin/import` | Nhập đề bằng AI |
+| `/admin` | Khu vực quản trị, chỉ khi bật trên máy phát triển |
+| `/admin/import` | Nhập đề bằng AI trên máy phát triển |
 
 Thay `[examId]` và `[attemptId]` bằng ID thật. Kết quả một lượt làm bài phụ thuộc dữ liệu lưu trong trình duyệt đang sử dụng.
 
@@ -212,7 +212,8 @@ Nếu `.env.local` đã tồn tại, chỉnh file hiện có thay vì chép đè
 
 | Biến | Cách dùng trong mã nguồn |
 | --- | --- |
-| `ADMIN_SECRET` | Mã dùng cho các API quản trị |
+| `ENABLE_LOCAL_ADMIN` | Đặt `true` để bật quản trị khi chạy máy chủ phát triển |
+| `ADMIN_SECRET` | Mã riêng bắt buộc cho các API quản trị cục bộ |
 | `ANTHROPIC_API_KEY` | Khóa Anthropic; ưu tiên khi cấu hình AI từ môi trường |
 | `CLAUDE_API_KEY` | Tên thay thế khi không đặt `ANTHROPIC_API_KEY` |
 | `CLAUDE_MODEL` | Model Claude gửi trong yêu cầu API |
@@ -225,7 +226,7 @@ Mã nguồn có model mặc định trong `lib/gemini.ts`. Đây là giá trị 
 
 Một số màn hình cho phép nhập khóa riêng; khóa này được ưu tiên hơn khóa môi trường trong luồng xử lý tương ứng. Giao diện nhập đề hiện lưu khóa nhập tay và mã quản trị trong localStorage; tránh nhập chúng trên máy dùng chung.
 
-`lib/auth.ts` hiện có mã quản trị dự phòng dành cho phát triển. Trước khi mở chức năng quản trị trên môi trường công khai, đặt `ADMIN_SECRET` riêng và đủ khó đoán. Không dùng tiền tố `NEXT_PUBLIC_` cho bí mật, không commit `.env.local` hoặc khóa thật. File `.env.local` đã được bỏ qua trong `.gitignore`.
+Các bản build, kể cả bản xem trước trên Vercel, trả về 404 cho `/admin`, `/api/admin` và mọi đường dẫn con. Để biên soạn đề trên máy cá nhân, đặt `ENABLE_LOCAL_ADMIN=true` và một `ADMIN_SECRET` riêng, khó đoán trong `.env.local`. Chạy `npm run dev -- --hostname 127.0.0.1`, mở `/admin/import` rồi nhập mã trong phần cấu hình quản trị. Không dùng tiền tố `NEXT_PUBLIC_` cho bí mật và không commit `.env.local` hoặc khóa thật.
 
 ## Luyện dịch Việt ↔ Nhật
 

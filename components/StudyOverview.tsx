@@ -9,6 +9,9 @@ import {
   lessonStatus,
   resumable,
   retests,
+  matchesLevel,
+  studyLevel,
+  studySuggestion,
   type StudyItem,
   type StudySession,
 } from '@/lib/study';
@@ -16,6 +19,9 @@ import { getAllAttempts, getAllFlashcards, isCardDueToday } from '@/lib/storage'
 import { getLearningProgress } from '@/lib/learningStorage';
 import type { Catalog } from '@/lib/learningCatalog';
 import { LearningCards } from './LearningCards';
+import { StudyLevelPicker } from './StudyLevelPicker';
+import { useAccount } from './AccountProvider';
+import StudyCalendar from './StudyCalendar';
 import StudyPlan from './StudyPlan';
 import { ArrowRight, BookmarkCheck, RotateCcw } from 'lucide-react';
 import { gradeSchema, gradeTotal } from '@/lib/translation-grading';
@@ -36,13 +42,15 @@ const modeNames: Record<string, string> = {
 export default function StudyOverview({
   variant = 'home',
   catalog,
-  firstLesson = '/learn/onomatopoeia',
 }: {
   catalog?: Catalog;
-  firstLesson?: string;
   variant?: 'home' | 'review' | 'progress';
 }) {
   const { data, ready } = useStudyData();
+  const { user } = useAccount();
+  const level = studyLevel(data);
+  const suggestion = studySuggestion(data, catalog);
+  const included = (id: string) => variant !== 'home' || matchesLevel(id, level);
   const [legacyReviews, setLegacyReviews] = useState<StudyItem[]>([]);
   const [examSessions, setExamSessions] = useState<StudySession[]>([]);
   const [cardIds, setCardIds] = useState<string[]>([]);
@@ -219,7 +227,7 @@ export default function StudyOverview({
       examSessions.map((s) => s.id),
     ),
     ...examSessions.filter((s) => !data.sessions[s.id]),
-  ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  ].filter(s => included(s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const active = sessions[0];
   const items = Object.values(data.items);
   const merged = new Map(legacyReviews.map((i) => [i.id, i]));
@@ -231,7 +239,7 @@ export default function StudyOverview({
     } else merged.set(item.id, item);
   }
   const reviews = Array.from(merged.values())
-    .filter((i) => needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
+    .filter((i) => included(i.id) && needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
     .sort(
       (a, b) =>
         Number(a.correct === true) - Number(b.correct === true) || (b.mistakes || 0) - (a.mistakes || 0),
@@ -275,12 +283,12 @@ export default function StudyOverview({
     ? link(reviews[0])
     : followUps.length
       ? testLink(followUps[0].id)
-      : active?.href || '/learn';
+      : active?.href || suggestion.href;
   const resume = (
     <section className="study-banner space-y-3">
       <p className="eyebrow flex gap-2 items-center">
         <BookmarkCheck size={17} />
-        {active ? 'Học tiếp · ' + active.topic : 'Bài học gợi ý'}
+        {active ? 'Học tiếp · ' + active.topic : 'Gợi ý cho bạn · ' + level}
       </p>
       {active ? (
         <>
@@ -311,19 +319,14 @@ export default function StudyOverview({
         </>
       ) : (
         <>
-          {' '}
-          <h2>{items.length ? 'Chọn bài tiếp theo' : 'Làm quen với từ tượng hình – tượng thanh'}</h2>
-          <p>
-            {items.length
-              ? 'Chọn chủ đề để học thêm hoặc luyện một đề N3.'
-              : 'Học 4 từ trong Bài 1, lật thẻ và thử sức với 5 câu trắc nghiệm.'}
-          </p>
+          <h2>{suggestion.title}</h2>
+          <p>{suggestion.description}</p>
           <div className="flex flex-wrap gap-2">
-            <Link href={items.length ? '/learn' : firstLesson} className="study-primary">
-              {items.length ? 'Chọn bài học' : 'Bắt đầu Bài 1'} <ArrowRight />
+            <Link href={suggestion.href} className="study-primary">
+              Bắt đầu học <ArrowRight />
             </Link>
-            <Link className="study-secondary" href={items.length ? '/exams' : '/learn'}>
-              {items.length ? 'Luyện đề' : 'Chọn chủ đề khác'}
+            <Link className="study-secondary" href="/learn">
+              Chọn bài khác
             </Link>
           </div>
         </>
@@ -352,6 +355,7 @@ export default function StudyOverview({
   const plan = (
     <StudyPlan
       data={data}
+      showStreak={variant !== 'home'}
       href={nextAction}
       action={total ? 'Ôn tập' : active ? 'Học tiếp' : 'Học bài mới'}
     />
@@ -374,9 +378,18 @@ export default function StudyOverview({
           Không lưu được dữ liệu trên trình duyệt này. Giữ trang mở để tránh mất phiên hiện tại.
         </p>
       )}
-      {variant === 'home' && <h1>Hôm nay học gì?</h1>}
       {variant === 'home' && (
         <>
+          <header className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 flex-1 basis-72">
+              <h1 className="break-words">{user ? `Chào ${user.name}!` : 'Góc học tập của bạn'}</h1>
+              <p className="mt-1 text-slate-600">
+                {user?.goal || 'Chọn cấp độ để nhận gợi ý bài học hôm nay.'}
+              </p>
+            </div>
+            <StudyLevelPicker level={level} />
+          </header>
+          <StudyCalendar data={data} />
           <div className="grid gap-4 md:grid-cols-2">
             {total && !active ? review : resume}
             {total && active ? review : plan}
@@ -524,7 +537,7 @@ export default function StudyOverview({
                       <span>{day}</span>
                       <span>
                         {Math.floor(d.seconds / 60)} phút · {d.learned.length} mục mới · {d.reviewed.length}{' '}
-                        đã ôn
+                        đã ôn{d.lessons?.length ? ` · ${d.lessons.length} bài đã học` : ''}
                       </span>
                     </li>
                   ))}

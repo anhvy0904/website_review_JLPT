@@ -8,6 +8,15 @@ const source = await readFile(new URL('../lib/study.ts', import.meta.url), 'utf8
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
+const calendarSource = await readFile(new URL('../lib/studyCalendar.ts', import.meta.url), 'utf8');
+const calendarCode = ts.transpileModule(calendarSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText;
+function loadCalendar(api) {
+  const exports = {};
+  vm.runInNewContext(calendarCode, { exports, require: () => api });
+  return exports;
+}
 function setup() {
   const store = new Map();
   const events = [];
@@ -42,6 +51,91 @@ test('new learner has no invented activity or mastery', () => {
   const d = api.readStudy();
   assert.equal(Object.keys(d.days).length, 0);
   assert.equal(api.lessonStatus(d, item.lessonId), 'Chưa học');
+});
+test('level selection persists without recording activity or splitting shared progress', () => {
+  const { api } = setup();
+  assert.equal(api.studyLevel(api.readStudy()), 'N3');
+  assert.equal(api.studyLevel({ level: 'N5' }), 'N3');
+  api.updateStudy(d => { d.level = 'N2'; });
+  assert.equal(Object.keys(api.readStudy().days).length, 0);
+  api.recordStudyItem(item);
+  for (const level of ['N2', 'N1', 'N3']) {
+    api.updateStudy(d => { d.level = level; });
+    const d = api.readStudy();
+    assert.equal(api.studyLevel(d), level);
+    assert.ok(d.items[item.id]);
+    assert.equal(api.matchesLevel('tango', level), level === 'N3');
+    assert.equal(api.matchesLevel('tango:1:1:word', level), level === 'N3');
+    for (const id of ['ono', 'grammar:keigo', 'translation', 'exam:1', 'personal:flashcards']) {
+      assert.ok(api.matchesLevel(id, level));
+    }
+  }
+});
+test('recommendations advance past studied lessons and finished translations', () => {
+  const { api } = setup();
+  const catalog = [
+    { id: 'keigo', href: '/keigo', suggestions: [
+      { lesson: 'grammar:keigo:a', href: '/keigo/a' }, { lesson: 'grammar:keigo:b', href: '/keigo/b' },
+    ] },
+    { id: 'translation', href: '/translation', suggestions: [
+      { lesson: 'translation:a', href: '/a' }, { lesson: 'translation:b', href: '/b' },
+    ] },
+  ];
+  const data = api.emptyStudy();
+  data.level = 'N2';
+  assert.equal(api.studySuggestion(data, catalog).href, '/keigo/a');
+  data.lessons['grammar:keigo:a'] = { exposed: true };
+  assert.equal(api.studySuggestion(data, catalog).href, '/keigo/b');
+  data.level = 'N1';
+  data.sessions['translation:a:vi-ja'] = { finished: true };
+  assert.equal(api.studySuggestion(data, catalog).href, '/b');
+});
+test('marking a lesson as studied counts once without adding artificial items or time', () => {
+  const { api } = setup();
+  api.recordLesson('grammar:keigo:sonkeigo');
+  api.recordLesson('grammar:keigo:sonkeigo');
+  const data = api.readStudy();
+  const day = data.days[api.dayKey()];
+  assert.equal(day.lessons.length, 1);
+  assert.equal(api.studyPlan(data).streak, 1);
+  assert.equal(api.studyPlan(data).count, 0);
+  assert.equal(day.seconds, 0);
+  assert.equal(loadCalendar(api).intensity(day), 1);
+});
+test('calendar aligns weeks on Monday, includes today and leap days, and omits future activity', () => {
+  const { api } = setup();
+  const { calendarDays } = loadCalendar(api);
+  const d = api.emptyStudy();
+  for (const key of ['2023-03-01', '2024-02-29', '2024-03-01', '2024-03-02']) {
+    d.days[key] = { seconds: 1, learned: [], reviewed: [] };
+  }
+  const { cells, count, weeks } = calendarDays(d.days, '2024-03-01');
+  assert.equal(count, 2);
+  assert.equal(cells.length, 365);
+  assert.equal(weeks, 53);
+  assert.equal(cells[0].key, '2023-03-03');
+  assert.equal(cells.at(-2).key, '2024-02-29');
+  assert.equal(cells.at(-1).key, '2024-03-01');
+  assert.equal(cells.at(-1).weekday, 4);
+  const past = calendarDays(d.days, '2026-01-01', 2024);
+  assert.equal(past.cells.length, 366);
+  assert.equal(past.count, 3);
+  assert.equal(past.cells[0].weekday, 0);
+  assert.equal(past.cells.at(-1).key, '2024-12-31');
+  assert.equal(calendarDays({}, '2026-01-01', 2012).weeks, 54);
+});
+test('calendar uses elapsed time or unique items, ignoring empty days and duplicate reviews', () => {
+  const { api } = setup();
+  const { intensity } = loadCalendar(api);
+  const day = { seconds: 0, learned: [], reviewed: [] };
+  assert.equal(intensity(), 0);
+  assert.equal(intensity(day), 0);
+  for (const [minutes, shade] of [[1, 1], [5, 2], [15, 3], [30, 4]]) {
+    assert.equal(intensity({ ...day, seconds: minutes * 60 }), shade);
+    const ids = Array.from({ length: minutes }, (_, i) => String(i));
+    assert.equal(intensity({ ...day, learned: ids, reviewed: ids }), shade);
+  }
+  assert.equal(intensity({ ...day, learned: ['a', 'b', 'c'], reviewed: ['a', 'b', 'c'] }), 1);
 });
 test('legacy completion is exposure, never proof of mastery', () => {
   const { api } = setup();

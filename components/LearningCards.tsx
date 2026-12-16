@@ -14,8 +14,9 @@ import {
 import { getLearningProgress } from '@/lib/learningStorage';
 import { getAllAttempts } from '@/lib/storage';
 import type { Catalog } from '@/lib/learningCatalog';
-import { resumable, type StudyData } from '@/lib/study';
+import { matchesLevel, resumable, studyLevel, studySuggestion, type StudyData } from '@/lib/study';
 import { useStudyData } from './useStudy';
+import { StudyLevelPicker } from './StudyLevelPicker';
 
 const icons: Record<string, typeof BookOpen> = {
   tango: Headphones,
@@ -84,14 +85,20 @@ export function LearningCards({
     setHistory(counts);
   }, [catalog, data]);
   const sessions = resumable(data, 0, ids);
-  const groups = grouped ? ['Từ vựng', 'Ngữ pháp', 'Kỹ năng'] : ['Khám phá nội dung học'];
+  const level = studyLevel(data);
+  const focus = studySuggestion(data, catalog).id;
+  const courses = catalog.filter((c) => matchesLevel(c.id, level))
+    .sort((a, b) => Number(b.id === focus) - Number(a.id === focus));
+  const groups = grouped
+    ? Array.from(new Set(courses.filter(c => c.id !== 'exam').map(c => c.group)))
+    : ['Khám phá nội dung học'];
   return (
     <div className="space-y-6">
       {groups.map((group) => (
         <section key={group}>
           <h2 className="mb-3">{group}</h2>
           <div className={'grid gap-3 sm:grid-cols-2 ' + (grouped ? '' : 'lg:grid-cols-3')}>
-            {catalog
+            {courses
               .filter((c) => !grouped || c.group === group)
               .map((c) => {
                 const Icon = icons[c.id];
@@ -106,7 +113,13 @@ export function LearningCards({
                         <span className="lesson-number">
                           <Icon size={20} />
                         </span>
-                        <h3 className="font-bold flex-1">{c.title}</h3>
+                        <div className="flex-1">
+                          <h3 className="font-bold">{c.title}</h3>
+                          <p className="text-xs font-medium text-emerald-700">
+                            {c.id === 'tango' ? 'Riêng N3' : 'Học chung'}
+                            {c.id === focus && ' · Gợi ý cho bạn'}
+                          </p>
+                        </div>
                         <ArrowRight size={16} aria-hidden />
                       </div>
                       <p className="text-sm text-slate-600">{c.description}</p>
@@ -139,15 +152,21 @@ export function LearningCards({
 }
 
 export function LearningHub({ catalog }: { catalog: Catalog }) {
-  const { data } = useStudyData();
-  const active = resumable(data, 0, []).find((s) => s.id !== 'personal:flashcards');
+  const { data, ready } = useStudyData();
+  if (!ready) return <p role="status" className="p-4">Đang đọc tiến độ…</p>;
+  const level = studyLevel(data);
+  const active = resumable(data, 0, []).find((s) => matchesLevel(s.id, level));
+  const suggestion = studySuggestion(data, catalog);
   return (
     <div className="study-page space-y-6">
-      <header>
-        <h1>Học bài</h1>
-        <p className="mt-1 text-slate-600">Chọn một kỹ năng để luyện hôm nay.</p>
+      <header className="flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h1>Học bài</h1>
+          <p className="mt-1 text-slate-600">Tango dành riêng cho N3. Các bài khác dùng chung tiến độ.</p>
+        </div>
+        <StudyLevelPicker level={level} />
       </header>
-      {active && (
+      {active ? (
         <div className="study-banner flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="eyebrow">{active.topic} · Đang học</p>
@@ -156,6 +175,14 @@ export function LearningHub({ catalog }: { catalog: Catalog }) {
           <Link href={active.href} className="study-primary">
             Học tiếp <ArrowRight />
           </Link>
+        </div>
+      ) : (
+        <div className="study-banner flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="eyebrow">Gợi ý cho bạn · {level}</p>
+            <h2>{suggestion.title}</h2>
+          </div>
+          <Link href={suggestion.href} className="study-primary">Bắt đầu <ArrowRight /></Link>
         </div>
       )}
       <LearningCards catalog={catalog} data={data} grouped />

@@ -62,7 +62,7 @@ export function Navbar({ children }: { children: ReactNode }) {
       <div className="flex items-center justify-between">
         <Link href="/" aria-label="Học cùng VuyAnh" className="sidebar-brand" onClick={() => drawer.current?.close()}>
           <img src="/images/mascot-frog.jpg" width={42} height={42} alt="" className="rounded-2xl" />
-          <span>Học cùng VuyAnh<small>Luyện thi JLPT N3</small></span>
+          <span>Học cùng VuyAnh<small>JLPT · N3 · N2 · N1</small></span>
         </Link>
         {mobile && <button aria-label="Đóng menu" className="p-2" onClick={() => drawer.current?.close()}><X /></button>}
       </div>

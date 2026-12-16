@@ -119,10 +119,7 @@ export function AdminReviewEditor({
     setIsSaving(true);
     setPublishMessage(null);
     try {
-      const adminSecret =
-        typeof window !== "undefined"
-          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
-          : "admin123";
+      const adminSecret = learnerStorage.getItem("jlpt_admin_secret") || "";
 
       const res = await fetch("/api/admin/exams/save", {
         method: "POST",
@@ -157,10 +154,7 @@ export function AdminReviewEditor({
     setIsGeneratingExplanations(true);
     setPublishMessage(null);
     try {
-      const adminSecret =
-        typeof window !== "undefined"
-          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
-          : "admin123";
+      const adminSecret = learnerStorage.getItem("jlpt_admin_secret") || "";
       const customApiKey =
         typeof window !== "undefined"
           ? learnerStorage.getItem("jlpt_gemini_api_key") || ""
@@ -276,10 +270,7 @@ export function AdminReviewEditor({
         })),
       };
 
-      const adminSecret =
-        typeof window !== "undefined"
-          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
-          : "admin123";
+      const adminSecret = learnerStorage.getItem("jlpt_admin_secret") || "";
 
       const res = await fetch("/api/admin/exams/publish", {
         method: "POST",
