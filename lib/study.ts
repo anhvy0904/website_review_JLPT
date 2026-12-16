@@ -1,4 +1,5 @@
 import { learnerStorage } from '@/lib/learnerStorage';
+import type { Catalog } from './learningCatalog';
 export const STUDY_KEY = 'jlptn3:v2:study';
 export const MASTERY_THRESHOLD = 0.8;
 export type StudySession = {
@@ -37,14 +38,37 @@ export type StudyLesson = {
   assessedAt?: string;
   updatedAt: string;
 };
+export const studyLevels = ['N3', 'N2', 'N1'] as const;
+export type StudyLevel = (typeof studyLevels)[number];
+export type StudyDay = { seconds: number; learned: string[]; reviewed: string[]; lessons?: string[] };
 export type StudyData = {
   version: 2;
+  level?: StudyLevel;
   goals?: Goals;
   sessions: Record<string, StudySession>;
   items: Record<string, StudyItem>;
   lessons: Record<string, StudyLesson>;
-  days: Record<string, { seconds: number; learned: string[]; reviewed: string[] }>;
+  days: Record<string, StudyDay>;
 };
+export function studyLevel(data: StudyData): StudyLevel {
+  return data.level === 'N2' || data.level === 'N1' ? data.level : 'N3';
+}
+export function matchesLevel(id: string, level: StudyLevel) {
+  return level === 'N3' || (id !== 'tango' && !id.startsWith('tango:'));
+}
+export function studySuggestion(data: StudyData, catalog?: Catalog) {
+  const id = { N3: 'tango', N2: 'keigo', N1: 'translation' }[studyLevel(data)];
+  const course = catalog?.find(c => c.id === id);
+  const lesson = course?.suggestions?.find(s =>
+    !data.lessons[s.lesson]?.exposed && !data.sessions[s.lesson + ':vi-ja']?.finished,
+  );
+  return {
+    id,
+    title: lesson?.title ?? course?.title ?? 'Khám phá bài học',
+    description: lesson?.description ?? course?.description ?? 'Chọn một chủ đề để luyện hôm nay.',
+    href: lesson?.href ?? course?.href ?? '/learn',
+  };
+}
 export function emptyStudy(): StudyData {
   return { version: 2, sessions: {}, items: {}, lessons: {}, days: {} };
 }
@@ -90,7 +114,9 @@ export function validStudy(v: unknown): v is StudyData {
         Array.isArray(d.learned) &&
         d.learned.every((id: unknown) => typeof id === 'string') &&
         Array.isArray(d.reviewed) &&
-        d.reviewed.every((id: unknown) => typeof id === 'string'),
+        d.reviewed.every((id: unknown) => typeof id === 'string') &&
+        (d.lessons === undefined ||
+          (Array.isArray(d.lessons) && d.lessons.every((id: unknown) => typeof id === 'string'))),
     )
   );
 }
@@ -194,7 +220,11 @@ export function recordLesson(
   title?: string,
 ) {
   updateStudy((data) => {
-    const now = new Date().toISOString();
+    const date = new Date();
+    const now = date.toISOString();
+    const day: StudyDay = (data.days[dayKey(date)] ||= { seconds: 0, learned: [], reviewed: [] });
+    const lessons = (day.lessons ||= []);
+    if (!lessons.includes(id)) lessons.push(id);
     const previous = data.lessons[id];
     const lesson: StudyLesson = {
       ...previous,
@@ -261,6 +291,12 @@ export function retests(data: StudyData) {
 }
 
 export type Goals = { minutes: number; items: number; days: number };
+export function isStudyDay(day?: StudyDay) {
+  return !!day && (day.seconds > 0 || !!day.learned.length || !!day.reviewed.length || !!day.lessons?.length);
+}
+export function studiedCount(day?: StudyDay) {
+  return day ? new Set([...day.learned, ...day.reviewed]).size : 0;
+}
 export function studyPlan(data: StudyData, date = new Date()) {
   const today = dayKey(date);
   const offset = (n: number) => {
@@ -268,17 +304,14 @@ export function studyPlan(data: StudyData, date = new Date()) {
     next.setDate(next.getDate() + n);
     return dayKey(next);
   };
-  const active = (key: string) => {
-    const d = data.days[key];
-    return !!d && (d.seconds > 0 || !!d.learned.length || !!d.reviewed.length);
-  };
+  const active = (key: string) => isStudyDay(data.days[key]);
   const monday = -((date.getDay() + 6) % 7);
   const week = Array.from({ length: 7 }, (_, i) => offset(monday + i));
   let streak = 0;
   const start = active(today) ? 0 : 1;
   while (active(offset(-streak - start))) streak++;
   const d = data.days[today];
-  const count = new Set([...(d?.learned || []), ...(d?.reviewed || [])]).size;
+  const count = studiedCount(d);
   const g = data.goals;
   const goals: Goals =
     g && [g.days, g.minutes, g.items].every((n) => Number.isInteger(n) && n > 0) && g.days <= 7

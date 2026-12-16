@@ -8,8 +8,6 @@ import {
   Sparkles,
   HelpCircle,
   AlertCircle,
-  FileText,
-  ArrowRight,
   ShieldCheck,
   Target,
 } from "lucide-react";
@@ -43,6 +41,8 @@ export default function GuidePage() {
       </section>
       <section className="study-surface space-y-3">
         <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
+        <p>Chọn N3, N2 hoặc N1 ở trang chủ, Học bài hoặc Hồ sơ để đổi gợi ý. Tango chỉ xuất hiện trong danh mục N3. Các bài khác dùng chung tiến độ ở cả ba cấp. Kho đề hiện có là đề N3.</p>
+        <p>Chọn một ô trên lịch để xem ngày học, thời gian và số mục đã luyện ở mọi cấp. Bạn có thể cuộn ngang trên điện thoại. Ô xanh đậm dần khi đạt 5, 15 và 30 phút hoặc số mục tương ứng. Chỉ mở trang sẽ không làm đổi màu ô.</p>
         <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
         <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>
         <p>Để được ghi nhận “Đã nắm”, hãy làm đủ bài kiểm tra và đạt ít nhất 80% số từ. Mỗi từ cần đúng ở tất cả ngữ cảnh. Ôn trắc nghiệm sẽ cập nhật mức độ nắm bài, còn tự đánh giá thẻ giúp lên lịch ôn.</p>
@@ -266,37 +266,10 @@ export default function GuidePage() {
         </div>
       </section>
 
-      {/* Phần 4: Dành cho Quản trị viên & Giáo viên */}
-      <section className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-7 sm:p-9 rounded-3xl shadow-lg space-y-5">
-        <div className="space-y-1">
-          <span className="text-xs uppercase font-bold tracking-wider text-indigo-300">
-            Dành cho người biên soạn & Quản trị viên
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold">Quy trình nhập đề Data-Driven</h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Hệ thống hỗ trợ chuyển đổi đề thi từ file PDF, Word hoặc ảnh scan sang file JSON chuẩn chỉ trong vài phút thông qua các mẫu Prompt AI được tối ưu sẵn.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Link
-            href="/admin/import"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold transition-all shadow"
-          >
-            <FileText className="w-4 h-4" />
-            <span>Thẩm định đề thi & Xem mẫu Prompt AI</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-
-          <Link
-            href="/exams"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all"
-          >
-            <Compass className="w-4 h-4" />
-            <span>Bắt đầu luyện thi ngay</span>
-          </Link>
-        </div>
-      </section>
+      <Link href="/exams" className="study-primary">
+        <Compass />
+        Bắt đầu luyện thi
+      </Link>
     </div>
   );
 }

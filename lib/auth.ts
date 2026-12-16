@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 
 // Simple in-memory rate limiter per IP address
 interface RateLimitRecord {
@@ -8,13 +8,17 @@ interface RateLimitRecord {
 
 const rateLimitStore = new Map<string, RateLimitRecord>();
 
-/**
- * Kiểm tra quyền Quản trị viên dựa trên Header x-admin-secret hoặc Authorization Bearer.
- * Giá trị cấu hình trong ADMIN_SECRET (mặc định 'admin123' cho môi trường dev).
- */
+// No runtime setting or credential can enable the editor in a deployed build.
+export function localAdminEnabled() {
+  return process.env.NODE_ENV === "development" &&
+    process.env.ENABLE_LOCAL_ADMIN === "true" &&
+    !!process.env.ADMIN_SECRET?.trim();
+}
+
 export function verifyAdminRequest(req: NextRequest): { authorized: boolean; error?: string } {
-  const adminSecret = process.env.ADMIN_SECRET || "admin123";
-  
+  if (!localAdminEnabled()) return { authorized: false, error: "Không tìm thấy tài nguyên." };
+  const adminSecret = process.env.ADMIN_SECRET;
+
   const headerSecret = req.headers.get("x-admin-secret");
   const authHeader = req.headers.get("authorization");
   const bearerSecret = authHeader?.startsWith("Bearer ") ? authHeader.substring(7).trim() : null;

@@ -42,9 +42,9 @@ export function GeminiConnectionChecker({
 }: Props) {
   const [adminSecret, setAdminSecret] = useState(() => {
     if (typeof window !== "undefined") {
-      return learnerStorage.getItem("jlpt_admin_secret") || "admin123";
+      return learnerStorage.getItem("jlpt_admin_secret") || "";
     }
-    return "admin123";
+    return "";
   });
 
   const [isChecking, setIsChecking] = useState(false);
@@ -202,7 +202,7 @@ export function GeminiConnectionChecker({
               type="password"
               value={adminSecret}
               onChange={(e) => handleSaveAdminSecret(e.target.value)}
-              placeholder="admin123"
+              placeholder="Nhập mã quản trị cục bộ"
               className="w-full p-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-indigo-500"
             />
             <p className="text-[10px] text-slate-400">
@@ -321,7 +321,7 @@ export function GeminiConnectionChecker({
                 )}
                 {testResult.errorInfo?.code === "UNAUTHORIZED" && (
                   <li>
-                    Kiểm tra lại mục <b>Mã bí mật Admin</b> ở trên, phải khớp với biến <code>ADMIN_SECRET</code> (mặc định là <code>admin123</code>).
+                    Kiểm tra lại mục <b>Mã bí mật Admin</b> ở trên, phải khớp với biến <code>ADMIN_SECRET</code>.
                   </li>
                 )}
               </ul>

@@ -74,10 +74,7 @@ export default function AdminImportPage() {
         formData.append("customApiKey", customApiKey.trim());
       }
 
-      const adminSecret =
-        typeof window !== "undefined"
-          ? learnerStorage.getItem("jlpt_admin_secret") || "admin123"
-          : "admin123";
+      const adminSecret = learnerStorage.getItem("jlpt_admin_secret") || "";
 
       const res = await fetch("/api/admin/ai/import", {
         method: "POST",

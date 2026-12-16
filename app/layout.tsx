@@ -6,9 +6,9 @@ import { Footer } from "@/components/Footer";
 import StudyStorageNotice from '@/components/StudyStorageNotice';
 
 export const metadata: Metadata = {
-  title: "Học cùng VuyAnh 🌸 — Nền Tảng Luyện Đề JLPT N3",
+  title: "Học cùng VuyAnh 🌸 — Học tiếng Nhật JLPT N3, N2, N1",
   description:
-    "Nền tảng luyện thi JLPT N3 trực tuyến chuyên sâu: Từ vựng, Chữ Hán, Ngữ pháp và Đọc hiểu với lời giải chi tiết 100% tiếng Việt, phân tích cặn kẽ từng lựa chọn và bài đọc song ngữ.",
+    "Chọn cấp độ JLPT N3, N2 hoặc N1, luyện từ vựng, ngữ pháp và dịch câu. Theo dõi lịch học cá nhân, ôn Tango và luyện đề N3.",
   icons: {
     icon: "/images/mascot-frog.jpg",
     apple: "/images/mascot-frog.jpg",

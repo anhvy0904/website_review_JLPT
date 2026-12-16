@@ -8,7 +8,8 @@ import { accountAction, changeAccount, useAccount } from '@/components/AccountPr
 import { NameField } from '@/components/AccountForm';
 import { Avatar } from '@/components/Navbar';
 import { useStudyData } from '@/components/useStudy';
-import { studyPlan } from '@/lib/study';
+import { studyLevel, studyPlan } from '@/lib/study';
+import { StudyLevelPicker } from '@/components/StudyLevelPicker';
 
 export default function ProfilePage() {
   const { user, update } = useAccount();
@@ -93,11 +94,12 @@ export default function ProfilePage() {
       </form>
       <section className="study-surface space-y-4">
         <h2 className="flex items-center gap-2"><Target size={21} className="text-emerald-700" />Việc học của bạn</h2>
+        <StudyLevelPicker level={studyLevel(data)} />
         <p>Hôm nay · <strong>{minutes}/{goals.minutes} phút</strong></p>
         <p>Tuần này · <strong>{activeDays.length}/{goals.days} ngày học</strong></p>
         <Link href="/dashboard" className="study-back">Xem tiến độ <ArrowRight /></Link>
         <p className="border-t pt-4 text-sm text-slate-600">
-          Tên và mục tiêu cá nhân theo bạn khi đăng nhập trên thiết bị khác. Bài làm, thẻ và lịch học chỉ lưu trong trình duyệt này.
+          Tên và mục tiêu cá nhân theo bạn khi đăng nhập trên thiết bị khác. Cấp độ, bài làm, thẻ và lịch học chỉ lưu trong trình duyệt này.
         </p>
       </section>
     </div>

@@ -8,7 +8,6 @@ import { translationLessons } from './translation-lessons';
 // Read the books on the server. Only the small catalog goes to the home page.
 const units = tango.flatMap((c) => c.units);
 const released = exams.filter((e) => e.status === 'published').map((e) => e.id);
-export const firstLesson = '/learn/onomatopoeia?lesson=' + book.sections[0].id + '&mode=list&guided=1';
 export const learningCatalog = [
   {
     id: 'tango',
@@ -53,6 +52,12 @@ export const learningCatalog = [
     unit: 'chủ đề',
     action: 'đã học',
     detail: 'Giao tiếp',
+    suggestions: keigo.categories.filter(c => c.id !== 'special-verbs').map(c => ({
+      lesson: 'grammar:keigo:' + c.id,
+      title: c.titleVi,
+      description: c.summaryVi,
+      href: '/learn/keigo/' + c.id,
+    })),
   },
   {
     id: 'translation',
@@ -65,6 +70,12 @@ export const learningCatalog = [
     action: 'đã luyện',
     detail: 'Việt ↔ Nhật',
     ids: translationLessons.map((l) => l.id),
+    suggestions: translationLessons.map(l => ({
+      lesson: 'translation:' + l.id,
+      title: l.title,
+      description: 'Thử dịch từng câu sang tiếng Nhật trước khi xem gợi ý.',
+      href: '/learn/translation?lesson=' + l.id + '&direction=vi-ja',
+    })),
   },
   {
     id: 'exam',

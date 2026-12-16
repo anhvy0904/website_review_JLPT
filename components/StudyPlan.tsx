@@ -2,7 +2,9 @@
 import Link from 'next/link';
 import { Target, Settings2, Check } from 'lucide-react';
 import { studyPlan, updateStudy, type StudyData } from '@/lib/study';
-export default function StudyPlan({ data, action, href }: { data: StudyData; action: string; href: string }) {
+export default function StudyPlan({ data, action, href, showStreak = true }: {
+  data: StudyData; action: string; href: string; showStreak?: boolean;
+}) {
   const { goals, minutes, count, week, activeDays, today, streak, hasHistory } = studyPlan(data);
   const metrics: [number, number, string][] = [
     [minutes, goals.minutes, 'phút'],
@@ -15,7 +17,7 @@ export default function StudyPlan({ data, action, href }: { data: StudyData; act
           <Target size={21} className="text-emerald-700" />
           Mục tiêu hôm nay
         </h2>
-        {streak > 0 && <strong className="text-sm text-emerald-800">{streak} ngày liên tiếp</strong>}
+        {showStreak && streak > 0 && <strong className="text-sm text-emerald-800">{streak} ngày liên tiếp</strong>}
       </div>
       {hasHistory ? (
         <div className="grid grid-cols-2 gap-4">
