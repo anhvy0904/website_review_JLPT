@@ -24,6 +24,7 @@ const TangoPractice = dynamic(() => import('./TangoPractice'));
 import OnomatopoeiaList from './OnomatopoeiaList';
 import OnomatopoeiaPractice from './OnomatopoeiaPractice';
 import OnomatopoeiaFlashcards from './OnomatopoeiaFlashcards';
+import StudyRing from './StudyRing';
 import { useStudyData } from './useStudy';
 import {
   lessonStatus,
@@ -146,7 +147,6 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
   const current = unlocked.find(l => l.id === route.section);
   const passed = (l: (typeof lessons)[number]) => passedQuiz(study.data.lessons[l.key]);
   const completed = unlocked.filter(passed).length;
-  const percent = progressPercent(completed, lessons.length);
   const statusOf = (s: (typeof lessons)[number]) => lessonStatus(study.data, s.key, legacy.includes(s.id));
   const sessions = resumable(study.data, 0, []).filter(s => unlocked.some(l => s.id.startsWith(l.key + ':')));
   const active = unlocked.find(l => sessions[0]?.id.startsWith(l.key + ':'));
@@ -171,14 +171,20 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
         <Link href="/learn" className="study-back">
           <ArrowLeft /> Học bài
         </Link>
-        <header>
-          <h1>{topic}</h1>
-          <p className="mt-1 text-slate-600">
-            {lessons.length} bài · {data.entries.length} từ ·{' '}
-            {completed}/{lessons.length} bài đã đạt · {percent}
+        <header className="study-progress course-progress">
+          <div>
+            <p className="eyebrow">Lộ trình của bạn</p>
+            <h1>{topic}</h1>
+            <p className="mt-1 text-slate-600">
+              <strong className="text-emerald-800">{completed}/{lessons.length} bài đã đạt</strong> · {data.entries.length} từ
+            </p>
+          </div>
+          <StudyRing done={completed} total={lessons.length} unit="bài" />
+          <p className="text-sm">
+            {completed === lessons.length
+              ? 'Bạn đã hoàn thành lộ trình! Hãy ôn lại những từ còn khó nhớ.'
+              : 'Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể ôn lại từ sai.'}
           </p>
-          <progress aria-label="Tiến độ khóa học" value={completed} max={lessons.length} className="w-full" />
-          <p className="text-sm">Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể ôn lại từ sai.</p>
         </header>
         {route.section && <p role="status" className="rounded-xl bg-amber-50 p-3 text-amber-900">
           Bài này đang khóa. Hãy hoàn thành bài {openCount} trước.
@@ -359,17 +365,19 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
           {review ? 'Ôn ' + entries.length : current.entries.length} từ · {statusOf(current)}
         </span>
       </div>
-      <header>
-        <h1>{lessonTitle}</h1>
-        <p lang="ja" className="mt-1 text-slate-600 font-japanese">
-          {current.ja}
-        </p>
+      <header className="study-progress">
+        <div>
+          <h1>{lessonTitle}</h1>
+          <p lang="ja" className="mt-1 text-slate-600 font-japanese">
+            {current.ja}
+          </p>
+        </div>
+        <StudyRing done={practiced} total={current.entries.length} unit="từ" />
         <div className="flex items-center flex-wrap gap-x-4 text-sm font-bold text-emerald-800">
-          <span>Đã luyện {practiced}/{current.entries.length} từ · {progressPercent(practiced, current.entries.length)}</span>
+          <span>Đã luyện {practiced}/{current.entries.length} từ</span>
           <span>Trắc nghiệm · {score === undefined ? 'Chưa hoàn thành' : progressPercent(score, 1)}</span>
           {passed(current) && <span>{next ? 'Đã mở bài ' + next.number : 'Đã hoàn thành khóa học'}</span>}
         </div>
-        <progress aria-label="Số từ đã luyện" className="w-full" value={practiced} max={current.entries.length} />
       </header>
       {!mode ? (
         <>

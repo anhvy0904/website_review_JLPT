@@ -25,6 +25,47 @@ body { font-family: 'Nunito Variable', 'Noto Sans JP', sans-serif; font-weight: 
 .study-page { color: #263f30; }
 .study-page h1, .study-page h2 { font-weight: 850; color: var(--forest); }
 .study-page h2 { line-height: 1.32; }
+.study-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+.study-progress > :first-child { align-self: end; }
+.study-progress > :last-child { align-self: start; }
+.study-ring {
+  --size: 5.5rem;
+  width: var(--size);
+  aspect-ratio: 1;
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #35935d;
+}
+.study-ring-track { position: absolute; inset: 0; width: 100%; height: 100%; }
+.study-ring-track circle { transition: stroke-dashoffset .5s ease-out; }
+.study-ring strong {
+  position: relative;
+  font-size: calc(var(--size) * .2);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.course-ring { --size: 8.5rem; }
+.course-ring .frog { position: relative; width: 44%; }
+.course-ring strong { font-size: calc(var(--size) * .16); }
+@media (max-width: 640px) {
+  .study-progress { gap: .6rem .5rem; }
+  .study-progress > :first-child { align-self: center; }
+  .study-progress > :last-child { grid-column: 1 / -1; }
+  .study-ring { --size: 4.75rem; grid-row: 1; }
+  .course-ring { --size: 6.4rem; }
+}
 .study-surface, .catalog-card, .study-banner { box-shadow: 0 3px 0 #30482406; }
 .study-banner { background: #ebf5df; border-color: #d7e8c7; }
 .study-primary, .study-secondary { border-radius: .9rem; font-weight: 800; }
@@ -152,10 +193,10 @@ body:has(.companion-dialog[open]) { overflow: hidden; }
 @keyframes frog-spark { 50% { transform: translateY(-4px); } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(.9); } }
 /* Only reset the animated body's hover pose. The eye and flower groups use SVG transforms for placement. */
-[data-motion="false"] :is(.frog,.frog *,.pond-speech) { animation: none !important; transition: none !important; }
+[data-motion="false"] :is(.frog,.frog *,.pond-speech,.study-ring-track circle) { animation: none !important; transition: none !important; }
 [data-motion="false"] .frog-body { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.frog,.frog *,.pond-speech) { animation: none !important; transition: none !important; }
+  :is(.frog,.frog *,.pond-speech,.study-ring-track circle) { animation: none !important; transition: none !important; }
   .frog-body { transform: none !important; }
 }
 @media (pointer: coarse) {
