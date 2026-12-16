@@ -48,6 +48,10 @@ export default function GuidePage() {
         <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
         <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>
         <p>Để được ghi nhận “Đã nắm”, hãy làm đủ bài kiểm tra và đạt ít nhất 80% số từ. Mỗi từ cần đúng ở tất cả ngữ cảnh. Ôn trắc nghiệm sẽ cập nhật mức độ nắm bài, còn tự đánh giá thẻ giúp lên lịch ôn.</p>
+        <h3 className="text-lg font-bold">Ôn bằng flashcard</h3>
+        <p>Bật “Hán Việt” để xem gợi ý cho từ có chữ Hán, hoặc tắt để tự nhớ. Lật thẻ để xem cách đọc, nghĩa và các ví dụ, cụm từ có sẵn. Tùy chọn này được lưu riêng cho từng người học.</p>
+        <p>Với thẻ mới, chọn “Quên” để gặp lại sau 1 phút, “Khó” sau 6 phút, “Nhớ” sau 10 phút hoặc “Dễ” sau 4 ngày. Khi đã nhớ ở bước 10 phút, lần ôn tiếp theo chuyển sang ngày mai. Mỗi nút luôn hiển thị khoảng thời gian mới.</p>
+        <p>Thẻ đến hạn sẽ hiện sau khi bạn chấm thẻ đang đọc. Bạn có thể rời trang khi chờ và quay lại sau trong mục Ôn tập. Để tự ôn sớm thẻ cá nhân, chọn “Tất cả”.</p>
         <p>Tiến độ lưu trên trình duyệt của thiết bị này. Trang Tiến độ có lịch tuần, từ hay sai và báo cáo luyện đề.</p>
         <Link href="/" className="study-secondary">Về trang chủ để học tiếp</Link>
       </section>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { recordStudyItem } from '@/lib/study';
 import { useStudySession } from '@/components/useStudy';
 import { PondHeader } from '@/components/PondGreeting';
+import { CardContext, Countdown, hanViet, RatingButtons, useDueClock, useHanViet } from '@/components/FlashcardTools';
 import { Frog } from '@/components/Frog';
 import {
   Volume2,
@@ -43,7 +44,7 @@ import {
   FlashcardItem,
   FlashcardRating,
   reviewFlashcard,
-  getReviewIntervalPreview,
+  intervalLabel,
   getFlashcardSRSStats,
   isCardDueToday,
   getTodayDateString,
@@ -130,22 +131,17 @@ export default function FlashcardsPage() {
     );
   }, [allCards, selectedFolder]);
 
-  // SRS statistics for the current folder
-  const srsStats = useMemo(() => {
-    return getFlashcardSRSStats(folderCards);
-  }, [folderCards]);
-
-  // Set default filter: if there are no cards due today, fallback to "all"
-  useEffect(() => {
-    if (folderCards.length > 0 && srsStats.dueToday === 0 && activeFilter === "due") {
-      setActiveFilter("all");
-    }
-  }, [folderCards.length, srsStats.dueToday, activeFilter]);
+  const hv = useHanViet();
+  const now = Date.now();
+  const deadline = Math.min(...folderCards.map(c => c.dueAt || 0).filter(at => at > now));
+  const tick = useDueClock(deadline);
+  const srsStats = useMemo(() => getFlashcardSRSStats(folderCards), [folderCards, tick]);
 
   // Filter cards by folder, status, and search query
   const filteredCards = useMemo(() => {
     const today = getTodayDateString();
     return folderCards.filter((card) => {
+      if (viewMode === "deck" && card.dueAt && card.dueAt > Date.now()) return false;
       // Query filter
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
@@ -160,16 +156,30 @@ export default function FlashcardsPage() {
 
       // Status filter
       if (activeFilter === "due") return isCardDueToday(card, today);
-      if (activeFilter === "new") return card.state === "new" || card.repetitions === 0;
-      if (activeFilter === "learning") return card.repetitions > 0 && card.state !== "mastered";
+      if (activeFilter === "new") return card.state === "new";
+      if (activeFilter === "learning") return card.state === "learning" || card.state === "review";
       if (activeFilter === "mastered") return card.state === "mastered" || card.interval >= 21;
       if (activeFilter === "starred") return starredWords.includes(card.word);
       return true;
     });
-  }, [folderCards, searchQuery, activeFilter, starredWords]);
+  }, [folderCards, searchQuery, activeFilter, starredWords, tick, viewMode]);
 
   // Current Card
   const currentCard = filteredCards[currentIndex] || null;
+  const reading = currentCard && hv.visible && hanViet(currentCard.word, currentCard.sinoVietnamese);
+  // When another card becomes due, do not swap the answer the user is reading.
+  const lastCard = useRef<string>();
+  const lastTick = useRef(tick);
+  useEffect(() => {
+    if (!sessionRestored) return;
+    if (lastTick.current !== tick && lastCard.current) {
+      const index = filteredCards.findIndex(c => c.id === lastCard.current);
+      if (index >= 0) setCurrentIndex(index);
+    }
+    lastTick.current = tick;
+    lastCard.current = currentCard?.id;
+  }, [currentCard?.id, sessionRestored, filteredCards, tick]);
+
 
   // Reset index when folder/filter changes
   useEffect(() => {
@@ -229,12 +239,14 @@ export default function FlashcardsPage() {
       touch();
       const updated = reviewFlashcard(currentCard.id, rating, currentCard.examId);
       if (updated) {
-        recordStudyItem({id:'card:'+currentCard.id,topic:'Flashcard cá nhân',lessonId:currentCard.examId || 'cards',label:currentCard.word,href:'/flashcards',correct:rating === 'good' || rating === 'easy'},updated.dueDate);
-        let label = "";
-        if (rating === "again") label = `Đã xếp lịch: Ôn lại ngày mai (1 ngày)`;
-        else if (rating === "hard") label = `Đã xếp lịch: Ôn sau ${updated.interval} ngày`;
-        else if (rating === "good") label = `Đã xếp lịch: Ôn sau ${updated.interval} ngày`;
-        else if (rating === "easy") label = `Xuất sắc! Ôn sau ${updated.interval} ngày`;
+        const { interval, dueDate, dueAt, step, repetitions, state, easeFactor, lastReviewed } = updated;
+        recordStudyItem({
+          id: 'card:' + updated.id, topic: 'Flashcard cá nhân', lessonId: updated.examId || 'cards',
+          label: updated.word, href: '/flashcards?target=' + encodeURIComponent(updated.id),
+          correct: rating === 'again' ? false : rating === 'hard' ? null : true,
+          flashcard: { interval, dueDate, dueAt, step, repetitions, state, easeFactor, lastReviewed: lastReviewed! },
+        });
+        const label = updated.word + ' · Ôn sau ' + intervalLabel(updated);
 
         setReviewToast({ message: label, rating });
         setTimeout(() => {
@@ -244,15 +256,17 @@ export default function FlashcardsPage() {
         reloadCards();
         setIsFlipped(false);
 
-        // Advance to next card if more cards remain
-        if (filteredCards.length > 1) {
-          if (currentIndex >= filteredCards.length - 1) {
-            setCurrentIndex(0);
-          }
-        }
+        if (updated.dueAt && (activeFilter === 'new' || activeFilter === 'mastered')) setActiveFilter('due');
+        const remaining = filteredCards.filter(c => c.id !== updated.id);
+        const urgent = remaining.find(c => c.dueAt && c.dueAt <= Date.now());
+        const removed = !!updated.dueAt || activeFilter === 'due' || activeFilter === 'new' ||
+          (activeFilter === 'learning' && state === 'mastered') || (activeFilter === 'mastered' && state !== 'mastered');
+        const queue = removed ? remaining : filteredCards;
+        setCurrentIndex(urgent ? queue.findIndex(c => c.id === urgent.id)
+          : (currentIndex + Number(!removed)) % Math.max(1, queue.length));
       }
     },
-    [currentCard, reloadCards, filteredCards.length, currentIndex, touch]
+    [currentCard, reloadCards, filteredCards, currentIndex, activeFilter, touch]
   );
 
   // Toggle Starred
@@ -305,7 +319,9 @@ export default function FlashcardsPage() {
   // Keyboard Shortcuts: Space (Flip), 1/2/3/4 (Anki Ratings), Left/Right, S, V
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).tagName === "INPUT") return;
+      if (viewMode !== 'deck' || !currentCard || e.repeat || e.altKey || e.ctrlKey || e.metaKey ||
+          (e.target as HTMLElement).matches('input,textarea,select,[contenteditable]')) return;
+      if (e.code === 'Space' && (e.target as HTMLElement).closest('button,a')) return;
 
       if (e.code === "Space") {
         e.preventDefault();
@@ -424,7 +440,7 @@ export default function FlashcardsPage() {
               <Flame className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] sm:text-[11px] font-bold text-orange-800 uppercase block truncate">Cần ôn hôm nay</span>
+              <span className="text-[10px] sm:text-[11px] font-bold text-orange-800 uppercase block truncate">Đến hạn</span>
               <div className="flex items-baseline gap-1">
                 <span className="text-lg sm:text-xl font-extrabold text-orange-950 font-mono">{srsStats.dueToday}</span>
                 <span className="text-[10px] text-orange-600 font-medium">từ</span>
@@ -601,7 +617,7 @@ export default function FlashcardsPage() {
             </div>
             <div className="p-3.5 rounded-2xl bg-[#E8F5E9]/50 border border-[#A5D6A7] space-y-1">
               <span className="font-bold text-[#1B5E20] block">3. Ôn Anki hàng ngày</span>
-              <p className="text-slate-600 text-[11px]">Hệ thống tính ngày lặp lại ngắt quãng SM-2.</p>
+              <p className="text-slate-600 text-[11px]">Ôn lại từ quên sau 1 phút. Giãn cách dần khi bạn đã nhớ.</p>
             </div>
           </div>
 
@@ -670,7 +686,7 @@ export default function FlashcardsPage() {
                   }`}
                 >
                   <Flame className="w-3.5 h-3.5" />
-                  <span>Hôm nay ({srsStats.dueToday})</span>
+                  <span>Đến hạn ({srsStats.dueToday})</span>
                 </button>
                 <button
                   type="button"
@@ -768,6 +784,10 @@ export default function FlashcardsPage() {
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {hv.control}
+            {Number.isFinite(deadline) && <Countdown at={deadline} />}
+          </div>
           {/* CHẾ ĐỘ 1: DECK VIEW (LẬT THẺ CHUẨN ANKI) */}
           {viewMode === "deck" && (
             <>
@@ -799,7 +819,7 @@ export default function FlashcardsPage() {
                               </span>
                             ) : currentCard.state === "learning" ? (
                               <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-[10px] border border-purple-200">
-                                Đang học ({currentCard.interval}d)
+                                Đang học ({intervalLabel(currentCard)})
                               </span>
                             ) : (
                               <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold text-[10px] border border-blue-200">
@@ -819,10 +839,10 @@ export default function FlashcardsPage() {
                             {currentCard.word}
                           </div>
 
-                          {currentCard.sinoVietnamese && (
+                          {reading && (
                             <div className="pt-1">
                               <span className="inline-block px-3 py-0.5 sm:py-1 rounded-full bg-[#E8F5E9] text-[#1B5E20] border border-[#A5D6A7] font-sans font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-2xs">
-                                ÂM HÁN VIỆT: {currentCard.sinoVietnamese}
+                                ÂM HÁN VIỆT: {reading}
                               </span>
                             </div>
                           )}
@@ -875,9 +895,9 @@ export default function FlashcardsPage() {
                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 font-japanese mt-0.5 break-words">
                               {currentCard.word}
                             </h2>
-                            {currentCard.sinoVietnamese && (
+                            {reading && (
                               <span className="inline-block mt-1 sm:mt-2 text-[11px] sm:text-xs font-black text-[#1B5E20] uppercase tracking-widest bg-[#E8F5E9] border border-[#A5D6A7] px-3 py-0.5 sm:py-1 rounded-full shadow-2xs">
-                                ÂM HÁN VIỆT: {currentCard.sinoVietnamese}
+                                ÂM HÁN VIỆT: {reading}
                               </span>
                             )}
                           </div>
@@ -892,9 +912,10 @@ export default function FlashcardsPage() {
                             </div>
                           </div>
 
+                          <CardContext word={currentCard.word} example={currentCard.example ? { ja: currentCard.example, vi: currentCard.exampleVi } : undefined} />
                           {/* SRS State summary line */}
                           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[10px] sm:text-[11px] text-slate-500 font-medium pt-1">
-                            <span>Chu kỳ: <b className="text-slate-800">{currentCard.interval} ngày</b></span>
+                            <span>Chu kỳ: <b className="text-slate-800">{intervalLabel(currentCard)}</b></span>
                             <span>•</span>
                             <span>Số lần ôn: <b className="text-slate-800">{currentCard.repetitions}</b></span>
                             <span>•</span>
@@ -920,81 +941,7 @@ export default function FlashcardsPage() {
                     )}
                   </div>
 
-                  {/* ANKI 4 RATING BUTTONS (Hiện rõ khi thẻ được lật) */}
-                  {isFlipped ? (
-                    <div className="space-y-2 pt-1 animate-in fade-in duration-200">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs text-slate-500 px-1 gap-1 font-medium">
-                        <span>Đánh giá mức độ nhớ (Phím 1, 2, 3, 4):</span>
-                        <span className="text-slate-400 text-[10px] sm:text-xs">Chu kỳ ôn tập tiếp theo:</span>
-                      </div>
-
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                        {/* 1. Lại (Again) */}
-                        <button
-                          type="button"
-                          onClick={() => handleRateCard("again")}
-                          className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-800 border-2 border-rose-200 hover:border-rose-300 transition-all active:scale-95 cursor-pointer shadow-xs touch-manipulation"
-                        >
-                          <div className="flex items-center gap-1 sm:gap-1.5 font-bold text-xs sm:text-sm">
-                            <RotateCcw className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                            <span>Lại (Again)</span>
-                            <kbd className="hidden sm:inline-block px-1 rounded bg-rose-200/70 text-[10px] text-rose-800">1</kbd>
-                          </div>
-                          <span className="text-[10px] sm:text-[11px] font-semibold text-rose-600 mt-0.5">
-                            1 ngày
-                          </span>
-                        </button>
-
-                        {/* 2. Khó (Hard) */}
-                        <button
-                          type="button"
-                          onClick={() => handleRateCard("hard")}
-                          className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 border-2 border-amber-200 hover:border-amber-300 transition-all active:scale-95 cursor-pointer shadow-xs touch-manipulation"
-                        >
-                          <div className="flex items-center gap-1 sm:gap-1.5 font-bold text-xs sm:text-sm">
-                            <HelpCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                            <span>Khó (Hard)</span>
-                            <kbd className="hidden sm:inline-block px-1 rounded bg-amber-200/70 text-[10px] text-amber-800">2</kbd>
-                          </div>
-                          <span className="text-[10px] sm:text-[11px] font-semibold text-amber-700 mt-0.5">
-                            +{getReviewIntervalPreview(currentCard, "hard")} ngày
-                          </span>
-                        </button>
-
-                        {/* 3. Tốt (Good) */}
-                        <button
-                          type="button"
-                          onClick={() => handleRateCard("good")}
-                          className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-2 border-emerald-300 hover:border-emerald-400 transition-all active:scale-95 cursor-pointer shadow-xs touch-manipulation"
-                        >
-                          <div className="flex items-center gap-1 sm:gap-1.5 font-bold text-xs sm:text-sm">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                            <span>Tốt (Good)</span>
-                            <kbd className="hidden sm:inline-block px-1 rounded bg-emerald-200/70 text-[10px] text-emerald-800">3</kbd>
-                          </div>
-                          <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-700 mt-0.5">
-                            +{getReviewIntervalPreview(currentCard, "good")} ngày
-                          </span>
-                        </button>
-
-                        {/* 4. Dễ (Easy) */}
-                        <button
-                          type="button"
-                          onClick={() => handleRateCard("easy")}
-                          className="flex flex-col items-center justify-center py-2.5 sm:py-3 px-2 sm:px-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-900 border-2 border-blue-300 hover:border-blue-400 transition-all active:scale-95 cursor-pointer shadow-xs touch-manipulation"
-                        >
-                          <div className="flex items-center gap-1 sm:gap-1.5 font-bold text-xs sm:text-sm">
-                            <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                            <span>Dễ (Easy)</span>
-                            <kbd className="hidden sm:inline-block px-1 rounded bg-blue-200/70 text-[10px] text-blue-800">4</kbd>
-                          </div>
-                          <span className="text-[10px] sm:text-[11px] font-semibold text-blue-700 mt-0.5">
-                            +{getReviewIntervalPreview(currentCard, "easy")} ngày
-                          </span>
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
+                  {isFlipped && <RatingButtons schedule={currentCard} rate={handleRateCard} />}
 
                   {/* Bottom Navigation & Star Controls */}
                   <div className="flex items-center justify-between gap-1.5 sm:gap-3 pt-1">
@@ -1062,14 +1009,14 @@ export default function FlashcardsPage() {
               ) : (
                 /* Finished Due Cards or Empty Filter */
                 <div className="bg-white p-10 sm:p-14 rounded-3xl border border-slate-200 text-center space-y-4">
-                  {activeFilter === "due" ? (
+                  {(activeFilter === "due" || Number.isFinite(deadline)) && !searchQuery ? (
                     <div className="space-y-3 max-w-md mx-auto">
-                    <Frog pose="cheer" className="w-24 mx-auto" />
+                    <Frog pose={Number.isFinite(deadline) ? 'sleep' : 'cheer'} className="w-24 mx-auto" />
                       <h3 className="text-xl font-extrabold text-slate-800">
-                        Đã hoàn thành mục tiêu ôn tập hôm nay!
+                        {Number.isFinite(deadline) ? 'Đang chờ lần ôn tiếp theo' : 'Đã ôn hết thẻ đến hạn'}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Tuyệt vời! Toàn bộ từ vựng đến hạn của ngày hôm nay đã được ôn luyện và lên lịch lặp lại ngắt quãng chuẩn thuật toán Anki.
+                        {Number.isFinite(deadline) ? 'Thẻ sẽ tự hiện khi đến giờ.' : 'Bạn có thể xem lại tất cả từ hoặc quay lại sau.'}
                       </p>
                       <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
                         <button
@@ -1139,9 +1086,9 @@ export default function FlashcardsPage() {
                           <span className="text-2xl font-extrabold text-slate-900 font-japanese">
                             {card.word}
                           </span>
-                          {card.sinoVietnamese && (
+                          {hv.visible && hanViet(card.word, card.sinoVietnamese) && (
                             <span className="inline-block text-[11px] font-bold text-[#1B5E20] bg-[#E8F5E9] px-2 py-0.2 rounded border border-[#A5D6A7]/60 ml-2">
-                              {card.sinoVietnamese}
+                              {hanViet(card.word, card.sinoVietnamese)}
                             </span>
                           )}
                         </div>
@@ -1188,7 +1135,7 @@ export default function FlashcardsPage() {
                           )}
 
                           <span className="text-slate-400 text-[10px]">
-                            • Chu kỳ: {card.interval} ngày
+                            • Chu kỳ: {intervalLabel(card)}
                           </span>
                         </div>
 
@@ -1235,7 +1182,7 @@ export default function FlashcardsPage() {
                 <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-mono text-[10px]">
                   4
                 </kbd>{" "}
-                Đánh giá Anki (Lại, Khó, Tốt, Dễ)
+                Đánh giá Anki (Quên, Khó, Nhớ, Dễ)
               </span>
               <span>
                 <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-mono text-[10px]">
