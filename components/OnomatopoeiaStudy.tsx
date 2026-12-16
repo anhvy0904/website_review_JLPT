@@ -398,7 +398,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
             <div className="flex flex-wrap gap-2">
               {resume ? (
                 <a className="study-primary" href={resume.href}>
-                  Học tiếp {modes.find((m) => m.id === resume.mode)?.label} · {resume.position + 1}/
+                  Học tiếp {modes.find((m) => m.id === resume.mode)?.label} · {Math.min(resume.position + 1, resume.total)}/
                   {resume.total}
                 </a>
               ) : (
@@ -475,7 +475,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
               entries={entries}
             />
           ) : mode === 'flashcards' ? (
-            <OnomatopoeiaFlashcards key={href} {...props} entries={entries} />
+            <OnomatopoeiaFlashcards key={href} {...props} entries={entries} items={study.data.items} />
           ) : (
             <OnomatopoeiaPractice
               key={href}

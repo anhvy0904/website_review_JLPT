@@ -114,6 +114,12 @@ export function AnswerExplanation({
     }
   }, [enrichedVocabulary, resolvedExamId]);
 
+  function exampleFor(word: string) {
+    const text = question.questionText.replace(/__/g, '').trim();
+    if (!text.includes(word) || text.length > 90 || /[()（）＿_]/.test(text)) return {};
+    return { example: text, exampleVi: question.explanation?.translationVi };
+  }
+
   const handleToggleFlashcard = (v: { word: string; hiragana: string; meaningVi: string }) => {
     const isSaved = !!savedVocab[v.word];
     if (isSaved) {
@@ -125,6 +131,7 @@ export function AnswerExplanation({
         reading: v.hiragana,
         meaning: v.meaningVi,
         sinoVietnamese: getHanViet(v.word),
+        ...exampleFor(v.word),
         examId: resolvedExamId,
         examTitle: resolvedExamTitle,
         questionId: question.id,
@@ -142,6 +149,7 @@ export function AnswerExplanation({
         reading: v.hiragana,
         meaning: v.meaningVi,
         sinoVietnamese: getHanViet(v.word),
+        ...exampleFor(v.word),
         examId: resolvedExamId,
         examTitle: resolvedExamTitle,
         questionId: question.id,

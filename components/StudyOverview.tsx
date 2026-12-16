@@ -79,7 +79,7 @@ export default function StudyOverview({
         })),
     );
     const old: StudyItem[] = getAllFlashcards()
-      .filter((c) => isCardDueToday(c) || c.state === 'learning')
+      .filter((c) => isCardDueToday(c))
       .map((c) => ({
         id: 'card:' + c.id,
         topic: 'Flashcard cá nhân',

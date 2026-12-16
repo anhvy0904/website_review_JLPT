@@ -1,5 +1,6 @@
 import { learnerStorage } from '@/lib/learnerStorage';
 import type { Catalog } from './learningCatalog';
+import type { ReviewCalculationResult } from './storage';
 export const STUDY_KEY = 'jlptn3:v2:study';
 export const MASTERY_THRESHOLD = 0.8;
 export function progressPercent(done: number, total: number) {
@@ -30,6 +31,7 @@ export type StudyItem = {
   due: string;
   streak: number;
   mistakes?: number;
+  flashcard?: ReviewCalculationResult;
   updatedAt: string;
 };
 export type StudyLesson = {
@@ -204,11 +206,12 @@ export function recordStudyItems(items: Result[], scheduledDue?: string) {
       due.setDate(due.getDate() + (streak ? 2 ** Math.min(streak, 4) : 0));
       const mistakes = (old?.mistakes ?? (old?.correct === false ? 1 : 0)) + Number(item.correct === false);
       data.items[item.id] = {
+        flashcard: old?.flashcard,
         ...item,
         mistakes,
         streak,
-        due: scheduledDue || dayKey(due),
-        updatedAt: now.toISOString(),
+        due: item.flashcard?.dueDate || scheduledDue || dayKey(due),
+        updatedAt: item.flashcard?.lastReviewed || now.toISOString(),
       };
       const list = old || item.id.startsWith('card:') ? day.reviewed : day.learned;
       if (!list.includes(item.id)) list.push(item.id);
@@ -312,6 +315,8 @@ export function lessonStatus(data: StudyData, id: string, legacyCompleted = fals
   return 'Chưa học';
 }
 export function needsReview(item: StudyItem, today = dayKey()) {
+  if (item.flashcard && (item.correct === true || item.flashcard.lastReviewed === item.updatedAt))
+    return item.flashcard.dueAt ? item.flashcard.dueAt <= Date.now() : item.flashcard.dueDate <= today;
   return item.correct !== true || item.due <= today;
 }
 export function retests(data: StudyData) {

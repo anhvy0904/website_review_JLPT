@@ -7,6 +7,17 @@ export function useStudyData() {
   const [data, setData] = useState(emptyStudy);
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    // Refresh lesson menus and the review dashboard when a minute step expires.
+    const now = Date.now();
+    const due = Object.values(data.items).reduce((first, item) => {
+      const at = item.flashcard?.dueAt;
+      return at && at > now ? Math.min(first, at) : first;
+    }, Infinity);
+    if (!Number.isFinite(due)) return;
+    const timer = window.setTimeout(() => setData(readStudy()), due - now);
+    return () => window.clearTimeout(timer);
+  }, [data]);
+  useEffect(() => {
     const refresh = () => {
       setData(readStudy());
       setReady(true);

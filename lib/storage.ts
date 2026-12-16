@@ -18,6 +18,7 @@ export interface FlashcardItem {
   meaning: string;
   sinoVietnamese?: string;
   example?: string;
+  exampleVi?: string;
   examId?: string;
   examTitle: string;
   questionId?: string;
@@ -27,6 +28,8 @@ export interface FlashcardItem {
   repetitions: number; // Số lần ôn liên tiếp thành công
   easeFactor: number; // Hệ số dễ SM-2 (mặc định 2.5, tối thiểu 1.3)
   dueDate: string; // Ngày đến hạn ôn tiếp theo định dạng 'YYYY-MM-DD'
+  dueAt?: number;
+  step?: 0 | 1;
   lastReviewed: string | null; // ISO string ngày giờ ôn gần nhất
   state: FlashcardState; // "new" | "learning" | "review" | "mastered"
 }
@@ -212,6 +215,7 @@ export function addDaysToDate(dateStr: string, days: number): string {
 }
 
 export function isCardDueToday(card: FlashcardItem, todayStr: string = getTodayDateString()): boolean {
+  if (card.dueAt) return card.dueAt <= Date.now();
   if (!card.dueDate) return true;
   return card.dueDate <= todayStr || card.state === "new";
 }
@@ -240,6 +244,7 @@ export function normalizeFlashcardItem(card: Partial<FlashcardItem>): FlashcardI
     meaning: card.meaning || "",
     sinoVietnamese: card.sinoVietnamese,
     example: card.example,
+    exampleVi: card.exampleVi,
     examId: card.examId,
     examTitle: card.examTitle || "Từ vựng chung",
     questionId: card.questionId,
@@ -248,101 +253,62 @@ export function normalizeFlashcardItem(card: Partial<FlashcardItem>): FlashcardI
     repetitions,
     easeFactor,
     dueDate: card.dueDate || today,
+    dueAt: card.dueAt,
+    step: card.step,
     lastReviewed: card.lastReviewed || null,
     state,
   };
 }
 
-export interface ReviewCalculationResult {
-  interval: number;
-  repetitions: number;
-  easeFactor: number;
-  dueDate: string;
-  lastReviewed: string;
-  state: FlashcardState;
-}
+export type ReviewCalculationResult = Pick<FlashcardItem,
+  'interval' | 'repetitions' | 'easeFactor' | 'dueDate' | 'state' | 'dueAt' | 'step'
+> & { lastReviewed: string };
 
-/**
- * Thuật toán tính chu kỳ lặp lại ngắt quãng SM-2 chuẩn Anki:
- * - "again" (Lại - 1): Quên / Nhớ sai. Reset rep về 0, interval = 1 ngày, giảm EF, state = learning.
- * - "hard"  (Khó - 2): Nhớ vất vả. Rep += 1, interval tăng 1.2x (hoặc 1 ngày nếu mới), giảm nhẹ EF, state = review.
- * - "good"  (Tốt - 3): Nhớ chuẩn. Rep += 1, Rep 1 = 1 ngày, Rep 2 = 3 ngày, Rep > 2 = interval * EF.
- * - "easy"  (Dễ - 4): Nhớ ngay lập tức. Rep += 1, Rep 1 = 3 ngày, Rep 2 = 6 ngày, Rep > 2 = interval * EF * 1.3, tăng EF.
- */
+// Anki-style SM-2 with learning steps of 1m and 10m. Only graduated cards change ease.
+// Minute steps are absolute instants, day intervals use the learner's local calendar.
 export function calculateNextReview(
-  card: FlashcardItem,
+  card: Partial<Omit<ReviewCalculationResult, 'lastReviewed'>>,
   rating: FlashcardRating,
-  baseDateStr: string = getTodayDateString()
+  now = new Date(),
 ): ReviewCalculationResult {
-  const currentRepetitions = card.repetitions ?? 0;
-  const currentInterval = card.interval ?? 0;
-  const currentEF = Math.max(1.3, card.easeFactor ?? 2.5);
-
-  let nextInterval = 1;
-  let nextRepetitions = currentRepetitions;
-  let nextEF = currentEF;
-  let nextState: FlashcardState = "review";
-
-  switch (rating) {
-    case "again": {
-      nextRepetitions = 0;
-      nextInterval = 1;
-      nextEF = Math.max(1.3, Number((currentEF - 0.2).toFixed(2)));
-      nextState = "learning";
-      break;
-    }
-    case "hard": {
-      nextRepetitions = currentRepetitions + 1;
-      if (currentInterval <= 1) {
-        nextInterval = 1;
-      } else {
-        nextInterval = Math.max(2, Math.round(currentInterval * 1.2));
-      }
-      nextEF = Math.max(1.3, Number((currentEF - 0.15).toFixed(2)));
-      nextState = nextInterval >= 21 ? "mastered" : "review";
-      break;
-    }
-    case "good": {
-      nextRepetitions = currentRepetitions + 1;
-      if (nextRepetitions === 1) {
-        nextInterval = 1;
-      } else if (nextRepetitions === 2) {
-        nextInterval = 3;
-      } else {
-        nextInterval = Math.max(4, Math.round(currentInterval * currentEF));
-      }
-      nextState = nextInterval >= 21 ? "mastered" : "review";
-      break;
-    }
-    case "easy": {
-      nextRepetitions = currentRepetitions + 1;
-      if (nextRepetitions === 1) {
-        nextInterval = 3;
-      } else if (nextRepetitions === 2) {
-        nextInterval = 6;
-      } else {
-        nextInterval = Math.max(6, Math.round(currentInterval * currentEF * 1.3));
-      }
-      nextEF = Number((currentEF + 0.15).toFixed(2));
-      nextState = nextInterval >= 21 ? "mastered" : "review";
-      break;
-    }
+  const today = getTodayDateString(now);
+  const lastReviewed = now.toISOString();
+  const previous = card.interval || 0;
+  const review = previous > 0 && card.state !== 'new';
+  let easeFactor = Math.max(1.3, card.easeFactor ?? 2.5);
+  if (review) {
+    const change = { again: -.2, hard: -.15, good: 0, easy: .15 }[rating];
+    easeFactor = Math.max(1.3, Number((easeFactor + change).toFixed(2)));
+  }
+  if (rating === 'again' || (!review && rating !== 'easy' && !(rating === 'good' && card.step === 1))) {
+    const minutes = rating === 'again' ? 1 : rating === 'hard' && !card.step ? 6 : 10;
+    const dueAt = now.getTime() + minutes * 60000;
+    return {
+      dueAt, dueDate: getTodayDateString(new Date(dueAt)), lastReviewed, easeFactor,
+      interval: 0, repetitions: 0, step: minutes === 10 ? 1 : 0, state: 'learning',
+    };
   }
 
-  const nextDueDate = addDaysToDate(baseDateStr, nextInterval);
-
+  let interval = rating === 'easy' ? 4 : 1;
+  if (review) {
+    const late = Math.max(0, (Date.parse(today) - Date.parse(card.dueDate || today)) / 86400000) || 0;
+    const hard = Math.max(previous + 1, Math.round(previous * 1.2));
+    const ease = Math.max(1.3, card.easeFactor ?? 2.5);
+    const good = Math.max(hard + 1, Math.round((previous + late / 2) * ease));
+    const easy = Math.max(good + 1, Math.round((previous + late) * ease * 1.3));
+    interval = Math.min(36500, { hard, good, easy }[rating]);
+  }
   return {
-    interval: nextInterval,
-    repetitions: nextRepetitions,
-    easeFactor: nextEF,
-    dueDate: nextDueDate,
-    lastReviewed: new Date().toISOString(),
-    state: nextState,
+    dueAt: undefined, step: undefined, interval, dueDate: addDaysToDate(today, interval),
+    lastReviewed, easeFactor, repetitions: (card.repetitions || 0) + 1,
+    state: interval >= 21 ? 'mastered' : 'review',
   };
 }
 
-export function getReviewIntervalPreview(card: FlashcardItem, rating: FlashcardRating): number {
-  return calculateNextReview(card, rating).interval;
+export function intervalLabel(card: Pick<FlashcardItem, 'interval' | 'dueAt' | 'lastReviewed'>) {
+  if (card.dueAt && card.lastReviewed)
+    return Math.round((card.dueAt - Date.parse(card.lastReviewed)) / 60000) + ' phút';
+  return card.interval ? card.interval + ' ngày' : 'Thẻ mới';
 }
 
 export function getFlashcardSRSStats(cards: FlashcardItem[]): {
@@ -361,7 +327,7 @@ export function getFlashcardSRSStats(cards: FlashcardItem[]): {
   for (const c of cards) {
     if (c.state === "mastered" || c.interval >= 21) {
       mastered++;
-    } else if (c.state === "new" || c.repetitions === 0) {
+    } else if (c.state === "new") {
       newCards++;
     } else {
       learning++;
@@ -426,7 +392,13 @@ export function saveFlashcard(
   });
 
   if (existingIndex >= 0) {
-    cards[existingIndex] = { ...cards[existingIndex], ...newCard };
+    // Saving the same word from another question must not reset its review history.
+    const existing = cards[existingIndex];
+    cards[existingIndex] = {
+      ...existing, ...card, id: existing.id, addedAt: existing.addedAt,
+      example: card.example || existing.example,
+      exampleVi: card.example ? card.exampleVi : existing.exampleVi,
+    };
   } else {
     cards.unshift(newCard);
   }
@@ -435,7 +407,7 @@ export function saveFlashcard(
     learnerStorage.setItem(FLASHCARDS_LIST_KEY, JSON.stringify(cards));
   }
 
-  return newCard;
+  return existingIndex >= 0 ? cards[existingIndex] : newCard;
 }
 
 export function reviewFlashcard(

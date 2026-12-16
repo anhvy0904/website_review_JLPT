@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "data:restore": "node scripts/restore-content.mjs",
+    "data:restore": "node scripts/restore-content.mjs && node scripts/flashcard-context.mjs",
     "prebuild": "npm run data:restore",
     "predev": "npm run data:restore",
     "pretest": "npm run data:restore",
@@ -37,6 +37,7 @@
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
+    "seek-bzip": "^2.0.0",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.6.3"
   }

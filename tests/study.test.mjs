@@ -46,6 +46,17 @@ const item = {
   href: '/learn/onomatopoeia?lesson=part-1',
   correct: false,
 };
+test('forgotten flashcards wait for their scheduled minute and do not unlock lessons', () => {
+  const { api } = setup();
+  const flashcard = { lastReviewed: new Date().toISOString(), dueDate: api.dayKey(), dueAt: Date.now()+60000 };
+  api.recordStudyItem({...item,flashcard});
+  const saved = api.readStudy().items[item.id];
+  assert.equal(api.needsReview(saved), false);
+  saved.flashcard.dueAt = Date.now();
+  assert.equal(api.needsReview(saved), true);
+  assert.equal(api.unlockedCount(api.readStudy(), [item.lessonId, 'ono:2']),1);
+});
+
 test('even a single word visibly changes progress without rounding up to completion', () => {
   const { api } = setup();
   assert.equal(api.progressPercent(0, 0), '0%');
