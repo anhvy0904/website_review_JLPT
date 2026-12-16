@@ -15,7 +15,7 @@ export function useTangoAudio() {
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
   }, []);
 
-  const play = useCallback((word: TangoWord, mode: TangoMode, speed: number) => {
+  const playReading = useCallback((reading: string, speed = 1, path = '') => {
     stop();
     const token = generation.current;
     const speak = () => {
@@ -26,7 +26,7 @@ export function useTangoAudio() {
       const voices = window.speechSynthesis.getVoices();
       const voice = voices.find((item) => /^ja(?:-|_)/i.test(item.lang) || item.lang === "ja");
       if (voices.length && !voice) { setStatus("Chưa có giọng tiếng Nhật. Hãy cài giọng Nhật cho thiết bị hoặc bổ sung file audio rồi bấm Phát lại."); return; }
-      const utterance = new SpeechSynthesisUtterance(mode === "word" ? word.hiragana : word.example.hiragana);
+      const utterance = new SpeechSynthesisUtterance(reading);
       utterance.lang = "ja-JP"; utterance.rate = speed;
       if (voice) utterance.voice = voice;
       utteranceRef.current = utterance;
@@ -35,7 +35,6 @@ export function useTangoAudio() {
       setStatus("Đang đọc bằng giọng Nhật của trình duyệt…");
       window.speechSynthesis.speak(utterance);
     };
-    const path = mode === "word" ? word.wordAudio : word.example.audio;
     if (!path) { speak(); return; }
     const audio = new Audio(path);
     audioRef.current = audio; audio.playbackRate = speed;
@@ -56,5 +55,9 @@ export function useTangoAudio() {
     document.addEventListener("visibilitychange", onHide);
     return () => { document.removeEventListener("visibilitychange", onHide); stop(); };
   }, [stop]);
-  return { play, stop, status };
+  const play = useCallback((word: TangoWord, mode: TangoMode, speed: number) => {
+    if (mode === "word") playReading(word.hiragana, speed, word.wordAudio);
+    else playReading(word.example.hiragana, speed, word.example.audio);
+  }, [playReading]);
+  return { play, playReading, stop, status };
 }

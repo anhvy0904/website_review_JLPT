@@ -66,10 +66,36 @@ test('level selection persists without recording activity or splitting shared pr
     assert.ok(d.items[item.id]);
     assert.equal(api.matchesLevel('tango', level), level === 'N3');
     assert.equal(api.matchesLevel('tango:1:1:word', level), level === 'N3');
-    for (const id of ['ono', 'grammar:keigo', 'translation', 'exam:1', 'personal:flashcards']) {
+    for (const id of ['mimikara', 'mimikara:2:quiz', 'exam:1']) {
+      assert.equal(api.matchesLevel(id, level), level === 'N3');
+    }
+    for (const id of ['ono', 'grammar:keigo', 'translation', 'personal:flashcards']) {
       assert.ok(api.matchesLevel(id, level));
     }
   }
+});
+test('only N3 has vocabulary courses and the same four discovery topics are available at every level', () => {
+  const { api } = setup();
+  const shared = ['ono', 'verb-forms', 'keigo', 'translation'];
+  const catalog = ['tango', 'mimikara', ...shared, 'exam'].map(id => ({ id }));
+  for (const level of ['N3', 'N2', 'N1']) {
+    const { vocabulary, discovery } = api.courseSections(catalog, level);
+    assert.deepEqual(vocabulary.map(c => c.id), level === 'N3' ? ['tango', 'mimikara'] : []);
+    assert.deepEqual(discovery.map(c => c.id), shared);
+  }
+});
+test('Mimikara review and Tango history retain independent items across level changes', () => {
+  const { api } = setup();
+  const tango = { ...item, id: 'tango:1:word', topic: 'Tango N3', lessonId: 'tango:1:1' };
+  const mimi = { ...item, id: 'mimikara:word:1', topic: 'Mimikara N3', lessonId: 'mimikara:1' };
+  api.recordStudyItem(tango);
+  api.recordStudyItem(mimi);
+  api.updateStudy(d => { d.level = 'N1'; });
+  api.recordStudyItem({ ...mimi, correct: true });
+  const data = api.readStudy();
+  assert.ok(api.needsReview(data.items[tango.id]));
+  assert.equal(api.needsReview(data.items[mimi.id]), false);
+  assert.equal(api.studiedCount(data.days[api.dayKey()]), 2);
 });
 test('recommendations advance past studied lessons and finished translations', () => {
   const { api } = setup();
@@ -87,6 +113,8 @@ test('recommendations advance past studied lessons and finished translations', (
   data.lessons['grammar:keigo:a'] = { exposed: true };
   assert.equal(api.studySuggestion(data, catalog).href, '/keigo/b');
   data.level = 'N1';
+  assert.equal(api.studySuggestion(data, catalog).href, '/keigo/b');
+  data.lessons['grammar:keigo:b'] = { exposed: true };
   data.sessions['translation:a:vi-ja'] = { finished: true };
   assert.equal(api.studySuggestion(data, catalog).href, '/b');
 });

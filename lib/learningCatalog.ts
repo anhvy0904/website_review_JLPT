@@ -1,5 +1,6 @@
 import book from '@/public/data/learning/onomatopoeia/index.json';
 import tango from '@/public/data/tango_n3.json';
+import mimikara from '@/public/data/learning/mimikara-n3.json';
 import verbs from '@/public/data/learning/verb-forms/index.json';
 import keigo from '@/public/data/learning/keigo/index.json';
 import exams from '@/public/data/exams/index.json';
@@ -19,6 +20,17 @@ export const learningCatalog = [
     unit: 'từ',
     action: 'đã luyện',
     detail: units.length + ' bài',
+  },
+  {
+    id: 'mimikara',
+    href: '/learn/mimikara',
+    title: 'Mimikara N3',
+    group: 'Từ vựng',
+    description: 'Tra từ, nghe cách đọc, lật thẻ và kiểm tra nghĩa.',
+    total: mimikara.reduce((n, lesson) => n + lesson.words.length, 0),
+    unit: 'từ',
+    action: 'đã luyện',
+    detail: mimikara.length + ' bài',
   },
   {
     id: 'ono',
