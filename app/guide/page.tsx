@@ -43,7 +43,7 @@ export default function GuidePage() {
         <h2 className="text-xl font-bold">Bắt đầu một buổi học</h2>
         <p>Chạm vào chú ếch ngồi trên lá sen để chơi cùng. Nhấn vào tên ếch hoặc chọn “Bạn đồng hành” trong menu để đặt biệt danh, đổi tên ếch, chọn phụ kiện và bật hoặc tắt chuyển động. Mỗi hồ sơ có tùy chọn riêng trên trình duyệt này.</p>
         <p>Chọn cấp độ ở Trang chủ, Học bài hoặc Hồ sơ. Từ vựng N3 có Tango và Mimikara với tiến độ riêng. N2 và N1 hiện chưa có bài riêng. Bạn có thể học các chủ đề chung trong Khám phá nội dung học hoặc mở Luyện đề để làm đề N3.</p>
-        <p>Mimikara có 15 bài. Chọn một bài để tra từ và nghe cách đọc. Khi lật thẻ hoặc làm trắc nghiệm, những từ bạn đánh dấu cần ôn hoặc trả lời sai sẽ xuất hiện trong Ôn tập.</p>
+        <p>Tango, Mimikara và Tượng hình – tượng thanh đều mở từ bài 1. Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể kiểm tra lại từ sai. Bài đã mở vẫn được giữ khi ôn lại. Phần trăm đã luyện cho biết số từ bạn đã thực hành, còn điểm kiểm tra tính riêng.</p>
         <p>Chọn một ô trên lịch để xem ngày học, thời gian và số mục đã luyện ở mọi cấp. Bạn có thể cuộn ngang trên điện thoại. Ô xanh đậm dần khi đạt 5, 15 và 30 phút hoặc số mục tương ứng. Chỉ mở trang sẽ không làm đổi màu ô.</p>
         <p>Trên trang chủ, chọn “Tiếp tục học” để quay lại phiên gần nhất hoặc vào “Học bài” để chọn chủ đề. Bạn có thể điều chỉnh mục tiêu theo phút, số mục và ngày học trong tuần.</p>
         <p>Trong Tượng hình – tượng thanh, chọn bài rồi bấm “Học theo lộ trình” để xem danh sách, lật thẻ và kiểm tra. Bạn cũng có thể vào thẳng một hoạt động. Sau mỗi 10 mục, bạn có thể nghỉ và tiếp tục sau.</p>

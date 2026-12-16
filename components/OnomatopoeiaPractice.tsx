@@ -1,4 +1,5 @@
 'use client';
+import { progressPercent } from '@/lib/study';
 import { useEffect, useRef, useState } from 'react';
 import { Headphones, RotateCcw, Volume2 } from 'lucide-react';
 import { useSessionSnapshot, useStudySession } from './useStudy';
@@ -6,6 +7,7 @@ import { Frog } from './Frog';
 import { MASTERY_THRESHOLD, recordLesson, recordStudyItem } from '@/lib/study';
 import { acceptsAnswer, type Activity, type PracticeMode } from '@/lib/onomatopoeia';
 
+import { vocabulary, type Course } from '@/lib/vocabulary';
 import StudyBreak from './StudyBreak';
 import type { StudyEntry } from '@/lib/onomatopoeia';
 export default function OnomatopoeiaPractice({
@@ -14,6 +16,7 @@ export default function OnomatopoeiaPractice({
   entries,
   lessonId,
   lessonTitle,
+  course,
   reviewMode,
   href,
   target,
@@ -24,11 +27,13 @@ export default function OnomatopoeiaPractice({
   entries: StudyEntry[];
   lessonId: string;
   lessonTitle: string;
+  course: Course;
   reviewMode: boolean;
   href: string;
   target: string;
   endControls: React.ReactNode;
 }) {
+  const { prefix, title: topic, path } = vocabulary[course];
   const sessionId = lessonId + ':' + mode + (reviewMode ? (target ? ':' + target : '') + ':review' : '');
   const [paused, setPaused] = useState(false);
   const [queue, setQueue] = useState(activities);
@@ -84,7 +89,7 @@ export default function OnomatopoeiaPractice({
   const touch = useStudySession(
     {
       id: sessionId,
-      topic: 'Tượng hình – tượng thanh',
+      topic,
       title: lessonTitle,
       mode: mode,
       href,
@@ -175,13 +180,13 @@ export default function OnomatopoeiaPractice({
     const earlierMistake = results.some((r) => r.item.entryId === current.entryId && !r.correct);
     if (!correct || (!earlierMistake && !queue.slice(index + 1).some((a) => a.entryId === current.entryId))) {
       recordStudyItem({
-        id: 'ono:' + current.entryId,
-        topic: 'Tượng hình – tượng thanh',
+        id: prefix + current.entryId,
+        topic,
         lessonId,
         label: word,
         href:
-          '/learn/onomatopoeia?lesson=' +
-          encodeURIComponent(lessonId.slice(4)) +
+          path + '?lesson=' +
+          encodeURIComponent(lessonId.slice(course.length + 1)) +
           '&mode=' +
           mode +
           '&review=1&target=' +
@@ -245,7 +250,7 @@ export default function OnomatopoeiaPractice({
     return (
       <section className="study-surface text-center space-y-4" role="status">
         <Frog pose={wrong.length ? 'wink' : 'cheer'} className="w-24 mx-auto" />
-        <p className="eyebrow">Kết quả lượt này</p>
+        <p className="eyebrow">Đã làm 100% lượt này</p>
         <h2>
           {score}/{queue.length} câu đúng · {Math.round((score * 100) / queue.length)}%
         </h2>
@@ -300,7 +305,7 @@ export default function OnomatopoeiaPractice({
     <section className="rounded-3xl border border-emerald-100 bg-white p-4 sm:p-6 space-y-3 shadow-sm">
       <div className="flex justify-between items-center gap-3 text-sm">
         <span className="font-bold text-emerald-800">
-          Câu {index + 1} / {queue.length}
+          Câu {index + 1} / {queue.length} · {progressPercent(results.length, queue.length)}
         </span>
         <span className="text-slate-500">{score} câu đúng</span>
         <button onClick={() => restart(activities)} className="flex items-center gap-2 text-slate-600">

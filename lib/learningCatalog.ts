@@ -12,10 +12,11 @@ const released = exams.filter((e) => e.status === 'published').map((e) => e.id);
 export const learningCatalog = [
   {
     id: 'tango',
+    sequence: tango.flatMap(c => c.units.map(u => c.chapterId + '-' + u.unitId)),
     href: '/learn/tango',
     title: 'Tango N3',
     group: 'Từ vựng',
-    description: 'Nghe và gõ từ hoặc câu ví dụ.',
+    description: 'Học theo lộ trình, nghe và gõ từ hoặc câu ví dụ.',
     total: units.reduce((n, u) => n + u.words.length, 0),
     unit: 'từ',
     action: 'đã luyện',
@@ -23,6 +24,7 @@ export const learningCatalog = [
   },
   {
     id: 'mimikara',
+    sequence: mimikara.map(l => String(l.id)),
     href: '/learn/mimikara',
     title: 'Mimikara N3',
     group: 'Từ vựng',
@@ -34,6 +36,7 @@ export const learningCatalog = [
   },
   {
     id: 'ono',
+    sequence: book.sections.map(s => s.id),
     href: '/learn/onomatopoeia',
     title: 'Tượng hình – tượng thanh',
     group: 'Từ vựng',

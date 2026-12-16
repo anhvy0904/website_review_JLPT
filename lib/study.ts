@@ -2,6 +2,12 @@ import { learnerStorage } from '@/lib/learnerStorage';
 import type { Catalog } from './learningCatalog';
 export const STUDY_KEY = 'jlptn3:v2:study';
 export const MASTERY_THRESHOLD = 0.8;
+export function progressPercent(done: number, total: number) {
+  if (done <= 0 || !total) return '0%';
+  if (done >= total) return '100%';
+  const value = Math.floor(done * 10000 / total) / 100;
+  return value.toLocaleString('vi-VN') + '%';
+}
 export type StudySession = {
   id: string;
   topic: string;
@@ -28,6 +34,7 @@ export type StudyItem = {
 };
 export type StudyLesson = {
   id: string;
+  passed?: boolean;
   title?: string;
   exposed: boolean;
   accuracy?: number;
@@ -219,6 +226,23 @@ export function evidence(results: CheckedEntry[]) {
   for (const r of results) words[r.entryId] = (words[r.entryId] ?? true) && r.correct;
   return words;
 }
+export function passedQuiz(lesson?: StudyLesson) {
+  return !!lesson?.passed || (lesson?.coverage === 1 && (lesson.accuracy ?? 0) >= MASTERY_THRESHOLD);
+}
+export function unlockedCount(data: StudyData, keys: string[]) {
+  const firstPending = keys.findIndex(key => !passedQuiz(data.lessons[key]));
+  return firstPending === -1 ? keys.length : firstPending + 1;
+}
+// Apply the same gate to resume links, including links saved before courses were sequenced.
+export function canResume(data: StudyData, catalog: Catalog | undefined, id: string) {
+  const [course, chapter, unit] = id.split(':');
+  const order = catalog?.find(c => c.id === course)?.sequence;
+  if (!order) return true;
+  if (!chapter) return false;
+  const section = course === 'tango' && !chapter.includes('-') ? chapter + '-' + unit : chapter;
+  const index = order.indexOf(section);
+  return index >= 0 && index < unlockedCount(data, order.map(s => course + ':' + s));
+}
 export function recordLesson(
   id: string,
   results?: CheckedEntry[],
@@ -260,6 +284,8 @@ export function recordLesson(
       if (lesson.answers && lesson.answers !== previous?.answers) {
         const values = Object.values(lesson.answers);
         lesson.accuracy = values.filter(Boolean).length / values.length;
+        // Review may lower the new score but never revoke an earned unlock.
+        lesson.passed = passedQuiz(previous) || passedQuiz(lesson);
         lesson.assessedAt = now;
       }
     }

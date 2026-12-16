@@ -46,6 +46,40 @@ const item = {
   href: '/learn/onomatopoeia?lesson=part-1',
   correct: false,
 };
+test('even a single word visibly changes progress without rounding up to completion', () => {
+  const { api } = setup();
+  assert.equal(api.progressPercent(0, 0), '0%');
+  assert.equal(api.progressPercent(1, 120), '0,83%');
+  assert.equal(api.progressPercent(1, 1392), '0,07%');
+  assert.equal(api.progressPercent(879, 880), '99,88%');
+  assert.equal(api.progressPercent(880, 880), '100%');
+});
+test('each vocabulary path unlocks only after a complete 80% quiz and allows targeted corrections', () => {
+  for (const course of ['ono', 'mimikara', 'tango']) {
+    const { api } = setup();
+    const sequence = course === 'tango' ? ['1-1','1-2','1-3'] : ['1','2','3'];
+    const catalog = [{ id: course, sequence }];
+    const keys = sequence.map(k => course + ':' + k);
+    const open = () => api.unlockedCount(api.readStudy(), keys);
+    const results = Array.from({length: 5}, (_, i) => ({entryId: String(i), correct: i < 3}));
+    assert.equal(open(), 1);
+    api.recordLesson(keys[0]);
+    api.recordLesson(keys[0], results.slice(0, 3), 5);
+    assert.equal(open(), 1);
+    api.recordLesson(keys[0], results, 5);
+    assert.equal(open(), 1);
+    assert.equal(api.canResume(api.readStudy(), catalog, keys[1] + ':quiz'), false);
+    if (course === 'tango') assert.equal(api.canResume(api.readStudy(), catalog, 'tango:1:2:example'), false);
+    api.recordLesson(keys[0], [{entryId: '3', correct: true}], 5, true);
+    assert.equal(open(), 2);
+    assert.ok(api.canResume(api.readStudy(), catalog, keys[1] + ':flashcards'));
+    api.recordLesson(keys[0], results, 5);
+    assert.equal(open(), 2);
+    api.recordLesson(keys[1], results.map(r => ({...r, correct: true})), 5);
+    assert.equal(open(), 3);
+    assert.equal(api.unlockedCount(api.readStudy(), ['other:1','other:2']), 1);
+  }
+});
 test('new learner has no invented activity or mastery', () => {
   const { api } = setup();
   const d = api.readStudy();

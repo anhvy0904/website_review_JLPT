@@ -1,22 +1,16 @@
-import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import lessons from '@/public/data/learning/mimikara-n3.json';
-import MimikaraPractice from '@/components/MimikaraPractice';
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return lessons.map(l => ({ lessonId: String(l.id) }));
-}
-type Props = { params: { lessonId: string } };
-export function generateMetadata({ params }: Props) {
-  return { title: 'Mimikara N3 · Bài ' + params.lessonId + ' | Học cùng VuyAnh' };
-}
-export default function LessonPage({ params }: Props) {
-  const lesson = lessons.find(l => String(l.id) === params.lessonId);
-  if (!lesson) notFound();
-  return (
-    <Suspense fallback={<p role="status">Đang mở bài…</p>}>
-      <MimikaraPractice lesson={lesson} hasNext={lesson.id < lessons.length} />
-    </Suspense>
-  );
+// Preserve old bookmarks, resumable sessions and review links.
+export default function OldMimikaraLink({ params, searchParams }: {
+  params: { lessonId: string }; searchParams: Record<string, string | string[] | undefined>;
+}) {
+  if (!lessons.some(l => String(l.id) === params.lessonId)) notFound();
+  const q = new URLSearchParams({ lesson: params.lessonId });
+  if (typeof searchParams.mode === 'string') q.set('mode', searchParams.mode);
+  if (typeof searchParams.target === 'string') {
+    q.set('review', '1');
+    q.set('target', searchParams.target);
+  }
+  redirect('/learn/mimikara?' + q);
 }

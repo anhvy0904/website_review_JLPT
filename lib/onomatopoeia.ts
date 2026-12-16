@@ -64,9 +64,16 @@ export function makeActivities(book: OnomatopoeiaBook, selected: StudyEntry[], m
   if (mode === 'quiz') return selected.flatMap((entry, index) => {
     const provided = book.quizzes.filter(item => item.entryId === entry.id);
     if (provided.length) return provided.map(q => ({ id: q.id, entryId: q.entryId, prompt: q.question, options: q.options, answers: [q.options[q.answerIndex]], explanation: q.explanation }));
-    const distractors = Array.from(new Set(selected.filter(item => item.meaning !== entry.meaning).map(item => item.meaning))).slice(0, 3);
+    const unique = new Map<string, string>();
+    for (const item of [...selected.slice(index + 1), ...selected.slice(0, index), ...book.entries.slice(0, 10)]) {
+      const norm = normalizeAnswer(item.meaning);
+      if (norm !== normalizeAnswer(entry.meaning)) unique.set(norm, item.meaning);
+      if (unique.size === 3) break;
+    }
+    const distractors = Array.from(unique.values());
     if (!distractors.length) return [];
-    const options = [...distractors]; options.splice(index % (options.length + 1), 0, entry.meaning);
+    const options = [...distractors];
+    options.splice(Math.floor(Math.random() * (options.length + 1)), 0, entry.meaning);
     return [{ id: `quiz-${entry.id}`, entryId: entry.id, prompt: `「${entry.word}」 có nghĩa là gì?`, options, answers: [entry.meaning], explanation: entry.explanation }];
   });
   if (mode === 'dictation') return selected.flatMap(entry => {

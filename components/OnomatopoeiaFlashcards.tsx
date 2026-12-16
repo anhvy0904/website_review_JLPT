@@ -1,16 +1,19 @@
 'use client';
+import { progressPercent } from '@/lib/study';
 import { useState } from 'react';
 import { useSessionSnapshot, useStudySession } from './useStudy';
 import { recordLesson, recordStudyItem } from '@/lib/study';
 import { RotateCcw } from 'lucide-react';
 import type { StudyEntry } from '@/lib/onomatopoeia';
 
+import { vocabulary, type Course } from '@/lib/vocabulary';
 import StudyBreak from './StudyBreak';
 
 export default function OnomatopoeiaFlashcards({
   entries,
   lessonId,
   lessonTitle,
+  course,
   reviewMode,
   href,
   target,
@@ -19,11 +22,13 @@ export default function OnomatopoeiaFlashcards({
   entries: StudyEntry[];
   lessonId: string;
   lessonTitle: string;
+  course: Course;
   reviewMode: boolean;
   href: string;
   target: string;
   endControls: React.ReactNode;
 }) {
+  const { prefix, title: topic, path } = vocabulary[course];
   const sessionId =
     lessonId + ':' + 'flashcards' + (reviewMode ? (target ? ':' + target : '') + ':review' : '');
   const [paused, setPaused] = useState(false);
@@ -65,7 +70,7 @@ export default function OnomatopoeiaFlashcards({
   const touch = useStudySession(
     {
       id: sessionId,
-      topic: 'Tượng hình – tượng thanh',
+      topic,
       title: lessonTitle,
       mode: 'flashcards',
       href,
@@ -79,13 +84,13 @@ export default function OnomatopoeiaFlashcards({
     if (!flipped) return;
     touch();
     recordStudyItem({
-      id: 'ono:' + card.id,
-      topic: 'Tượng hình – tượng thanh',
+      id: prefix + card.id,
+      topic,
       lessonId,
       label: card.word,
       href:
-        '/learn/onomatopoeia?lesson=' +
-        encodeURIComponent(lessonId.replace('ono:', '')) +
+        path + '?lesson=' +
+        encodeURIComponent(lessonId.slice(course.length + 1)) +
         '&mode=flashcards&review=1&target=' +
         encodeURIComponent(card.id),
       correct: remembered,
@@ -124,7 +129,7 @@ export default function OnomatopoeiaFlashcards({
   if (finished)
     return (
       <section className="rounded-3xl bg-white border p-8 text-center space-y-4">
-        <h2 className="text-2xl font-bold text-emerald-900">Đã ôn hết flashcard!</h2>
+        <h2 className="text-2xl font-bold text-emerald-900">Đã ôn hết flashcard · 100%</h2>
         <p>
           Bạn đã nhớ {queue.length - review.length}/{queue.length} thẻ trong lượt này.
         </p>
@@ -151,7 +156,7 @@ export default function OnomatopoeiaFlashcards({
     <section className="rounded-3xl border bg-white p-3 sm:p-6 space-y-3">
       <div className="flex justify-between text-sm text-slate-600">
         <span>
-          Thẻ {index + 1} / {queue.length}
+          Thẻ {index + 1} / {queue.length} · {progressPercent(index, queue.length)}
         </span>
         <button onClick={() => restart(entries)} className="flex items-center gap-2">
           <RotateCcw className="h-4 w-4" />

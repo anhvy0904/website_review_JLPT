@@ -1,4 +1,5 @@
 'use client';
+import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -14,7 +15,7 @@ import {
 import { getLearningProgress } from '@/lib/learningStorage';
 import { Frog } from './Frog';
 import type { Catalog } from '@/lib/learningCatalog';
-import { courseSections, matchesLevel, resumable, studyLevel, type StudyData } from '@/lib/study';
+import { canResume, courseSections, matchesLevel, resumable, studyLevel, type StudyData } from '@/lib/study';
 import { useStudyData } from './useStudy';
 import { StudyLevelPicker } from './StudyLevelPicker';
 import { PondHeader } from './PondGreeting';
@@ -53,7 +54,8 @@ export function LearningCards({
       counts.tango = new Set(
         Object.keys(tango)
           .filter((k) => tango[k]?.attempts)
-          .map((k) => k.replace(/:(word|example)$/, '')),
+          .map((k) => k.replace(/:(word|example)$/, ''))
+          .concat(Object.keys(data.items).filter(k => k.startsWith('tango:word:')).map(k => k.slice('tango:word:'.length))),
       ).size;
     } catch {
       /* Storage may be unavailable. */
@@ -70,7 +72,7 @@ export function LearningCards({
     ).size;
     setHistory(counts);
   }, [catalog, data]);
-  const sessions = resumable(data, 0, []);
+  const sessions = resumable(data, 0, []).filter(s => canResume(data, catalog, s.id));
   const level = studyLevel(data);
   const { vocabulary, discovery } = courseSections(catalog, level);
   function cards(courses: Catalog) {
@@ -100,6 +102,7 @@ export function LearningCards({
                 <p className="text-sm text-slate-600">{c.description}</p>
                 <p className="text-sm text-emerald-800">
                   {count.toLocaleString('vi-VN')}/{c.total.toLocaleString('vi-VN')} {c.unit} {c.action}
+                  {' · '}{progressPercent(count, c.total)}
                 </p>
                 {count > 0 && (
                   <progress
@@ -147,7 +150,7 @@ export function LearningHub({ catalog }: { catalog: Catalog }) {
   const { data, ready } = useStudyData();
   if (!ready) return <p role="status" className="p-4">Đang đọc tiến độ…</p>;
   const level = studyLevel(data);
-  const active = resumable(data, 0, []).find((s) => matchesLevel(s.id, level));
+  const active = resumable(data, 0, []).find((s) => matchesLevel(s.id, level) && canResume(data, catalog, s.id));
   return (
     <div className="study-page space-y-6">
       <PondHeader title="Học bài" pose="read" level={level}>

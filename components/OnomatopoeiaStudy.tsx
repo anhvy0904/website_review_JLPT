@@ -1,4 +1,5 @@
 'use client';
+import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -14,20 +15,26 @@ import {
   Headphones,
   ListChecks,
   PenLine,
+  LockKeyhole,
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
+import { vocabulary, type Course, type VocabBook } from '@/lib/vocabulary';
+const TangoPractice = dynamic(() => import('./TangoPractice'));
+
 import OnomatopoeiaList from './OnomatopoeiaList';
 import OnomatopoeiaPractice from './OnomatopoeiaPractice';
 import OnomatopoeiaFlashcards from './OnomatopoeiaFlashcards';
 import { useStudyData } from './useStudy';
 import {
   lessonStatus,
+  passedQuiz,
+  unlockedCount,
   recordLesson,
   needsReview,
-  MASTERY_THRESHOLD,
   resumable,
   readStudy,
 } from '@/lib/study';
-import { makeActivities, type OnomatopoeiaBook } from '@/lib/onomatopoeia';
+import { makeActivities } from '@/lib/onomatopoeia';
 
 const modes = [
   { id: 'list', label: 'Danh sách', icon: BookOpen },
@@ -46,15 +53,16 @@ const normalize = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd');
-const chapters = [
+const defaultChapters = [
   'Cảm xúc và thể trạng',
   'Hành động và thái độ',
   'Âm thanh và trạng thái',
   'Kiến thức bổ sung',
 ];
-const base = '/learn/onomatopoeia';
+
 type Route = {
   section: string;
+  listen?: boolean;
   mode: Mode | null;
   guided: boolean;
   review: boolean;
@@ -63,7 +71,9 @@ type Route = {
 };
 const initial: Route = { section: '', mode: null, guided: false, review: false, target: '', reviewIds: [] };
 
-export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) {
+export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: VocabBook; course?: Course }) {
+  const { title: topic, path: base, prefix } = vocabulary[course];
+  const chapters = data.chapters ?? defaultChapters;
   const study = useStudyData();
   const [route, setRoute] = useState(initial);
   const [legacy, setLegacy] = useState<string[]>([]);
@@ -76,22 +86,23 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
         const entries = data.entries.filter((e) => e.sectionId === s.id);
         return {
           id: s.id,
-          key: 'ono:' + s.id,
+          key: course + ':' + s.id,
           number: i + 1,
-          chapter,
+          chapter: s.chapterIndex ?? chapter,
           entries,
           title: (vi?.replace(/^[^ (]+ \(([^)]+)\)$/, '$1') || ja.split(' · ').pop() || s.title).replace(
             / \(tr\.\d+\)$/,
             '',
           ),
-          ja: vi ? ja.replace(/^[IVX]+(?:\.\d+)? · /, '') : ja.split(' · ')[0],
+          ja: s.subtitle ?? (vi ? ja.replace(/^[IVX]+(?:\.\d+)? · /, '') : ja.split(' · ')[0]),
         };
       }),
-    [data],
+    [data, course],
   );
   function parseRoute() {
     const q = new URLSearchParams(window.location.search);
-    const section = q.get('lesson') || '';
+    const listen = course === 'tango' && q.has('chapter');
+    const section = listen ? q.get('chapter') + '-' + q.get('unit') : q.get('lesson') || '';
     const lesson = lessons.find((s) => s.id === section) || (section === 'part-1' ? lessons[0] : null);
     if (!lesson) return initial;
     const mode = modes.find((m) => m.id === q.get('mode'))?.id || null;
@@ -102,17 +113,17 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
     const reviewIds = review
       ? lesson.entries
           .filter((e) => {
-            const item = saved.items['ono:' + e.id];
+            const item = saved.items[prefix + e.id];
             return target ? e.id === target : fixed ? fixed.includes(e.id) : item && needsReview(item);
           })
           .map((e) => e.id)
       : [];
-    return { section: lesson.id, mode, guided: q.get('guided') === '1', review, target, reviewIds };
+    return { section: lesson.id, listen, mode, guided: q.get('guided') === '1', review, target, reviewIds };
   }
   useEffect(() => {
     try {
       const old = JSON.parse(learnerStorage.getItem('jlptn3:v1:onomatopoeia-completed-lessons') || '[]');
-      if (Array.isArray(old)) setLegacy(old);
+      if (course === 'ono' && Array.isArray(old)) setLegacy(old);
     } catch {}
     const load = () => setRoute(parseRoute());
     load();
@@ -130,16 +141,16 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
     setRoute(parseRoute());
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  const current = lessons.find((s) => s.id === route.section);
+  const openCount = unlockedCount(study.data, lessons.map(l => l.key));
+  const unlocked = lessons.slice(0, openCount);
+  const current = unlocked.find(l => l.id === route.section);
+  const passed = (l: (typeof lessons)[number]) => passedQuiz(study.data.lessons[l.key]);
+  const completed = unlocked.filter(passed).length;
+  const percent = progressPercent(completed, lessons.length);
   const statusOf = (s: (typeof lessons)[number]) => lessonStatus(study.data, s.key, legacy.includes(s.id));
-  const sessions = resumable(study.data, 0, []).filter((s) => s.id.startsWith('ono:'));
-  const active = lessons.find((l) => sessions[0]?.id.startsWith(l.key + ':'));
-  const suggested =
-    active ||
-    lessons.find((l) => statusOf(l) === 'Cần ôn') ||
-    lessons.find((l) => statusOf(l) === 'Chưa học' || statusOf(l) === 'Đang học') ||
-    lessons.find((l) => statusOf(l) !== 'Đã nắm') ||
-    lessons[0];
+  const sessions = resumable(study.data, 0, []).filter(s => unlocked.some(l => s.id.startsWith(l.key + ':')));
+  const active = unlocked.find(l => sessions[0]?.id.startsWith(l.key + ':'));
+  const suggested = active || unlocked.find(l => !passed(l)) || unlocked[0];
   const activities = useMemo(() => {
     const entries = current?.entries || [];
     return {
@@ -161,12 +172,17 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
           <ArrowLeft /> Học bài
         </Link>
         <header>
-          <h1>Tượng hình – tượng thanh</h1>
+          <h1>{topic}</h1>
           <p className="mt-1 text-slate-600">
             {lessons.length} bài · {data.entries.length} từ ·{' '}
-            {lessons.filter((l) => statusOf(l) === 'Đã nắm').length} bài đã nắm
+            {completed}/{lessons.length} bài đã đạt · {percent}
           </p>
+          <progress aria-label="Tiến độ khóa học" value={completed} max={lessons.length} className="w-full" />
+          <p className="text-sm">Làm hết trắc nghiệm và đạt ít nhất 80% số từ để mở bài tiếp theo. Bạn có thể ôn lại từ sai.</p>
         </header>
+        {route.section && <p role="status" className="rounded-xl bg-amber-50 p-3 text-amber-900">
+          Bài này đang khóa. Hãy hoàn thành bài {openCount} trước.
+        </p>}
         <section className="study-banner flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="eyebrow">{active ? 'Đang học' : 'Bài gợi ý'}</p>
@@ -217,8 +233,8 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
                 <summary>
                   <span>
                     <small className="eyebrow">
-                      {idx === 3 ? 'Mở rộng' : 'Chương ' + (idx + 1)} ·{' '}
-                      {group.filter((l) => statusOf(l) === 'Đã nắm').length}/{group.length} bài đã nắm
+                      {course === 'ono' && idx === 3 ? 'Mở rộng' : 'Chương ' + (idx + 1)} ·{' '}
+                      {group.filter(l => l.number <= openCount && passed(l)).length}/{group.length} bài đã nắm
                     </small>
                     {name}
                   </span>
@@ -226,13 +242,14 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
                 </summary>
                 <ol>
                   {rows.map((l) => {
+                    const locked = l.number > openCount;
                     const state = statusOf(l);
-                    const count = Object.values(study.data.items).filter((i) => i.lessonId === l.key).length;
+                    const count = l.entries.filter(e => study.data.items[prefix + e.id]).length;
                     return (
                       <li key={l.id}>
-                        <button className="lesson-row" onClick={() => go(l.id)}>
+                        <button className="lesson-row disabled:opacity-60 disabled:cursor-not-allowed" disabled={locked} onClick={() => go(l.id)}>
                           <span className="lesson-number">
-                            {state === 'Đã nắm' ? <CheckCircle2 /> : String(l.number).padStart(2, '0')}
+                            {locked ? <LockKeyhole size={17} /> : passed(l) ? <CheckCircle2 /> : String(l.number).padStart(2, '0')}
                           </span>
                           <span className="min-w-0">
                             <strong>{l.title}</strong>
@@ -240,12 +257,12 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
                               {l.ja}
                             </small>
                             <small className="block text-slate-600 mt-1">
-                              {count ? count + '/' : ''}
-                              {l.entries.length} từ ·{' '}
-                              <span className={state === 'Cần ôn' ? 'text-amber-800' : ''}>{state}</span>
+                              {locked ? 'Khóa · Hoàn thành bài ' + (l.number - 1) : (
+                                <>{count}/{l.entries.length} từ đã luyện · {progressPercent(count, l.entries.length)} · {state}</>
+                              )}
                             </small>
                           </span>
-                          <ChevronRight size={17} />
+                          {!locked && <ChevronRight size={17} />}
                         </button>
                       </li>
                     );
@@ -258,19 +275,16 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
             Không tìm thấy bài phù hợp. Hãy thử từ khóa khác.
           </p>
         </div>
-        <p className="text-sm text-slate-600">
-          Đã nắm khi kiểm tra đủ bài và đạt ít nhất {MASTERY_THRESHOLD * 100}% số từ. Bạn có thể vào bất kỳ
-          bài nào.
-        </p>
-        <footer className="border-t pt-4 text-sm text-slate-500">
+        {course === 'ono' && <footer className="border-t pt-4 text-sm text-slate-500">
           {data.sourceUrl ? <a href={data.sourceUrl}>{data.sourceName}</a> : data.sourceName} ·{' '}
           <a href="/data/learning/onomatopoeia/book-template.json" download className="underline">
             Tải mẫu dữ liệu sách
           </a>
-        </footer>
+        </footer>}
       </div>
     );
 
+  if (route.listen && course === 'tango') return <TangoPractice section={current.id} />;
   const { section, guided, review, target, reviewIds } = route;
   const available = modes.filter((m) =>
     m.id === 'list' || m.id === 'flashcards' ? current.entries.length > 0 : activities[m.id].length > 0,
@@ -279,10 +293,13 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
   const canTest = activities.quiz.length > 0;
   const entries = review ? current.entries.filter((e) => reviewIds.includes(e.id)) : current.entries;
   const due = current.entries.filter((e) => {
-    const item = study.data.items['ono:' + e.id];
+    const item = study.data.items[prefix + e.id];
     return item && needsReview(item);
   });
-  const next = lessons[current.number];
+  const next = unlocked[current.number];
+  const practiced = current.entries.filter(e => study.data.items[prefix + e.id]).length;
+  const score = study.data.lessons[current.key]?.accuracy;
+  const [chapterId, unitId] = current.id.split('-');
   const resume = sessions.find((s) => s.id.startsWith(current.key + ':'));
   const lessonTitle = 'Bài ' + current.number + ' · ' + current.title;
   const assessment = study.data.lessons[current.key];
@@ -304,7 +321,7 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
       : review
         ? '&ids=' + encodeURIComponent(reviewIds.join(','))
         : '');
-  const finish = () => (next ? go(next.id) : go());
+  const finish = () => next ? go(next.id) : !passed(current!) && mode !== 'quiz' ? go(section, 'quiz') : go();
   function advance(skip = false) {
     if (mode === 'list') {
       if (!skip) recordLesson(current!.key, undefined, undefined, false, lessonTitle);
@@ -319,18 +336,18 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
         ? 'Kiểm tra kiến thức'
         : next
           ? 'Bài tiếp theo'
-          : 'Về lộ trình';
+          : !passed(current) && mode !== 'quiz' ? 'Làm trắc nghiệm' : 'Về lộ trình';
   const endControls = (
     <div className="flex justify-center flex-wrap gap-2">
       <button
         className={guided && !due.length ? 'study-primary' : 'study-back'}
         onClick={() => (guided ? advance() : finish())}
       >
-        {guided ? nextLabel : next ? 'Bài tiếp theo' : 'Về lộ trình'} <ArrowRight />
+        {guided ? nextLabel : next ? 'Bài tiếp theo' : !passed(current) && mode !== 'quiz' ? 'Làm trắc nghiệm' : 'Về lộ trình'} <ArrowRight />
       </button>
     </div>
   );
-  const props = { lessonId: current.key, lessonTitle, reviewMode: review, href, target, endControls };
+  const props = { course, lessonId: current.key, lessonTitle, reviewMode: review, href, target, endControls };
   return (
     <div className="study-page lesson-page space-y-4">
       <div className="flex justify-between items-center gap-2 text-sm">
@@ -347,13 +364,19 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
         <p lang="ja" className="mt-1 text-slate-600 font-japanese">
           {current.ja}
         </p>
+        <div className="flex items-center flex-wrap gap-x-4 text-sm font-bold text-emerald-800">
+          <span>Đã luyện {practiced}/{current.entries.length} từ · {progressPercent(practiced, current.entries.length)}</span>
+          <span>Trắc nghiệm · {score === undefined ? 'Chưa hoàn thành' : progressPercent(score, 1)}</span>
+          {passed(current) && <span>{next ? 'Đã mở bài ' + next.number : 'Đã hoàn thành khóa học'}</span>}
+        </div>
+        <progress aria-label="Số từ đã luyện" className="w-full" value={practiced} max={current.entries.length} />
       </header>
       {!mode ? (
         <>
           <section className="study-banner space-y-3">
             <p className="text-slate-700">
               {canTest
-                ? 'Làm quen với từ, ôn thẻ rồi kiểm tra trong ngữ cảnh.'
+                ? 'Làm quen với từ, ôn thẻ rồi làm hết trắc nghiệm. Đạt ít nhất 80% số từ để mở bài tiếp theo.'
                 : 'Xem nghĩa, lật thẻ và nghe chép từ trong bài bổ sung này.'}
             </p>
             {current.entries.length > 10 && (
@@ -391,6 +414,9 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
               </button>
             ))}
           </div>
+          {course === 'tango' && <a className="study-secondary" href={base + '?chapter=' + chapterId + '&unit=' + unitId + '&mode=word'}>
+            <Headphones size={18} /> Nghe và gõ từ hoặc câu ví dụ
+          </a>}
           {due.length > 0 && (
             <button className="study-secondary" onClick={() => go(section, 'flashcards', false, true)}>
               Ôn {due.length} từ cần củng cố
@@ -422,7 +448,7 @@ export default function OnomatopoeiaStudy({ data }: { data: OnomatopoeiaBook }) 
                       ? '2 · Ghi nhớ'
                       : '3 · Kiểm tra'}
               </strong>
-              <button onClick={() => advance(true)}>Bỏ qua</button>
+              {mode !== 'quiz' && <button onClick={() => advance(true)}>Bỏ qua</button>}
               <button onClick={() => go(section, mode)}>Học tự do</button>
             </div>
           )}
