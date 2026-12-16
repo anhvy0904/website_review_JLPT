@@ -53,17 +53,24 @@ export type StudyData = {
 export function studyLevel(data: StudyData): StudyLevel {
   return data.level === 'N2' || data.level === 'N1' ? data.level : 'N3';
 }
+const n3Courses = new Set(['tango', 'mimikara', 'exam']);
 export function matchesLevel(id: string, level: StudyLevel) {
-  return level === 'N3' || (id !== 'tango' && !id.startsWith('tango:'));
+  return level === 'N3' || !n3Courses.has(id.split(':')[0]);
+}
+export function courseSections(catalog: Catalog, level: StudyLevel) {
+  return {
+    vocabulary: catalog.filter(c => c.id !== 'exam' && n3Courses.has(c.id) && matchesLevel(c.id, level)),
+    discovery: catalog.filter(c => !n3Courses.has(c.id)),
+  };
 }
 export function studySuggestion(data: StudyData, catalog?: Catalog) {
-  const id = { N3: 'tango', N2: 'keigo', N1: 'translation' }[studyLevel(data)];
-  const course = catalog?.find(c => c.id === id);
-  const lesson = course?.suggestions?.find(s =>
-    !data.lessons[s.lesson]?.exposed && !data.sessions[s.lesson + ':vi-ja']?.finished,
-  );
+  const { vocabulary, discovery } = courseSections(catalog ?? [], studyLevel(data));
+  const nextLesson = (c: Catalog[number]) => c.suggestions?.find(s =>
+    !data.lessons[s.lesson]?.exposed && !data.sessions[s.lesson + ':vi-ja']?.finished);
+  const course = vocabulary[0] ?? discovery.find(nextLesson) ?? discovery[0];
+  const lesson = course && nextLesson(course);
   return {
-    id,
+    id: course?.id,
     title: lesson?.title ?? course?.title ?? 'Khám phá bài học',
     description: lesson?.description ?? course?.description ?? 'Chọn một chủ đề để luyện hôm nay.',
     href: lesson?.href ?? course?.href ?? '/learn',

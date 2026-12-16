@@ -290,7 +290,7 @@ export default function StudyOverview({
       </div>
       <p className="eyebrow flex gap-2 items-center">
         <BookmarkCheck size={17} />
-        {active ? 'Học tiếp · ' + active.topic : 'Gợi ý cho bạn · ' + level}
+        {active ? 'Học tiếp · ' + active.topic : level === 'N3' ? 'Gợi ý cho bạn · N3' : 'Gợi ý từ Khám phá'}
       </p>
       {active ? (
         <>

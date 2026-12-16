@@ -106,6 +106,7 @@ export default function PondGreeting({ data }: { data: StudyData }) {
         <h1>Chào {nickname || 'bạn'}!</h1>
         <p className="pond-goal">{message}</p>
         <StudyLevelPicker level={level} />
+        {level !== 'N3' && <p className="text-sm mt-2 font-bold">{level} chưa có bài riêng.</p>}
       </div>
       <PondFriend defaultPose={achieved ? 'cheer' : 'wave'} level={level} greeting={greeting} />
       <button type="button" className="pond-edit" onClick={customize} title="Tùy chỉnh bạn đồng hành"
