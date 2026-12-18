@@ -19,18 +19,34 @@ const root = 'public/data/';
 const read = name => JSON.parse(fs.readFileSync(root + name + '.json', 'utf8'));
 const [notes, soundNotes] = fs.readFileSync('docs/flashcard-examples.md', 'utf8').split('## Âm thanh và sắc thái');
 
+// An unmarked word can have different readings even in two examples of the
+// same card. Keep the reading on that occurrence, separate from the display.
+const annotation = /([一-龯々]+|[はへ])《([ぁ-ゖー]+)》/gu;
+const display = text => text.replace(annotation, '$1');
+function pronounce(text) {
+  const kana = text.replace(annotation, (_, written, reading) => {
+    if ((written === 'は' && reading !== 'わ') || (written === 'へ' && reading !== 'え')) {
+      throw Error('Invalid particle reading: ' + text);
+    }
+    return reading;
+  });
+  if (!/^[ぁ-ゖァ-ヺー、。？！「」・\s]*$/u.test(kana)) throw Error('Check pronunciation: ' + text);
+  return kana;
+}
+
 function examples(block) {
   return block.split(/\r?\n/).filter(line => line.startsWith('- ')).map(line => {
     const [marked, vi, gloss, extra] = line.slice(2).split(' — ');
-    const match = marked.match(/^[^*【】]*【([^【】]+)】[^*【】]*$/);
-    const phrase = match?.[1] ?? '';
+    const match = marked.match(/^([^*【】]*)【([^【】]+)】([^*【】]*)$/);
+    const [, before, phrase = '', after] = match ?? [];
     const keys = Array.from(phrase.matchAll(/\*([^*]+)\*/g), m => m[1]);
     if (!keys.length || phrase.replace(/\*[^*]+\*/g, '').includes('*') ||
         !vi?.trim() || !gloss?.trim() || extra !== undefined || /[一-龯ぁ-ヿ]/.test(gloss)) {
       throw Error('Check bilingual phrase: ' + line);
     }
-    const ja = marked.replace(/[*【】]/g, '');
-    return { keys, markedPhrase: phrase, offset: marked.indexOf('【'), example: { ja, vi }, phrase: { text: phrase.replaceAll('*', ''), vi: gloss } };
+    const text = display(phrase.replaceAll('*', ''));
+    const ja = display(before) + text + display(after);
+    return { keys, before, after, markedPhrase: phrase, example: { ja, vi }, phrase: { text, vi: gloss } };
   });
 }
 
@@ -126,7 +142,10 @@ if (missing.size) throw Error('Missing bilingual contexts: ' + [...missing].join
 // These boundaries change voicing or leave a single kanji ambiguous. Resolve
 // the whole marked expression before applying the individual card readings.
 const compounds = new Map(Object.entries({
-  '母の*側*': '母のそば', '反対*側*': 'はんたいがわ', '夜が*明ける*': 'よがあける',
+  // Particles inside a marked entry are part of the lookup key.
+  '*国へ行けば*': 'くにえいけば', '*今はやらない*': 'いまわやらない',
+  '*実は*': 'じつわ', '*または*': 'またわ',
+  '母の*側*': 'ははのそば', '反対*側*': 'はんたいがわ', '夜が*明ける*': 'よがあける',
   '*睡眠**不足*': 'すいみんぶそく', '紙*飛行機*': 'かみひこうき',
   '*笑い*声': 'わらいごえ', '*貸し*借り': 'かしかり', '御*朱印*': 'ごしゅいん',
   '弦*楽器*': 'げんがっき', '一*部分*': 'いちぶぶん', '三*等分*': 'さんとうぶん',
@@ -149,10 +168,10 @@ for (const row of [...lessons, ...sounds]) {
     if (!kana && /[一-龯0-9]/.test(key)) throw Error('Missing reading: ' + key);
     return kana && kana !== hiragana(key) ? kana : key;
   });
-  if (speech === row.phrase.text) continue;
-  row.phrase.speech = speech;
-  const { ja } = row.example;
-  row.example.speech = ja.slice(0, row.offset) + speech + ja.slice(row.offset + row.phrase.text.length);
+  const phrase = pronounce(speech);
+  const sentence = pronounce(row.before) + phrase + pronounce(row.after);
+  if (phrase !== row.phrase.text) row.phrase.speech = phrase;
+  if (sentence !== row.example.ja) row.example.speech = sentence;
 }
 for (const marked of compounds.keys()) if (!used.has(marked)) throw Error('Unused reading: ' + marked);
 fs.writeFileSync(root + 'flashcard-context.json', JSON.stringify(result));
