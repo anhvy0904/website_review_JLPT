@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, Repeat, RotateCcw, Settings2, X } from 'lucide-react';
 import { learnerStorage } from '@/lib/learnerStorage';
-import { advanceFrame, faceDurations, playbackOptions, playFace, speakJapanese, speechLines, startFrame, type Frame, type PlaybackOptions } from '@/lib/cardPlayback';
+import { advanceFrame, faceDurations, playbackOptions, playCounts, playFace, speakJapanese, speechLines, speechRates, startFrame, type Frame, type PlaybackOptions, type SpeechLine } from '@/lib/cardPlayback';
 import { spokenReading } from '@/lib/vocabulary';
 import { StudyCard, useCardContents } from './FlashcardTools';
 import { useCardAudio } from './useCardAudio';
 
+const rateLabel = (n: number) => String(n).replace('.', ',') + '×';
 type Slide = Pick<ComponentProps<typeof StudyCard>, 'card' | 'example' | 'sense'>;
 const preference = 'jlptn3:v2:card-playback';
 
@@ -44,7 +45,7 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
   });
   const [editing, setEditing] = useState(false);
   const [frame, setFrame] = useState(startFrame);
-  const [speaking, setSpeaking] = useState('');
+  const [speaking, setSpeaking] = useState<SpeechLine | null>(null);
   const [notice, setNotice] = useState('');
   const { index, back, status } = frame;
   const playing = status === 'playing' && !editing;
@@ -68,7 +69,7 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
   function change(next: Frame) {
     running.current?.abort();
     stop();
-    setSpeaking('');
+    setSpeaking(null);
     setNotice('');
     setFrame(next);
   }
@@ -80,6 +81,7 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
     const pause = () => {
       if (!document.hidden) return;
       running.current?.abort();
+      setSpeaking(null);
       setFrame(f => f.status === 'playing' ? { ...f, status: 'paused' } : f);
     };
     document.addEventListener('visibilitychange', pause);
@@ -88,10 +90,10 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
 
   // Loading the back during the front must not reset the timer or repeat the word.
   const loading = back && contents.loading;
-  const missing = back && contents.error && (options.phrases || options.example);
+  const missing = back && contents.error && (options.phrases > 0 || options.example > 0);
   const phrases = back ? contents.phrases : undefined;
-  const sentence = back ? contents.example?.ja : undefined;
-  const { word, phrases: readPhrases, example: readExample } = options;
+  const sentence = back ? contents.example : undefined;
+  const { speed, word, phrases: readPhrases, example: readExample } = options;
   useEffect(() => {
     if (!playing || loading) return;
     if (missing) {
@@ -102,21 +104,21 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
     running.current = controller;
     const { signal } = controller;
     const lines = speechLines({ word, phrases: readPhrases, example: readExample }, back, reading,
-      { phrases, example: sentence ? { ja: sentence } : undefined });
+      { phrases, example: sentence });
     void playFace(seconds, lines, signal, async line => {
-      setSpeaking(line.key);
-      await speakJapanese(line.text, signal);
-      if (!signal.aborted) setSpeaking('');
+      setSpeaking(line);
+      await speakJapanese(line.text, signal, speed);
+      if (!signal.aborted) setSpeaking(null);
     }).then(() => {
       if (!signal.aborted) setFrame(f => advanceFrame(f, deck.length, repeat.current));
     }).catch(err => {
       if (signal.aborted) return;
-      setSpeaking('');
+      setSpeaking(null);
       setNotice(err.message || 'Chưa phát được giọng Nhật.');
       setFrame(f => ({ ...f, status: 'paused' }));
     });
     return () => { controller.abort(); };
-  }, [back, index, playing, seconds, loading, missing, deck.length, reading, word, readPhrases, readExample, phrases, sentence]);
+  }, [back, index, playing, seconds, loading, missing, deck.length, reading, speed, word, readPhrases, readExample, phrases, sentence]);
 
   useEffect(() => { viewport.current?.scrollTo(0, 0); }, [index, back]);
   useEffect(() => {
@@ -148,28 +150,28 @@ function Player({ deck, showHanViet, close }: { deck: Slide[]; showHanViet: bool
       <button type="button" className="player-option" onClick={() => {
         running.current?.abort();
         stop();
-        setSpeaking('');
+        setSpeaking(null);
         setEditing(true);
       }}>
         <Settings2 size={17}/> Cài đặt
       </button>
-      <span className="ml-auto text-xs text-emerald-900">{back ? 'Mặt sau' : 'Mặt trước'} · {seconds} giây</span>
+      <span className="ml-auto text-xs text-emerald-900">{speaking ? `Lượt ${speaking.pass}/${speaking.total} · ${rateLabel(speed)}` : `${back ? 'Mặt sau' : 'Mặt trước'} · ${seconds} giây`}</span>
     </div>
     <div className="player-time" aria-hidden="true">
       {playing && !loading && <span key={index + '-' + back + '-' + seconds} style={{ animationDuration: seconds + 's' }} />}
     </div>
     <div className="player-stage" ref={viewport}>
-      <StudyCard {...slide} flipped={back} showHanViet={showHanViet} contents={contents} speaking={speaking}
+      <StudyCard {...slide} flipped={back} showHanViet={showHanViet} contents={contents} speaking={speaking?.key}
         flip={() => change({ index, back: !back, status: 'paused' })}
         speak={() => {
           change({ ...frame, status: 'paused' });
-          speak(reading);
+          speak(reading, speed);
         }} />
     </div>
     {(notice || error) && <div className="px-4 pb-2 text-center text-sm text-amber-900" role="alert">
       {notice || error} Thử lại hoặc{' '}
       <button type="button" className="font-bold underline" onClick={() => {
-        configure({ ...options, word: false, phrases: false, example: false });
+        configure({ ...options, word: 0, phrases: 0, example: 0 });
         change({ ...frame, status: 'playing' });
       }}>tiếp tục không âm thanh</button>.
     </div>}
@@ -210,14 +212,22 @@ function Settings({ options, save, cancel }: {
     </fieldset>
     <fieldset>
       <legend>Phát âm tiếng Nhật</legend>
-      {([['word', 'Từ vựng'], ['phrases', 'Cụm từ'], ['example', 'Câu ví dụ']] as const).map(([key, label]) =>
-        <label key={key} className="flex min-h-11 cursor-pointer items-center gap-3">
-          <input type="checkbox" checked={draft[key]} className="h-5 w-5 accent-emerald-800"
-            onChange={e => setDraft({ ...draft, [key]: e.target.checked })} />
-          {label}
-          <small className="ml-auto text-slate-600">{key === 'word' ? 'Mặt trước' : 'Mặt sau'}</small>
+      <label className="player-track">
+        Tốc độ đọc
+        <select className="study-select" value={draft.speed}
+          onChange={e => setDraft({ ...draft, speed: Number(e.target.value) })}>
+          {speechRates.map(rate => <option key={rate} value={rate}>{rateLabel(rate)}</option>)}
+        </select>
+      </label>
+      {([['word', 'Từ vựng'], ['phrases', 'Mỗi cụm từ'], ['example', 'Câu ví dụ']] as const).map(([key, label]) =>
+        <label key={key} className="player-track">
+          <span>{label}<small className="block font-normal text-slate-600">{key === 'word' ? 'Mặt trước' : 'Mặt sau'}</small></span>
+          <select className="study-select" value={draft[key]}
+            onChange={e => setDraft({ ...draft, [key]: Number(e.target.value) })}>
+            {playCounts.map(n => <option key={n} value={n}>{n ? n + ' lần' : 'Tắt'}</option>)}
+          </select>
         </label>)}
-      <p className="mt-2 text-sm text-slate-600">Nếu hết giờ mà giọng đọc vẫn đang phát, thẻ sẽ chờ đọc xong mới chuyển.</p>
+      <p className="mt-2 text-sm text-slate-600">Số lần đã gồm lượt đọc đầu tiên. Thẻ sẽ chờ đọc xong mới chuyển.</p>
     </fieldset>
     <div className="flex justify-end gap-3">
       <button type="button" className="player-option" onClick={cancel}>Hủy</button>
