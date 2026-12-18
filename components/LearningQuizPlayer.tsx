@@ -1,5 +1,6 @@
 "use client";
 
+import { revealActivity } from './activityScroll';
 import React, { useState } from "react";
 import { usePathname } from 'next/navigation';
 import { useSessionSnapshot, useStudySession } from './useStudy';
@@ -70,12 +71,6 @@ function QuizSession({
   const lessonId = `grammar:${module}:${lesson}`;
   const href = pathname + (target?'?target='+encodeURIComponent(target):'')+'#practice';
   const scope=lessonId+(target?':'+target:'');
-  React.useEffect(()=>{
-    if(window.location.hash==='#practice') {
-      const task=window.setTimeout(()=>document.getElementById('practice')?.scrollIntoView(),100);
-      return ()=>window.clearTimeout(task);
-    }
-  },[]);
   const snapshot = { currentIdx, selectedOptionId, isAnswered, score, isFinished, isSaved, ids: quizzes.map(q => q.id) };
   const persisted = useSessionSnapshot('jlptn3:v2:session:' + scope, snapshot, s => {
     if(target) return;
@@ -86,6 +81,9 @@ function QuizSession({
   });
   const touch = useStudySession({id: scope + ':quiz', topic:'Ngữ pháp', title, mode:'quiz', href, position:currentIdx, total:quizzes.length, finished:isFinished || (!!target&&isAnswered)}, persisted.ready && quizzes.length > 0);
 
+  React.useEffect(() => {
+    if (persisted.ready && window.location.hash === '#practice') return revealActivity('practice');
+  }, [persisted.ready]);
   if (!persisted.ready) return <p role="status">Đang khôi phục bài luyện tập…</p>;
 
   if (!currentQ || quizzes.length === 0) {
@@ -129,6 +127,7 @@ function QuizSession({
   };
 
   const handleNext = () => {
+    revealActivity("practice");
     touch();
     if (currentIdx + 1 < quizzes.length) {
       setCurrentIdx((prev) => prev + 1);
@@ -143,6 +142,7 @@ function QuizSession({
   };
 
   const handleRestart = () => {
+    revealActivity("practice");
     touch();
     setCurrentIdx(0);
     setSelectedOptionId(null);

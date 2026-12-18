@@ -8,6 +8,8 @@ import Link from "next/link";
 import { recordStudyItem } from '@/lib/study';
 import { useStudySession } from '@/components/useStudy';
 import { PondHeader } from '@/components/PondGreeting';
+import { revealActivity } from '@/components/activityScroll';
+import CardPlayer from '@/components/CardPlayer';
 import { StudyCard, Countdown, hanViet, RatingButtons, useDueClock, useHanViet } from '@/components/FlashcardTools';
 import { Frog } from '@/components/Frog';
 import {
@@ -60,7 +62,6 @@ export default function FlashcardsPage() {
   const [activeFilter, setActiveFilter] = useState<"all" | "due" | "new" | "learning" | "mastered" | "starred">("due");
   const [selectedFolder, setSelectedFolder] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"deck" | "list">("deck");
-  const [autoSpeech, setAutoSpeech] = useState(true);
   const [reviewToast, setReviewToast] = useState<{ message: string; rating: FlashcardRating } | null>(null);
   const [sessionLoaded,setSessionLoaded] = useState(false);
   const [sessionRestored,setSessionRestored] = useState(false);
@@ -170,6 +171,13 @@ export default function FlashcardsPage() {
     });
   }, [folderCards, searchQuery, activeFilter, starredWords, tick, viewMode]);
 
+  function personalSlide(card: (typeof allCards)[number]) {
+    return {
+      card: { ...card, word: card.displayWord || card.word },
+      example: card.example ? { ja: card.example, vi: card.exampleVi } : undefined,
+    };
+  }
+
   // Current Card
   const currentCard = filteredCards[currentIndex] || null;
   // When another card becomes due, do not swap the answer the user is reading.
@@ -185,6 +193,12 @@ export default function FlashcardsPage() {
     lastCard.current = currentCard?.id;
   }, [currentCard?.id, sessionRestored, filteredCards, tick]);
 
+
+  useEffect(() => {
+    if (sessionRestored && new URLSearchParams(window.location.search).has('target')) {
+      return revealActivity('personal-activity');
+    }
+  }, [sessionRestored]);
 
   // Reset index when folder/filter changes
   useEffect(() => {
@@ -228,14 +242,9 @@ export default function FlashcardsPage() {
 
   const handleFlip = useCallback(() => {
     touch();
-    setIsFlipped((prev) => {
-      const next = !prev;
-      if (next && autoSpeech && currentCard) {
-        speakText(currentCard.reading || currentCard.word);
-      }
-      return next;
-    });
-  }, [autoSpeech, currentCard, speakText, touch]);
+    if (!isFlipped && currentCard) speakText(currentCard.reading || currentCard.word);
+    setIsFlipped(!isFlipped);
+  }, [isFlipped, currentCard, speakText, touch]);
 
   // Review flashcard according to Anki SM-2 rating
   const handleRateCard = useCallback(
@@ -324,7 +333,7 @@ export default function FlashcardsPage() {
   // Keyboard Shortcuts: Space (Flip), 1/2/3/4 (Anki Ratings), Left/Right, S, V
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (viewMode !== 'deck' || !currentCard || e.repeat || e.altKey || e.ctrlKey || e.metaKey ||
+      if (document.querySelector('dialog[open]') || viewMode !== 'deck' || !currentCard || e.repeat || e.altKey || e.ctrlKey || e.metaKey ||
           (e.target as HTMLElement).matches('input,textarea,select,[contenteditable]')) return;
       if (e.code === 'Space' && (e.target as HTMLElement).closest('button,a')) return;
 
@@ -374,7 +383,7 @@ export default function FlashcardsPage() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleFlip, handleNext, handlePrev, toggleStar, handleRateCard, currentCard, speakText, isFlipped]);
+  }, [handleFlip, handleNext, handlePrev, toggleStar, handleRateCard, currentCard, speakText, isFlipped, viewMode]);
 
   const isCurrentStarred = currentCard ? starredWords.includes(currentCard.word) : false;
   const currentFolderInfo = folders.find((f) => f.examId === selectedFolder);
@@ -755,7 +764,7 @@ export default function FlashcardsPage() {
                 <div className="flex items-center bg-slate-100 p-1 rounded-xl">
                   <button
                     type="button"
-                    onClick={() => setViewMode("deck")}
+                    onClick={() => { setViewMode("deck"); revealActivity("personal-activity"); }}
                     className={`p-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       viewMode === "deck" ? "bg-white text-[#1B5E20] shadow-xs" : "text-slate-500"
                     }`}
@@ -765,7 +774,7 @@ export default function FlashcardsPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setViewMode("list")}
+                    onClick={() => { setViewMode("list"); revealActivity("personal-activity"); }}
                     className={`p-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       viewMode === "list" ? "bg-white text-[#1B5E20] shadow-xs" : "text-slate-500"
                     }`}
@@ -789,245 +798,250 @@ export default function FlashcardsPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {hv.control}
-            {Number.isFinite(deadline) && <Countdown at={deadline} />}
-          </div>
-          {/* CHẾ ĐỘ 1: DECK VIEW (LẬT THẺ CHUẨN ANKI) */}
-          {viewMode === "deck" && (
-            <>
-              {currentCard ? (
-                <div className="space-y-4 sm:space-y-5">
-                  <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600">
-                    <span>Thẻ {currentIndex + 1}/{filteredCards.length} · {currentCard.examTitle}</span>
-                    <span>{isCardDueToday(currentCard) ? 'Cần ôn' : currentCard.dueDate || 'Thẻ mới'}</span>
-                  </div>
-                  <StudyCard card={{ ...currentCard, word: currentCard.displayWord || currentCard.word }} flipped={isFlipped} flip={handleFlip} showHanViet={hv.visible}
-                    speak={() => speakText(currentCard.reading || currentCard.word)}
-                    example={currentCard.example ? {ja: currentCard.example, vi: currentCard.exampleVi} : undefined} />
-                  {isFlipped && <p className="text-center text-xs text-slate-600">
-                    Chu kỳ {intervalLabel(currentCard)} · Đã ôn {currentCard.repetitions} lần · Hệ số {currentCard.easeFactor}
-                  </p>}
-                  {isFlipped && <RatingButtons schedule={currentCard} rate={handleRateCard} />}
-
-                  {/* Bottom Navigation & Star Controls */}
-                  <div className="flex items-center justify-between gap-1.5 sm:gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      className="p-2.5 sm:p-3.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-xs active:scale-95 transition-all flex items-center gap-1 text-xs font-bold cursor-pointer shrink-0"
-                    >
-                      <ChevronLeft className="w-4 h-4 shrink-0" />
-                      <span className="hidden sm:inline">Từ trước (←)</span>
-                      <span className="inline sm:hidden">Trước</span>
-                    </button>
-
-                    <div className="flex items-center gap-1 sm:gap-2">
-                      {/* Star Button */}
-                      <button
-                        type="button"
-                        onClick={toggleStar}
-                        className={`p-2.5 sm:px-4 sm:py-3 rounded-2xl border text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
-                          isCurrentStarred
-                            ? "bg-amber-50 border-amber-300 text-amber-700 shadow-xs"
-                            : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                        }`}
-                        title="Ghim từ khó (phím S)"
-                      >
-                        <Star className={`w-4 h-4 ${isCurrentStarred ? "fill-amber-400 text-amber-500" : ""}`} />
-                        <span className="hidden sm:inline">
-                          {isCurrentStarred ? "Đã ghim" : "Ghim từ"}
-                        </span>
-                      </button>
-
-                      {/* Flip Button */}
-                      <button
-                        type="button"
-                        onClick={handleFlip}
-                        className="px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold shadow-sm active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                        <span className="hidden sm:inline">{isFlipped ? "Mặt trước (Space)" : "Lật thẻ (Space)"}</span>
-                        <span className="inline sm:hidden">{isFlipped ? "Mặt trước" : "Lật thẻ"}</span>
-                      </button>
-
-                      {/* Delete Current Card Button */}
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCard(currentCard)}
-                        className="p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200 hover:bg-rose-50 hover:border-rose-200 text-slate-400 hover:text-rose-600 transition-all cursor-pointer shrink-0"
-                        title="Xóa từ này khỏi Flashcard"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+          <div id="personal-activity" className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {viewMode === 'deck' && currentCard && <CardPlayer cards={filteredCards} current={currentCard}
+                  showHanViet={hv.visible} slide={personalSlide} />}
+                {hv.control}
+              </div>
+              {Number.isFinite(deadline) && <Countdown at={deadline} />}
+            </div>
+            {/* CHẾ ĐỘ 1: DECK VIEW (LẬT THẺ CHUẨN ANKI) */}
+            {viewMode === "deck" && (
+              <>
+                {currentCard ? (
+                  <div className="space-y-4 sm:space-y-5">
+                    <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600">
+                      <span>Thẻ {currentIndex + 1}/{filteredCards.length} · {currentCard.examTitle}</span>
+                      <span>{isCardDueToday(currentCard) ? 'Cần ôn' : currentCard.dueDate || 'Thẻ mới'}</span>
                     </div>
+                    <StudyCard {...personalSlide(currentCard)} flipped={isFlipped} flip={handleFlip} showHanViet={hv.visible}
+                      speak={() => speakText(currentCard.reading || currentCard.word)} />
+                    {isFlipped && <p className="text-center text-xs text-slate-600">
+                      Chu kỳ {intervalLabel(currentCard)} · Đã ôn {currentCard.repetitions} lần · Hệ số {currentCard.easeFactor}
+                    </p>}
+                    {isFlipped && <RatingButtons schedule={currentCard} rate={handleRateCard} />}
 
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="p-2.5 sm:p-3.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-xs active:scale-95 transition-all flex items-center gap-1 text-xs font-bold cursor-pointer shrink-0"
-                    >
-                      <span className="hidden sm:inline">Từ tiếp (→)</span>
-                      <span className="inline sm:hidden">Tiếp</span>
-                      <ChevronRight className="w-4 h-4 shrink-0" />
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                /* Finished Due Cards or Empty Filter */
-                <div className="bg-white p-10 sm:p-14 rounded-3xl border border-slate-200 text-center space-y-4">
-                  {(activeFilter === "due" || Number.isFinite(deadline)) && !searchQuery ? (
-                    <div className="space-y-3 max-w-md mx-auto">
-                    <Frog pose={Number.isFinite(deadline) ? 'sleep' : 'cheer'} className="w-24 mx-auto" />
-                      <h3 className="text-xl font-extrabold text-slate-800">
-                        {Number.isFinite(deadline) ? 'Đang chờ lần ôn tiếp theo' : 'Đã ôn hết thẻ đến hạn'}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {Number.isFinite(deadline) ? 'Thẻ sẽ tự hiện khi đến giờ.' : 'Bạn có thể xem lại tất cả từ hoặc quay lại sau.'}
-                      </p>
-                      <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+                    {/* Bottom Navigation & Star Controls */}
+                    <div className="flex items-center justify-between gap-1.5 sm:gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        className="p-2.5 sm:p-3.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-xs active:scale-95 transition-all flex items-center gap-1 text-xs font-bold cursor-pointer shrink-0"
+                      >
+                        <ChevronLeft className="w-4 h-4 shrink-0" />
+                        <span className="hidden sm:inline">Từ trước (←)</span>
+                        <span className="inline sm:hidden">Trước</span>
+                      </button>
+
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        {/* Star Button */}
                         <button
                           type="button"
-                          onClick={() => setActiveFilter("all")}
-                          className="px-4 py-2.5 rounded-xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold transition-all shadow-xs"
+                          onClick={toggleStar}
+                          className={`p-2.5 sm:px-4 sm:py-3 rounded-2xl border text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+                            isCurrentStarred
+                              ? "bg-amber-50 border-amber-300 text-amber-700 shadow-xs"
+                              : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                          }`}
+                          title="Ghim từ khó (phím S)"
                         >
-                          Xem tất cả từ vựng ({folderCards.length})
+                          <Star className={`w-4 h-4 ${isCurrentStarred ? "fill-amber-400 text-amber-500" : ""}`} />
+                          <span className="hidden sm:inline">
+                            {isCurrentStarred ? "Đã ghim" : "Ghim từ"}
+                          </span>
                         </button>
-                        <Link
-                          href="/exams"
-                          className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all"
+
+                        {/* Flip Button */}
+                        <button
+                          type="button"
+                          onClick={handleFlip}
+                          className="px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold shadow-sm active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                         >
-                          Luyện thêm đề thi mới
-                        </Link>
+                          <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                          <span className="hidden sm:inline">{isFlipped ? "Mặt trước (Space)" : "Lật thẻ (Space)"}</span>
+                          <span className="inline sm:hidden">{isFlipped ? "Mặt trước" : "Lật thẻ"}</span>
+                        </button>
+
+                        {/* Delete Current Card Button */}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCard(currentCard)}
+                          className="p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200 hover:bg-rose-50 hover:border-rose-200 text-slate-400 hover:text-rose-600 transition-all cursor-pointer shrink-0"
+                          title="Xóa từ này khỏi Flashcard"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
-                      <BookOpen className="w-12 h-12 text-slate-300 mx-auto" />
-                      <h3 className="text-base font-bold text-slate-700">
-                        Không tìm thấy từ vựng trong bộ lọc này
-                      </h3>
-                      <p className="text-xs text-slate-400">
-                        Hãy thử chuyển sang tab &quot;Tất cả&quot; hoặc tìm kiếm từ khóa khác.
-                      </p>
+
                       <button
                         type="button"
-                        onClick={() => {
-                          setActiveFilter("all");
-                          setSearchQuery("");
-                        }}
-                        className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition-all"
+                        onClick={handleNext}
+                        className="p-2.5 sm:p-3.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-xs active:scale-95 transition-all flex items-center gap-1 text-xs font-bold cursor-pointer shrink-0"
                       >
-                        Về danh sách tất cả
+                        <span className="hidden sm:inline">Từ tiếp (→)</span>
+                        <span className="inline sm:hidden">Tiếp</span>
+                        <ChevronRight className="w-4 h-4 shrink-0" />
                       </button>
                     </div>
-                  )}
+                  </div>
+                ) : (
+                  /* Finished Due Cards or Empty Filter */
+                  <div className="bg-white p-10 sm:p-14 rounded-3xl border border-slate-200 text-center space-y-4">
+                    {(activeFilter === "due" || Number.isFinite(deadline)) && !searchQuery ? (
+                      <div className="space-y-3 max-w-md mx-auto">
+                      <Frog pose={Number.isFinite(deadline) ? 'sleep' : 'cheer'} className="w-24 mx-auto" />
+                        <h3 className="text-xl font-extrabold text-slate-800">
+                          {Number.isFinite(deadline) ? 'Đang chờ lần ôn tiếp theo' : 'Đã ôn hết thẻ đến hạn'}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {Number.isFinite(deadline) ? 'Thẻ sẽ tự hiện khi đến giờ.' : 'Bạn có thể xem lại tất cả từ hoặc quay lại sau.'}
+                        </p>
+                        <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setActiveFilter("all")}
+                            className="px-4 py-2.5 rounded-xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold transition-all shadow-xs"
+                          >
+                            Xem tất cả từ vựng ({folderCards.length})
+                          </button>
+                          <Link
+                            href="/exams"
+                            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all"
+                          >
+                            Luyện thêm đề thi mới
+                          </Link>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <BookOpen className="w-12 h-12 text-slate-300 mx-auto" />
+                        <h3 className="text-base font-bold text-slate-700">
+                          Không tìm thấy từ vựng trong bộ lọc này
+                        </h3>
+                        <p className="text-xs text-slate-400">
+                          Hãy thử chuyển sang tab &quot;Tất cả&quot; hoặc tìm kiếm từ khóa khác.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveFilter("all");
+                            setSearchQuery("");
+                          }}
+                          className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition-all"
+                        >
+                          Về danh sách tất cả
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* CHẾ ĐỘ 2: LIST VIEW (BẢNG DANH SÁCH TỪ KÈM CHU KỲ ANKI) */}
+            {viewMode === "list" && (
+              <div className="space-y-3">
+                <div className="text-xs font-semibold text-slate-500">
+                  Hiển thị {filteredCards.length} từ trong thư mục đã chọn:
                 </div>
-              )}
-            </>
-          )}
 
-          {/* CHẾ ĐỘ 2: LIST VIEW (BẢNG DANH SÁCH TỪ KÈM CHU KỲ ANKI) */}
-          {viewMode === "list" && (
-            <div className="space-y-3">
-              <div className="text-xs font-semibold text-slate-500">
-                Hiển thị {filteredCards.length} từ trong thư mục đã chọn:
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {filteredCards.map((card, idx) => {
+                    const isStarred = starredWords.includes(card.word);
+                    const isDue = isCardDueToday(card);
+                    const isMastered = card.state === "mastered" || card.interval >= 21;
+
+                    return (
+                      <div
+                        key={card.id || idx}
+                        className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-[#A5D6A7] transition-all space-y-2.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="space-y-0.5">
+                            <span className="text-xs font-bold text-[#1B5E20] font-japanese block">
+                              {card.reading}
+                            </span>
+                            <span className="text-2xl font-extrabold text-slate-900 font-japanese">
+                              {card.displayWord || card.word}
+                            </span>
+                            {hv.visible && hanViet(card.displayWord || card.word, card.sinoVietnamese) && (
+                              <span className="inline-block text-[11px] font-bold text-[#1B5E20] bg-[#E8F5E9] px-2 py-0.2 rounded border border-[#A5D6A7]/60 ml-2">
+                                {hanViet(card.displayWord || card.word, card.sinoVietnamese)}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => speakText(card.reading || card.word)}
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-[#1B5E20] hover:bg-[#E8F5E9] transition-colors"
+                              title="Phát âm"
+                            >
+                              <Volume2 className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCard(card)}
+                              className="p-1.5 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              title="Xóa khỏi Flashcard"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="text-sm font-semibold text-slate-800 pt-1 border-t border-slate-100">
+                          {card.meaning}
+                        </div>
+
+                        {/* SRS Info Badges */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100/80 text-[11px]">
+                          <div className="flex items-center gap-1.5">
+                            {isDue ? (
+                              <span className="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 font-bold text-[10px] flex items-center gap-0.5">
+                                <Flame className="w-3 h-3 text-orange-600" /> Đến hạn hôm nay
+                              </span>
+                            ) : isMastered ? (
+                              <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center gap-0.5">
+                                <Award className="w-3 h-3 text-emerald-600" /> Đã nhớ vững
+                              </span>
+                            ) : (
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium text-[10px] flex items-center gap-0.5">
+                                <Calendar className="w-3 h-3 text-slate-400" /> Hạn: {card.dueDate}
+                              </span>
+                            )}
+
+                            <span className="text-slate-400 text-[10px]">
+                              • Chu kỳ: {intervalLabel(card)}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            {isStarred && (
+                              <span className="text-amber-500 font-bold flex items-center gap-0.5">
+                                <Star className="w-3 h-3 fill-amber-400" /> Ghim
+                              </span>
+                            )}
+                            <span className="text-slate-400 text-[10px] font-mono">
+                              {card.repetitions} reps
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="text-[10px] text-slate-400 truncate">
+                          📁 {card.examTitle}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
+            )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {filteredCards.map((card, idx) => {
-                  const isStarred = starredWords.includes(card.word);
-                  const isDue = isCardDueToday(card);
-                  const isMastered = card.state === "mastered" || card.interval >= 21;
-
-                  return (
-                    <div
-                      key={card.id || idx}
-                      className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-[#A5D6A7] transition-all space-y-2.5"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="space-y-0.5">
-                          <span className="text-xs font-bold text-[#1B5E20] font-japanese block">
-                            {card.reading}
-                          </span>
-                          <span className="text-2xl font-extrabold text-slate-900 font-japanese">
-                            {card.displayWord || card.word}
-                          </span>
-                          {hv.visible && hanViet(card.displayWord || card.word, card.sinoVietnamese) && (
-                            <span className="inline-block text-[11px] font-bold text-[#1B5E20] bg-[#E8F5E9] px-2 py-0.2 rounded border border-[#A5D6A7]/60 ml-2">
-                              {hanViet(card.displayWord || card.word, card.sinoVietnamese)}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => speakText(card.reading || card.word)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#1B5E20] hover:bg-[#E8F5E9] transition-colors"
-                            title="Phát âm"
-                          >
-                            <Volume2 className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteCard(card)}
-                            className="p-1.5 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                            title="Xóa khỏi Flashcard"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="text-sm font-semibold text-slate-800 pt-1 border-t border-slate-100">
-                        {card.meaning}
-                      </div>
-
-                      {/* SRS Info Badges */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100/80 text-[11px]">
-                        <div className="flex items-center gap-1.5">
-                          {isDue ? (
-                            <span className="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 font-bold text-[10px] flex items-center gap-0.5">
-                              <Flame className="w-3 h-3 text-orange-600" /> Đến hạn hôm nay
-                            </span>
-                          ) : isMastered ? (
-                            <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center gap-0.5">
-                              <Award className="w-3 h-3 text-emerald-600" /> Đã nhớ vững
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium text-[10px] flex items-center gap-0.5">
-                              <Calendar className="w-3 h-3 text-slate-400" /> Hạn: {card.dueDate}
-                            </span>
-                          )}
-
-                          <span className="text-slate-400 text-[10px]">
-                            • Chu kỳ: {intervalLabel(card)}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          {isStarred && (
-                            <span className="text-amber-500 font-bold flex items-center gap-0.5">
-                              <Star className="w-3 h-3 fill-amber-400" /> Ghim
-                            </span>
-                          )}
-                          <span className="text-slate-400 text-[10px] font-mono">
-                            {card.repetitions} reps
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="text-[10px] text-slate-400 truncate">
-                        📁 {card.examTitle}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
+          </div>
           {/* Keyboard shortcuts guide footer */}
           <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
             <div className="flex items-center gap-1.5">

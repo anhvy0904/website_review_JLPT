@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  BookOpen, ChartNoAxesCombined, ChevronRight, CircleHelp, ClipboardList,
+  BookOpen, ChartNoAxesCombined, ChevronRight, ClipboardList,
   House, Layers3, LogIn, Menu, PanelLeftClose, PanelLeftOpen, RotateCcw, Sprout, UserPlus, X,
 } from 'lucide-react';
 import { useAccount } from './AccountProvider';
@@ -62,7 +62,10 @@ export function Navbar({ children }: { children: ReactNode }) {
     const caption = collapsed ? 'Mở rộng thanh bên' : 'Thu gọn';
     const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
     return <>
-      <div className="flex items-center justify-between">
+      <div className="sidebar-heading flex items-center justify-between">
+        {!mobile && <button type="button" className="sidebar-toggle" onClick={toggle} title={caption} aria-label={caption} aria-expanded={!collapsed}>
+          <CollapseIcon size={17} aria-hidden />
+        </button>}
         <Link href="/" aria-label="Học cùng VuyAnh" className="sidebar-brand" onClick={() => drawer.current?.close()}>
           <Frog className="brand-frog" />
           <span>Học cùng VuyAnh<small>JLPT · N3 · N2 · N1</small></span>
@@ -77,10 +80,6 @@ export function Navbar({ children }: { children: ReactNode }) {
           onClick={() => { drawer.current?.close(); customize(); }}>
           <Sprout size={20} aria-hidden /><span>Bạn đồng hành</span>
         </button>
-        {item({ href: '/guide', label: 'Hướng dẫn', icon: CircleHelp })}
-        {!mobile && <button className="sidebar-item" onClick={toggle} title={caption} aria-label={caption}>
-          <CollapseIcon size={20} aria-hidden /><span>{caption}</span>
-        </button>}
         <div className="sidebar-account">
           {user ? (
             <Link className="sidebar-item" href="/profile" aria-label="Hồ sơ của tôi" title="Hồ sơ của tôi"

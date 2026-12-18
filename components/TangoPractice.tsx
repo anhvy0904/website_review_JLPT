@@ -1,4 +1,5 @@
 "use client";
+import { revealActivity } from "./activityScroll";
 import { progressPercent } from '@/lib/study';
 import { learnerStorage } from '@/lib/learnerStorage';
 
@@ -124,7 +125,11 @@ export default function TangoPractice({ section }: { section: string }) {
   const touch=useStudySession({id:sessionId,topic:'Tango N3',title:unit.unitTitle,mode,
     href:link+(target?'&target='+encodeURIComponent(target):wrongOnly?'&wrong=1':''),
     position:index,total:queue?.length||0,finished},ready&&restoredKey===sessionKey&&!!queue);
-  useEffect(() => { if (word) inputRef.current?.focus(); }, [word]);
+  useEffect(() => {
+    if (!ready || sessionKey !== restoredKey) return;
+    if (word) inputRef.current?.focus({ preventScroll: true });
+    return revealActivity('listening-activity');
+  }, [ready, sessionKey, restoredKey, word, finished]);
   function endSession() { setTarget(""); stop(); setQueue(null); setAnswer(""); setResult(null); checked.current = false; setInputMessage(""); }
   function begin() {
     touch();
@@ -230,13 +235,19 @@ export default function TangoPractice({ section }: { section: string }) {
     <header className="flex flex-wrap gap-2 justify-between items-center"><h1>Tango N3</h1>
       <span className="text-sm text-slate-600">Đã thuộc {masteredCount}/{unit.words.length} · {progressPercent(masteredCount, unit.words.length)} {mode==='word'?'từ':'câu'}</span></header>
     {storageMessage && <p role="alert" className="rounded-xl border border-[#DE7272] bg-rose-50 p-4 text-sm text-rose-900">{storageMessage}</p>}
-    <section aria-label="Chọn nội dung học" className="study-surface space-y-3">
+    <section data-activity-controls aria-label="Chọn nội dung học" className="study-surface space-y-3">
       <p className="font-bold">{chapter.chapterTitle} · {unit.unitTitle}</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {(["word","example"] as const).map(m=><button key={m} className={mode===m?selectedButton:button}
-          aria-pressed={mode===m} onClick={()=>{if(mode!==m){endSession();setMode(m);}}}>{m==="word"?"Từ vựng":"Câu ví dụ"}</button>)}
+          aria-pressed={mode===m} onClick={() => {
+            if (mode !== m) { endSession(); setMode(m); }
+            else revealActivity('listening-activity');
+          }}>{m==="word"?"Từ vựng":"Câu ví dụ"}</button>)}
         {[false,true].map(only=><button key={String(only)} className={!target&&wrongOnly===only?selectedButton:button}
-          aria-pressed={!target&&wrongOnly===only} onClick={()=>{if(target||wrongOnly!==only){endSession();setWrongOnly(only)}}}>
+          aria-pressed={!target&&wrongOnly===only} onClick={() => {
+            if (target || wrongOnly !== only) { endSession(); setWrongOnly(only); }
+            else revealActivity('listening-activity');
+          }}>
           {only?'Ôn sai ('+wrongCount+')':'Cả bài'}</button>)}
       </div>
       {target && <p className="text-sm text-emerald-800">Đang ôn riêng một mục. Chọn “Cả bài” để quay lại.</p>}
@@ -270,7 +281,7 @@ export default function TangoPractice({ section }: { section: string }) {
       </div></details>
     </section>
 
-    <section aria-label="Bài tập nghe và gõ" className="rounded-3xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-8">
+    <section id="listening-activity" aria-label="Bài tập nghe và gõ" className="activity-surface rounded-3xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-8">
       {!queue && <div className="space-y-3 text-center"><Headphones className="hidden sm:block mx-auto h-10 w-10 text-emerald-700" /><h2 className="text-2xl font-bold">Sẵn sàng nghe và gõ?</h2><p className="text-slate-600">{target ? 'Nghe và gõ lại mục cần ôn.' : wrongOnly ? `${wrongCount} mục cần ôn trong Unit này.` : `${unit.words.length} mục · Gõ Kanji hoặc cách đọc Hiragana.`}</p><button className={selectedButton} disabled={!ready || (wrongOnly && !wrongCount)} onClick={begin}>Bắt đầu học</button>{wrongOnly && !wrongCount && <p className="text-sm text-emerald-800">Không có mục sai. Bạn có thể chuyển sang học tất cả hoặc chọn Unit khác.</p>}</div>}
       {word && <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold text-slate-800">{mode === "word" ? "Từ vựng" : "Câu ví dụ"} {index + 1}/{queue!.length} · {progressPercent(index + Number(result !== null), queue!.length)} <span className="text-sm font-normal text-slate-500">· STT {word.stt}</span></h2><button className={`${button} !bg-emerald-50`} onClick={replay} aria-keyshortcuts="Alt+R"><Volume2 size={18} />Phát lại (Alt + R)</button></div>

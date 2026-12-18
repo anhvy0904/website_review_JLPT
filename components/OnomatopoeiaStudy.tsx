@@ -24,6 +24,7 @@ const TangoPractice = dynamic(() => import('./TangoPractice'));
 import OnomatopoeiaList from './OnomatopoeiaList';
 import OnomatopoeiaPractice from './OnomatopoeiaPractice';
 import OnomatopoeiaFlashcards from './OnomatopoeiaFlashcards';
+import { revealActivity } from './activityScroll';
 import StudyRing from './StudyRing';
 import { useStudyData } from './useStudy';
 import {
@@ -140,7 +141,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
     if (review) q.set('review', '1');
     window.history.pushState(null, '', base + (q.size ? '?' + q : ''));
     setRoute(parseRoute());
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!mode) window.scrollTo({ top: 0, behavior: 'instant' });
   }
   const openCount = unlockedCount(study.data, lessons.map(l => l.key));
   const unlocked = lessons.slice(0, openCount);
@@ -159,6 +160,10 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
       exercise: makeActivities(data, entries, 'exercise'),
     };
   }, [current, data]);
+  useEffect(() => {
+    if (study.ready && route.mode && !route.listen) return revealActivity('lesson-activity');
+  }, [study.ready, route]);
+
   if (!study.ready)
     return (
       <p className="study-page" role="status">
@@ -433,7 +438,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
         </>
       ) : (
         <>
-          <nav aria-label="Chế độ học" className="mode-tabs">
+          <nav data-activity-controls aria-label="Chế độ học" className="mode-tabs">
             {available.map((m) => (
               <button
                 key={m.id}
@@ -445,47 +450,49 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
               </button>
             ))}
           </nav>
-          {guided && (
-            <div className="flex justify-between text-sm text-emerald-900 items-center gap-2">
-              <strong>
-                {review
-                  ? 'Củng cố'
-                  : mode === 'list'
-                    ? '1 · Làm quen'
-                    : mode === 'flashcards'
-                      ? '2 · Ghi nhớ'
-                      : '3 · Kiểm tra'}
-              </strong>
-              {mode !== 'quiz' && <button onClick={() => advance(true)}>Bỏ qua</button>}
-              <button onClick={() => go(section, mode)}>Học tự do</button>
-            </div>
-          )}
-          {emptyReview ? (
-            <div className="study-surface">
-              Đã hết mục cần ôn.{' '}
-              <button className="study-back" onClick={() => go(section)}>
-                Về bài {current.number}
-              </button>
-            </div>
-          ) : mode === 'list' ? (
-            <OnomatopoeiaList
-              key={section}
-              lessonId={current.key}
-              dueIds={due.map((e) => e.id)}
-              entries={entries}
-            />
-          ) : mode === 'flashcards' ? (
-            <OnomatopoeiaFlashcards key={href} {...props} entries={entries} items={study.data.items} />
-          ) : (
-            <OnomatopoeiaPractice
-              key={href}
-              {...props}
-              entries={current.entries}
-              activities={review ? reviewed : activities[mode]}
-              mode={mode}
-            />
-          )}
-          {mode === 'list' && endControls}
+          <div id="lesson-activity" className="space-y-3">
+            {guided && (
+              <div className="flex justify-between text-sm text-emerald-900 items-center gap-2">
+                <strong>
+                  {review
+                    ? 'Củng cố'
+                    : mode === 'list'
+                      ? '1 · Làm quen'
+                      : mode === 'flashcards'
+                        ? '2 · Ghi nhớ'
+                        : '3 · Kiểm tra'}
+                </strong>
+                {mode !== 'quiz' && <button onClick={() => advance(true)}>Bỏ qua</button>}
+                <button onClick={() => go(section, mode)}>Học tự do</button>
+              </div>
+            )}
+            {emptyReview ? (
+              <div className="study-surface">
+                Đã hết mục cần ôn.{' '}
+                <button className="study-back" onClick={() => go(section)}>
+                  Về bài {current.number}
+                </button>
+              </div>
+            ) : mode === 'list' ? (
+              <OnomatopoeiaList
+                key={section}
+                lessonId={current.key}
+                dueIds={due.map((e) => e.id)}
+                entries={entries}
+              />
+            ) : mode === 'flashcards' ? (
+              <OnomatopoeiaFlashcards key={href} {...props} entries={entries} items={study.data.items} />
+            ) : (
+              <OnomatopoeiaPractice
+                key={href}
+                {...props}
+                entries={current.entries}
+                activities={review ? reviewed : activities[mode]}
+                mode={mode}
+              />
+            )}
+            {mode === 'list' && endControls}
+          </div>
         </>
       )}
     </div>

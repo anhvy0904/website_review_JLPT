@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ExamDetail, ExamAttempt, ExamMode } from "@/lib/types";
 import { saveAttempt, getActiveAttempt } from "@/lib/storage";
 import { formatTime } from "@/lib/utils";
+import { revealActivity } from '@/components/activityScroll';
 import { QuestionCard } from "@/components/QuestionCard";
 import { PassageViewer } from "@/components/PassageViewer";
 import { ExamNavigator } from "@/components/ExamNavigator";
@@ -120,6 +121,11 @@ function PracticeContent() {
       })
       .finally(() => setLoading(false));
   }, [examId, initialMode]);
+
+  function selectQuestion(id: string) {
+    setCurrentQuestionId(id);
+    revealActivity('exam-question', document.getElementById('exam-toolbar')?.offsetHeight);
+  }
 
   // Auto-save attempt whenever state changes
   useEffect(() => {
@@ -279,7 +285,7 @@ function PracticeContent() {
   const handleNextQuestion = () => {
     if (!exam) return;
     if (currentQuestionIndex < exam.questions.length - 1) {
-      setCurrentQuestionId(exam.questions[currentQuestionIndex + 1].id);
+      selectQuestion(exam.questions[currentQuestionIndex + 1].id);
     } else if (mode === "practice") {
       setShowSubmitModal(true);
     }
@@ -288,7 +294,7 @@ function PracticeContent() {
   const handlePrevQuestion = () => {
     if (!exam) return;
     if (currentQuestionIndex > 0) {
-      setCurrentQuestionId(exam.questions[currentQuestionIndex - 1].id);
+      selectQuestion(exam.questions[currentQuestionIndex - 1].id);
     }
   };
 
@@ -329,7 +335,7 @@ function PracticeContent() {
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {exam.status==='draft'&&<div role="note" className="text-center bg-amber-50 p-2 text-sm text-amber-900">Đề chưa kiểm duyệt · Điểm và lời giải chỉ mang tính tham khảo.</div>}
       {/* Sticky Test Header Bar */}
-      <div className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xs">
+      <div id="exam-toolbar" className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Back & Title */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -411,7 +417,7 @@ function PracticeContent() {
             </div>
 
             {/* Right 40%: Question Card and passage question switcher */}
-            <div className="min-w-0 space-y-4">
+            <div id="exam-question" className="min-w-0 space-y-4">
               {/* Passage Question Stepper if multiple questions belong to this passage */}
               {passageQuestions.length > 1 && (
                 <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
@@ -445,7 +451,7 @@ function PracticeContent() {
                         <button
                           key={pq.id}
                           type="button"
-                          onClick={() => setCurrentQuestionId(pq.id)}
+                          onClick={() => selectQuestion(pq.id)}
                           className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all ${badgeClass}`}
                           title={`Chuyển tới Câu ${pq.number}`}
                         >
@@ -479,7 +485,7 @@ function PracticeContent() {
         ) : (
           /* Standard view for non-passage questions */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-9 space-y-6">
+            <div id="exam-question" className="lg:col-span-9 space-y-6">
               <QuestionCard
                 question={currentQuestion}
                 questionIndex={currentQuestionIndex}
@@ -508,7 +514,7 @@ function PracticeContent() {
                 flaggedQuestionIds={flaggedQuestionIds}
                 checkedQuestionIds={checkedQuestionIds}
                 mode={mode}
-                onSelectQuestion={(id) => setCurrentQuestionId(id)}
+                onSelectQuestion={selectQuestion}
               />
             </div>
           </div>
@@ -549,7 +555,7 @@ function PracticeContent() {
                 checkedQuestionIds={checkedQuestionIds}
                 mode={mode}
                 onSelectQuestion={(id) => {
-                  setCurrentQuestionId(id);
+                  selectQuestion(id);
                   setShowMobileNavigator(false);
                 }}
               />

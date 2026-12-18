@@ -11,6 +11,7 @@ import { lessonCardMeaning } from '@/lib/cardGlossary';
 import { StudyCard, Countdown, RatingButtons, useDueClock, useHanViet } from './FlashcardTools';
 import { useTangoAudio } from './useTangoAudio';
 import { Frog } from './Frog';
+import CardPlayer from './CardPlayer';
 import StudyBreak from './StudyBreak';
 
 export default function OnomatopoeiaFlashcards({
@@ -112,6 +113,16 @@ export default function OnomatopoeiaFlashcards({
     setFlipped(false);
     setMessage('');
   }
+  function slide(entry: StudyEntry) {
+    const dialogue = entry.conversations.flatMap(c => c.dialogues).find(d => d.ja.includes('_' + entry.word) ||
+      plainJapanese(d.ja).includes(entry.word)) || (course === 'tango' ? entry.conversations[0]?.dialogues[0] : undefined);
+    return {
+      card: { ...entry, meaning: lessonCardMeaning(entry.word, entry.meaning) },
+      sense: prefix + entry.id,
+      example: dialogue && { ja: plainJapanese(dialogue.ja), vi: dialogue.vi },
+    };
+  }
+  const player = <CardPlayer cards={entries} current={card} slide={slide} showHanViet={hv.visible}/>;
   if (!persisted.ready) return <p role="status">Đang khôi phục thẻ…</p>;
   if (!entries.length) return <p className="study-surface">Bài này chưa có từ vựng.</p>;
   if (paused && !urgent.length)
@@ -127,19 +138,20 @@ export default function OnomatopoeiaFlashcards({
         </div>}
         {message && <p role="status">{message}</p>}
         {persisted.error && <p role="alert">{persisted.error}</p>}
-        <button onClick={restart} className="study-secondary">Ôn tất cả ngay</button>
+        <div className="flex flex-wrap justify-center gap-3">
+          {player}
+          <button onClick={restart} className="study-secondary">Ôn tất cả ngay</button>
+        </div>
         {endControls}
       </section>
     );
 
-  const dialogue = card.conversations.flatMap(c => c.dialogues).find(d => d.ja.includes('_' + card.word) ||
-    plainJapanese(d.ja).includes(card.word)) || (course === 'tango' ? card.conversations[0]?.dialogues[0] : undefined);
   return (
-    <section className="rounded-3xl border bg-white p-3 sm:p-5 space-y-3">
+    <section className="deck-panel space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-        {hv.control}
-        <button onClick={restart} className="flex items-center gap-2">
-          <RotateCcw size={16} /> Ôn lại từ đầu
+        <div className="flex flex-wrap items-center gap-2">{player}{hv.control}</div>
+        <button onClick={restart} className="flex min-w-8 items-center justify-center gap-2" aria-label="Ôn lại từ đầu" title="Ôn lại từ đầu">
+          <RotateCcw size={16} /> <span className="hidden sm:inline">Ôn lại từ đầu</span>
         </button>
       </div>
       {persisted.error && <p role="alert">{persisted.error}</p>}
@@ -148,11 +160,9 @@ export default function OnomatopoeiaFlashcards({
         {upcoming.length > 0 && <Countdown at={deadline} />}
       </div>
       <progress aria-label="Tiến độ flashcard" value={seen} max={entries.length} className="w-full" />
-      <StudyCard card={{ ...card, meaning: lessonCardMeaning(card.word, card.meaning) }}
-        sense={prefix + card.id} flipped={flipped} showHanViet={hv.visible}
+      <StudyCard {...slide(card)} flipped={flipped} showHanViet={hv.visible}
         flip={() => { touch(); setFlipped(!flipped); }}
-        speak={() => audio.playReading(spokenReading(card.reading) || card.word)}
-        example={dialogue && {ja:plainJapanese(dialogue.ja), vi:dialogue.vi}} />
+        speak={() => audio.playReading(spokenReading(card.reading) || card.word)} />
       {audio.status.startsWith('Chưa') && <p role="status">{audio.status}</p>}
       {flipped && <RatingButtons schedule={schedule(card)} rate={rate} />}
       <p role="status" className="text-sm text-center text-slate-600">

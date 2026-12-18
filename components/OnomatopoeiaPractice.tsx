@@ -1,4 +1,5 @@
 'use client';
+import { revealActivity } from './activityScroll';
 import { progressPercent } from '@/lib/study';
 import { useEffect, useRef, useState } from 'react';
 import { Headphones, RotateCcw, Volume2 } from 'lucide-react';
@@ -217,7 +218,7 @@ export default function OnomatopoeiaPractice({
     setIndex(index + 1);
     setInput('');
     setChecked(false);
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }
   function restart(items: Activity[]) {
     touch();
@@ -230,6 +231,10 @@ export default function OnomatopoeiaPractice({
     setFinished(false);
     setNotice('');
   }
+  useEffect(() => {
+    if (persisted.ready) return revealActivity('lesson-activity');
+  }, [persisted.ready, index, paused, finished]);
+
   if (!persisted.ready) return <p role="status">Đang khôi phục phiên học…</p>;
   if (!queue.length) return <p role="status">Hãy chọn một hoạt động khác trong bài.</p>;
   const score = results.filter((result) => result.correct).length;
@@ -304,7 +309,7 @@ export default function OnomatopoeiaPractice({
     );
   const correct = checked && results[results.length - 1]?.correct;
   return (
-    <section className="rounded-3xl border border-emerald-100 bg-white p-4 sm:p-6 space-y-3 shadow-sm">
+    <section className="activity-surface rounded-3xl border border-emerald-100 bg-white p-4 sm:p-6 space-y-3">
       <div className="flex justify-between items-center gap-3 text-sm">
         <span className="font-bold text-emerald-800">
           Câu {index + 1} / {queue.length} · {progressPercent(results.length, queue.length)}
