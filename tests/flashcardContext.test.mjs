@@ -11,6 +11,11 @@ const { correctedTerm, lessonCardMeaning } = require('../.jlpt-data/context/card
 const { fromTango, fromMimikara, hiragana, studyForms, spokenReading } = require('../.jlpt-data/context/vocabulary.js');
 const { reviewExam } = require('../.jlpt-data/context/examCorrections.js');
 const lookup = read('flashcard-context');
+// Marked multi-word entries include particles whose pronunciation differs from their spelling.
+const particleReadings = new Map([
+  ['くにへいけば', 'くにえいけば'], ['いまはやらない', 'いまわやらない'],
+  ['じつは', 'じつわ'], ['または', 'またわ'],
+]);
 const tango = fromTango(read('tango_n3')).entries;
 const mimikara = fromMimikara(read('learning/mimikara-n3')).entries;
 const ono = read('learning/onomatopoeia/index').entries;
@@ -52,7 +57,7 @@ for (const [course, entries] of Object.entries({ tango, mimikara, ono, personal 
       for (const p of c.phrases) {
         const speech = hiragana(p.speech ?? p.text);
         if (word === '不足' && p.text === '睡眠不足') assert.equal(speech, 'すいみんぶそく');
-        else assert.ok(kana.some(form => speech.includes(form)), word + ' / ' + reading + ' in ' + speech);
+        else assert.ok(kana.some(form => speech.includes(particleReadings.get(form) ?? form)), word + ' / ' + reading + ' in ' + speech);
         assert.match(p.text, /[ぁ-ヿ一-龯]/, word);
         assert.notEqual(p.text, word);
         assert.match(p.vi, /\p{Script=Latin}/u, word);
@@ -64,18 +69,47 @@ for (const [course, entries] of Object.entries({ tango, mimikara, ono, personal 
 
 test('spoken Japanese keeps readings specific to the sense, variant and compound', () => {
   const first = key => lookup[key].phrases[0].speech;
-  assert.equal(first('reading:側:そば'), '母のそばにいる');
-  assert.equal(first('reading:側:がわ'), '駅のはんたいがわに行く');
+  assert.equal(first('reading:側:そば'), 'ははのそばにいる');
+  assert.equal(first('reading:側:がわ'), 'えきのはんたいがわにいく');
   assert.equal(first('大分'), 'だいぶよくなった');
-  assert.equal(first('表'), '紙のおもて');
-  assert.equal(first('額'), 'ひたいにしわが寄る');
-  assert.equal(first('開く'), '教科書をひらく');
-  assert.equal(first('空く'), '席があく');
+  assert.equal(first('表'), 'かみのおもて');
+  assert.equal(first('額'), 'ひたいにしわがよる');
+  assert.equal(first('開く'), 'きょうかしょをひらく');
+  assert.equal(first('空く'), 'せきがあく');
   assert.equal(first('（夜が）明ける'), 'よがあける');
-  assert.equal(first('［お］札'), '千円のおさつ');
-  assert.equal(first('札'), '木のふだ');
+  assert.equal(first('［お］札'), 'せんえんのおさつ');
+  assert.equal(first('札'), 'きのふだ');
   assert.match(lookup['明日'].example.speech, /あすのてんきよほう/);
-  assert.deepEqual(lookup['済ませる・済ます'].phrases.map(p => p.speech), ['用事をすませる', '支度を前の晩にすます']);
+  assert.deepEqual(lookup['済ませる・済ます'].phrases.map(p => p.speech), ['ようじをすませる', 'したくをまえのばんにすます']);
+});
+
+test('phrases and sentences have unambiguous speech without changing the displayed Japanese', () => {
+  const phrases = new Map();
+  const examples = new Map();
+  function check(items, written, spoken = written) {
+    assert.doesNotMatch(written, /[《》*【】]/);
+    assert.match(spoken, /^[ぁ-ゖァ-ヺー、。？！「」・\s]+$/u, written);
+    if (items.has(written)) assert.equal(items.get(written), spoken, written);
+    items.set(written, spoken);
+  }
+  for (const { phrases: list, example } of Object.values(lookup)) {
+    for (const p of list) check(phrases, p.text, p.speech);
+    check(examples, example.ja, example.speech);
+    const first = list[0];
+    assert.ok(examples.get(example.ja).includes(phrases.get(first.text)), example.ja);
+  }
+  assert.equal(phrases.get('自動ドアが開く'), 'じどうどあがあく');
+  assert.equal(phrases.get('新しく店を開く'), 'あたらしくみせをひらく');
+  assert.equal(phrases.get('額に手を当てる'), 'ひたいにてをあてる');
+  assert.equal(phrases.get('ぴりっと辛い'), 'ぴりっとからい');
+  assert.equal(phrases.get('二口のガスレンジ'), 'ふたくちのガスレンジ');
+  assert.equal(examples.get('終点の駅で降りた。'), 'しゅうてんのえきでおりた。');
+  assert.equal(examples.get('雨が降り出して傘をさす。'), 'あめがふりだしてかさをさす。');
+  assert.equal(examples.get('母は近所でパートをしている。'), 'ははわきんじょでパートをしている。');
+  assert.equal(examples.get('はちみつで手がべたべたする。'), 'はちみつでてがべたべたする。');
+  assert.equal(examples.get('市場で何を買いますか？'), 'いちばでなにをかいますか？');
+  assert.equal(examples.get('箱の中身は何ですか？'), 'はこのなかみわなんですか？');
+  assert.equal(examples.get('時計が直るまで一週間かかった。'), 'とけいがなおるまでいっしゅうかんかかった。');
 });
 
 test('Homographs and similar substrings keep their own glosses', () => {
@@ -88,7 +122,7 @@ test('Homographs and similar substrings keep their own glosses', () => {
 });
 
 test('Phrases follow the meaning and cues of the word being studied', () => {
-  assert.deepEqual(lookup['かく'].phrases, [{ text: '耳をかく', vi: 'gãi tai' }]);
+  assert.deepEqual(lookup['かく'].phrases, [{ text: '耳をかく', vi: 'gãi tai', speech: 'みみをかく' }]);
   assert.equal(lookup['（夜が）明ける'].phrases[0].vi, 'trời sáng');
   assert.equal(lookup['（予定を）立てる'].phrases[0].text, '週末の予定を立てる');
   assert.equal(lookup['立てる'].phrases[0].vi, 'dựng biển');
@@ -112,7 +146,8 @@ test('Authored notes have distinct sentences and paired translations without rep
   const displayed = new Set(Object.values(lookup).flatMap(c => c.phrases.map(p => p.text + ' — ' + p.vi)));
   const phrases = new Set();
   for (const row of notes.split(/\r?\n/).filter(line => line.startsWith('- '))) {
-    const [marked, vi, gloss] = row.slice(2).split(' — ');
+    const [source, vi, gloss] = row.slice(2).split(' — ');
+    const marked = source.replace(/《[ぁ-ゖー]+》/g, '');
     const phrase = marked.match(/【([^】]+)】/)[1].replaceAll('*', '');
     assert.ok(!phrases.has(phrase), row);
     phrases.add(phrase);
