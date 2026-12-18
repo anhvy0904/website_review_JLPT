@@ -1,23 +1,29 @@
 export const faceDurations = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30] as const;
-export type PlaybackOptions = {
+export const speechRates = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.5] as const;
+export const playCounts = [0, 1, 2, 3, 4, 5] as const;
+type Tracks = Record<'word' | 'phrases' | 'example', number>;
+export type PlaybackOptions = Tracks & {
   front: number;
   back: number;
   loop: boolean;
-  word: boolean;
-  phrases: boolean;
-  example: boolean;
+  speed: number;
 };
-type SavedOptions = Partial<PlaybackOptions> & { seconds?: number; sound?: boolean };
+type SavedOptions = Partial<Omit<PlaybackOptions, keyof Tracks>> &
+  Partial<Record<keyof Tracks, boolean | number>> & { seconds?: number; sound?: boolean };
+
 export function playbackOptions(value?: SavedOptions | null): PlaybackOptions {
   const duration = (n?: number) => faceDurations.find(seconds => seconds === n);
   const previous = duration(value?.seconds) ?? 5;
+  // Earlier versions stored a checkbox per track. Zero now means muted.
+  const count = (n?: boolean | number) => n === true ? 1 : playCounts.find(times => times === n) ?? 0;
   return {
     front: duration(value?.front) ?? previous,
     back: duration(value?.back) ?? previous,
     loop: value?.loop === true,
-    word: (value?.word ?? value?.sound) === true,
-    phrases: value?.phrases === true,
-    example: value?.example === true,
+    speed: speechRates.find(rate => rate === value?.speed) ?? 1,
+    word: count(value?.word ?? value?.sound),
+    phrases: count(value?.phrases),
+    example: count(value?.example),
   };
 }
 
@@ -31,21 +37,31 @@ export function advanceFrame(frame: Frame, count: number, loop: boolean): Frame 
   return loop ? startFrame : { ...frame, status: 'finished' };
 }
 
-type Contents = { phrases?: { text: string }[]; example?: { ja: string } };
-export type SpeechLine = { key: string; text: string };
+type Contents = { phrases?: { text: string; speech?: string }[]; example?: { ja: string; speech?: string } };
+export type SpeechLine = { key: string; text: string; pass: number; total: number };
 
-export function speechLines(options: Pick<PlaybackOptions, 'word' | 'phrases' | 'example'>, back: boolean, reading: string, contents: Contents) {
-  if (!back) return options.word && reading ? [{ key: 'word', text: reading }] : [];
+export function speechLines(options: Tracks, back: boolean, reading: string, contents: Contents) {
   const lines: SpeechLine[] = [];
-  const seen = new Set<string>();
-  function add(key: string, value: string) {
+  function add(key: string, value: string, total: number) {
     const text = value.trim();
+    if (!text) return;
+    for (let pass = 1; pass <= total; pass++) lines.push({ key, text, pass, total });
+  }
+  if (!back) {
+    add('word', reading, options.word);
+    return lines;
+  }
+  const seen = new Set<string>();
+  contents.phrases?.forEach((p, i) => {
+    const text = p.text.trim();
     if (!text || seen.has(text)) return;
     seen.add(text);
-    lines.push({ key, text });
+    add('phrase-' + i, p.speech || text, options.phrases);
+  });
+  const example = contents.example;
+  if (example?.ja && (!options.phrases || !seen.has(example.ja.trim()))) {
+    add('example', example.speech || example.ja, options.example);
   }
-  if (options.phrases) contents.phrases?.forEach((p, i) => add('phrase-' + i, p.text));
-  if (options.example && contents.example?.ja) add('example', contents.example.ja);
   return lines;
 }
 

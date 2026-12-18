@@ -84,8 +84,8 @@ export function Countdown({ at }: { at: number }) {
   </span>;
 }
 
-type Example = { ja: string; vi?: string };
-type Context = { example: Required<Example>; phrases: { text: string; vi: string }[] };
+type Example = { ja: string; vi?: string; speech?: string };
+type Context = { example: Example & { vi: string }; phrases: { text: string; vi: string; speech?: string }[] };
 type Lookup = Record<string, Context>;
 let pending: Promise<Lookup> | undefined;
 

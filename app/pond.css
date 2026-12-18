@@ -318,7 +318,7 @@ aside .sidebar-brand small { letter-spacing: .015em; }
 .card-player[open] { display: flex; flex-direction: column; }
 .card-player::backdrop { background: #102f26ad; backdrop-filter: blur(5px); }
 body:has(.card-player[open]) { overflow: hidden; }
-.card-player > :not(.player-stage) { flex: none; }
+.card-player > :not(.player-stage, .player-settings) { flex: none; }
 .player-time { height: 4px; background: #e1eddb; }
 .player-time span { display: block; height: 100%; background: #409269; transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) {
@@ -373,7 +373,11 @@ body:has(.card-player[open]) { overflow: hidden; }
   padding: .75rem 1rem; background: white; border: 1px solid #d1e3ce; border-radius: 1rem;
 }
 .player-settings legend { padding: 0 .35rem; font-weight: 850; color: #1f5238; }
-.player-settings label + label:has(input) { border-top: 1px solid #e9efe6; }
+.player-track {
+  display: grid; grid-template-columns: 1fr 6.5rem; align-items: center;
+  gap: .5rem; padding: .4rem 0; font-weight: 700; font-size: .95rem;
+}
+.player-track + .player-track { border-top: 1px solid #e9efe6; }
 .card-player .study-card [data-speaking="true"] {
   background: #fff0ad; border-radius: .5rem; box-shadow: 0 0 0 3px #fff0ad; scroll-margin-block: .75rem;
 }

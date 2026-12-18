@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const { getHanViet } = require('../.jlpt-data/context/hanviet.js');
 const { getEnrichedQuestionVocabulary } = require('../.jlpt-data/context/kanji-dict.js');
 const { correctedTerm, lessonCardMeaning } = require('../.jlpt-data/context/cardGlossary.js');
-const { fromTango, fromMimikara } = require('../.jlpt-data/context/vocabulary.js');
+const { fromTango, fromMimikara, hiragana, studyForms, spokenReading } = require('../.jlpt-data/context/vocabulary.js');
 const { reviewExam } = require('../.jlpt-data/context/examCorrections.js');
 const lookup = read('flashcard-context');
 const tango = fromTango(read('tango_n3')).entries;
@@ -46,7 +46,13 @@ for (const [course, entries] of Object.entries({ tango, mimikara, ono, personal 
       assert.ok(c.phrases.length, word);
       assert.ok(c.example.ja.includes(c.phrases[0].text), word);
       assert.equal(new Set(c.phrases.map(p => p.text)).size, c.phrases.length, word);
+      const kana = studyForms(hiragana(reading));
+      assert.match(spokenReading(reading), /^[ぁ-ゖー]+$/, word);
+      assert.ok((c.example.speech ?? c.example.ja).includes(c.phrases[0].speech ?? c.phrases[0].text), word);
       for (const p of c.phrases) {
+        const speech = hiragana(p.speech ?? p.text);
+        if (word === '不足' && p.text === '睡眠不足') assert.equal(speech, 'すいみんぶそく');
+        else assert.ok(kana.some(form => speech.includes(form)), word + ' / ' + reading + ' in ' + speech);
         assert.match(p.text, /[ぁ-ヿ一-龯]/, word);
         assert.notEqual(p.text, word);
         assert.match(p.vi, /\p{Script=Latin}/u, word);
@@ -55,6 +61,22 @@ for (const [course, entries] of Object.entries({ tango, mimikara, ono, personal 
     }
   });
 }
+
+test('spoken Japanese keeps readings specific to the sense, variant and compound', () => {
+  const first = key => lookup[key].phrases[0].speech;
+  assert.equal(first('reading:側:そば'), '母のそばにいる');
+  assert.equal(first('reading:側:がわ'), '駅のはんたいがわに行く');
+  assert.equal(first('大分'), 'だいぶよくなった');
+  assert.equal(first('表'), '紙のおもて');
+  assert.equal(first('額'), 'ひたいにしわが寄る');
+  assert.equal(first('開く'), '教科書をひらく');
+  assert.equal(first('空く'), '席があく');
+  assert.equal(first('（夜が）明ける'), 'よがあける');
+  assert.equal(first('［お］札'), '千円のおさつ');
+  assert.equal(first('札'), '木のふだ');
+  assert.match(lookup['明日'].example.speech, /あすのてんきよほう/);
+  assert.deepEqual(lookup['済ませる・済ます'].phrases.map(p => p.speech), ['用事をすませる', '支度を前の晩にすます']);
+});
 
 test('Homographs and similar substrings keep their own glosses', () => {
   const senses = ono.filter(x => x.word === 'ぺこぺこ').map(x => (lookup['ono:' + x.id] ?? lookup[x.word]).phrases[0].vi);
