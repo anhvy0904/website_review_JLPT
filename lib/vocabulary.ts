@@ -45,6 +45,17 @@ export function fromMimikara(lessons: MimiLesson[]) {
   }
   return book;
 }
+// Fix known transcription errors before constructing cards, quizzes and dictations.
+function tangoText(text: string) {
+  return text.replaceAll('デイナー', 'ディナー').replaceAll('［ぉ］', '［お］').replace('うとうと[と] ', 'うとうと')
+    .replaceAll('子どもたら', '子どもたち').replaceAll('こどもたら', 'こどもたち');
+}
+
+const dateCorrections: Record<string, [string, string]> = {
+  'しあさって': ['ba ngày nữa', 'Ba ngày nữa là sinh nhật tôi.'],
+  '先おととい': ['ba ngày trước', 'Ba ngày trước có buổi họp lớp cấp ba.'],
+};
+
 export function fromTango(chapters: TangoChapter[]) {
   const book = createBook('tango', chapters.map(c => c.chapterTitle.replace(/^Chapter \d+: /, '')));
   chapters.forEach((chapter, chapterIndex) => {
@@ -52,9 +63,11 @@ export function fromTango(chapters: TangoChapter[]) {
       const sectionId = chapter.chapterId + '-' + unit.unitId;
       book.sections.push({ id: sectionId, title: unit.unitTitle.replace(/^Bài \d+: /, ''), chapterIndex, subtitle: '' });
       for (const w of unit.words) addWord(book, {
-        id: w.id, sectionId, word: w.kanji, reading: w.hiragana, meaning: w.meaning,
-        explanation: w.example.hiragana, sourcePage: null,
-        conversations: [{ context: 'Ví dụ', dialogues: [{ speaker: '', ja: w.example.japanese, vi: w.example.meaning }] }],
+        id: w.id, sectionId, word: tangoText(w.kanji), reading: tangoText(w.hiragana),
+        meaning: dateCorrections[w.kanji]?.[0] ?? w.meaning,
+        explanation: tangoText(w.example.hiragana), sourcePage: null,
+        conversations: [{ context: 'Ví dụ', dialogues: [{ speaker: '', ja: tangoText(w.example.japanese),
+          vi: dateCorrections[w.kanji]?.[1] ?? w.example.meaning }] }],
       }, w.wordAudio);
     }
   });

@@ -7,7 +7,8 @@ import { dayKey, progressPercent, recordLesson, recordStudyItem, type StudyItem 
 import { calculateNextReview, intervalLabel, type FlashcardRating } from '@/lib/storage';
 import { plainJapanese, type StudyEntry } from '@/lib/onomatopoeia';
 import { vocabulary, type Course } from '@/lib/vocabulary';
-import { CardContext, Countdown, hanViet, RatingButtons, useDueClock, useHanViet } from './FlashcardTools';
+import { StudyCard, Countdown, RatingButtons, useDueClock, useHanViet } from './FlashcardTools';
+import { useTangoAudio } from './useTangoAudio';
 import { Frog } from './Frog';
 import StudyBreak from './StudyBreak';
 
@@ -33,6 +34,7 @@ export default function OnomatopoeiaFlashcards({
   const [extra, setExtra] = useState<string[]>([]);
   const [message, setMessage] = useState('');
   const hv = useHanViet();
+  const audio = useTangoAudio();
   const snapshot = { active, flipped, extra };
   type Saved = typeof snapshot | { finished: boolean; queue: StudyEntry[]; index: number; flipped: boolean };
   const persisted = useSessionSnapshot<Saved>(
@@ -129,9 +131,8 @@ export default function OnomatopoeiaFlashcards({
       </section>
     );
 
-  const reading = hv.visible && hanViet(card.word);
   const dialogue = card.conversations.flatMap(c => c.dialogues).find(d => d.ja.includes('_' + card.word) ||
-    plainJapanese(d.ja).includes(card.word)) || card.conversations[0]?.dialogues[0];
+    plainJapanese(d.ja).includes(card.word)) || (course === 'tango' ? card.conversations[0]?.dialogues[0] : undefined);
   return (
     <section className="rounded-3xl border bg-white p-3 sm:p-5 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
@@ -146,23 +147,11 @@ export default function OnomatopoeiaFlashcards({
         {upcoming.length > 0 && <Countdown at={deadline} />}
       </div>
       <progress aria-label="Tiến độ flashcard" value={seen} max={entries.length} className="w-full" />
-      <div className={'rounded-2xl border p-3 sm:p-4 space-y-3 text-center ' +
-        (flipped ? 'border-emerald-200 bg-emerald-50' : 'border-lime-200 bg-lime-50')}>
-        <button type="button" className={'w-full space-y-2 ' + (flipped ? '' : 'min-h-48')}
-          onClick={() => { touch(); setFlipped(!flipped); }} aria-expanded={flipped}>
-          <span className="block text-sm text-emerald-900">
-            {flipped ? 'Lật về mặt từ tiếng Nhật' : schedule(card)?.dueAt ? 'Ôn lại · Lật thẻ xem nghĩa' : 'Lật thẻ xem nghĩa'}
-          </span>
-          <span className="block text-3xl font-bold text-emerald-950 font-japanese" lang="ja">{card.word}</span>
-          {reading && <span className="inline-block rounded-full px-3 py-1 bg-white text-sm font-bold text-emerald-800">{reading}</span>}
-          {flipped && <>
-            {card.reading !== card.word && <span lang="ja" className="block text-lg text-emerald-800">{card.reading}</span>}
-            <span className="block text-xl font-extrabold">{card.meaning}</span>
-          </>}
-        </button>
-        {flipped && <CardContext word={card.word} sense={prefix + card.id}
-          example={dialogue && {ja:plainJapanese(dialogue.ja), vi:dialogue.vi}} />}
-      </div>
+      <StudyCard card={card} sense={prefix + card.id} flipped={flipped} showHanViet={hv.visible}
+        flip={() => { touch(); setFlipped(!flipped); }}
+        speak={() => audio.playReading(card.reading.replace(/（[^）]*）/g, '').split(/[・／/]/)[0].replace(/[［］【】\[\]]/g, '').trim() || card.word)}
+        example={dialogue && {ja:plainJapanese(dialogue.ja), vi:dialogue.vi}} />
+      {audio.status.startsWith('Chưa') && <p role="status">{audio.status}</p>}
       {flipped && <RatingButtons schedule={schedule(card)} rate={rate} />}
       <p role="status" className="text-sm text-center text-slate-600">
         {message || 'Lật thẻ rồi chọn mức độ nhớ để hẹn lần ôn tiếp theo.'}

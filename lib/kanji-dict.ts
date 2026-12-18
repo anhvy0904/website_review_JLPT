@@ -1,5 +1,6 @@
 // Từ điển ánh xạ Hiragana -> Chữ Hán (Kanji), Âm Hán Việt và Nghĩa tiếng Việt
 // Phục vụ việc hiển thị chữ Hán tương ứng bên cạnh các đáp án trắc nghiệm JLPT N5 - N1
+import { correctedTerm } from './cardGlossary';
 import { getHanViet, isKanji, extractTestedTarget } from "./hanviet";
 
 export interface OptionKanjiInfo {
@@ -725,9 +726,16 @@ export function getEnrichedQuestionVocabulary(question: {
     if (!rawWord) return;
 
     // Chuẩn hóa để tránh trùng lặp
-    const cleanWord = rawWord.split("/")[0].trim();
+    let cleanWord = rawWord.split("/")[0].trim();
     let cleanHiragana = (item.hiragana || "").split("/")[0].trim();
     let cleanMeaning = (item.meaningVi || "").trim();
+
+    const correction = correctedTerm(cleanWord, cleanHiragana);
+    if (correction) {
+      cleanWord = correction.word;
+      cleanHiragana = correction.reading;
+      cleanMeaning = correction.meaning;
+    }
 
     // 1. Đảm bảo từ chứa Kanji LUÔN CÓ cách đọc Hiragana (không bao giờ để trống hoặc trùng với chữ Hán)
     if (/[\u4e00-\u9faf]/.test(cleanWord) && (!cleanHiragana || cleanHiragana === cleanWord)) {
