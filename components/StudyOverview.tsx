@@ -10,6 +10,8 @@ import {
   needsReview,
   lessonStatus,
   resumable,
+  reviewItems,
+  tangoDictationHref,
   retests,
   matchesLevel,
   studyLevel,
@@ -34,8 +36,6 @@ const modeNames: Record<string, string> = {
   flashcards: 'Flashcard',
   dictation: 'Chép chính tả',
   exercise: 'Bài tập',
-  word: 'Nghe–gõ từ',
-  example: 'Nghe–gõ câu',
   'vi-ja': 'Việt → Nhật',
   'ja-vi': 'Nhật → Việt',
   practice: 'Luyện tập',
@@ -156,16 +156,8 @@ export default function StudyOverview({
                       id: 'tango:' + word.id + ':' + mode,
                       topic: 'Tango N3',
                       lessonId: 'tango:' + chapter.chapterId + ':' + unit.unitId,
-                      label: word.kanji + (mode === 'example' ? ' · Câu ví dụ' : ' · Từ vựng'),
-                      href:
-                        '/learn/tango?chapter=' +
-                        chapter.chapterId +
-                        '&unit=' +
-                        unit.unitId +
-                        '&mode=' +
-                        mode +
-                        '&target=' +
-                        encodeURIComponent(word.id),
+                      label: word.kanji,
+                      href: tangoDictationHref(chapter.chapterId + '-' + unit.unitId, word.id),
                       correct: false,
                       due: dayKey(),
                       streak: 0,
@@ -231,15 +223,7 @@ export default function StudyOverview({
   ].filter(s => included(s.id) && canResume(data, catalog, s.id)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const active = sessions[0];
   const items = Object.values(data.items);
-  const merged = new Map(legacyReviews.map((i) => [i.id, i]));
-  for (const item of items) {
-    if (item.id.startsWith('tango:') && !item.id.startsWith('tango:word:') && !/:(word|example)$/.test(item.id)) {
-      const id = item.id + ':' + (item.href.includes('mode=example') ? 'example' : 'word');
-      if (!data.items[id])
-        merged.set(id, { ...item, id, href: item.href + '&target=' + encodeURIComponent(item.id.slice(6)) });
-    } else merged.set(item.id, item);
-  }
-  const reviews = Array.from(merged.values())
+  const reviews = reviewItems(legacyReviews, items)
     .filter((i) => included(i.id) && canResume(data, catalog, i.lessonId) && needsReview(i) && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
     .sort(
       (a, b) =>
@@ -252,7 +236,7 @@ export default function StudyOverview({
   );
   const selected = topics.includes(filter) ? filter : 'Tất cả';
   const visible = reviews.filter((i) => selected === 'Tất cả' || i.topic === selected);
-  const repeated = items
+  const repeated = reviewItems([], items)
     .filter((i) => (i.mistakes || 0) >= 2 && (!i.id.startsWith('card:') || cardIds.includes(i.id)))
     .sort((a, b) => b.mistakes! - a.mistakes!)
     .slice(0, 5);

@@ -1,6 +1,7 @@
 "use client";
 import { correctedTerm } from '@/lib/cardGlossary';
-import { hiragana, spokenReading } from '@/lib/vocabulary';
+import { useCardAudio } from '@/components/useCardAudio';
+import { hiragana } from '@/lib/vocabulary';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
@@ -217,15 +218,8 @@ export default function FlashcardsPage() {
   },[sessionRestored,selectedFolder,activeFilter,viewMode,searchQuery,currentCard?.id,isFlipped]);
   const touch = useStudySession({id:'personal:flashcards',topic:'Flashcard cá nhân',title:'Bộ thẻ cá nhân',mode:'flashcards',href:'/flashcards',position:currentIndex,total:filteredCards.length},sessionRestored&&!!currentCard);
 
-  // Web Speech API
-  const speakText = useCallback((text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(spokenReading(text) || text);
-    utterance.lang = "ja-JP";
-    utterance.rate = 0.9;
-    window.speechSynthesis.speak(utterance);
-  }, []);
+  const { speak, stop, error: audioError } = useCardAudio();
+  const speakText = useCallback((text: string) => speak(text, 0.9), [speak]);
 
   // Navigation handlers
   const handleNext = useCallback(() => {
@@ -801,12 +795,13 @@ export default function FlashcardsPage() {
           <div id="personal-activity" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                {viewMode === 'deck' && currentCard && <CardPlayer cards={filteredCards} current={currentCard}
+                {viewMode === 'deck' && currentCard && <CardPlayer onOpen={stop} cards={filteredCards} current={currentCard}
                   showHanViet={hv.visible} slide={personalSlide} />}
                 {hv.control}
               </div>
               {Number.isFinite(deadline) && <Countdown at={deadline} />}
             </div>
+            {audioError && <p role="status" className="text-amber-900">{audioError}</p>}
             {/* CHẾ ĐỘ 1: DECK VIEW (LẬT THẺ CHUẨN ANKI) */}
             {viewMode === "deck" && (
               <>

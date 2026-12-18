@@ -50,6 +50,9 @@ export default function OnomatopoeiaPractice({
   const generation = useRef(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const current = queue[index];
+  // Keep the stored activity unchanged so an existing run can still resume.
+  const instruction = (item: Activity) => mode !== 'dictation' ? item.prompt :
+    course === 'ono' ? 'Viết lại nội dung bạn nghe được.' : 'Viết lại từ tiếng Nhật bạn vừa nghe.';
   const snapshot = { queue, index, input, results, checked, finished, speed };
   const scope =
     reviewMode && !target
@@ -298,7 +301,7 @@ export default function OnomatopoeiaPractice({
             <summary className="cursor-pointer font-semibold">Xem lại câu sai</summary>
             {wrong.map((item) => (
               <div key={item.id} className="border-b py-3">
-                <p>{item.prompt}</p>
+                <p>{instruction(item)}</p>
                 <p className="mt-1 font-semibold text-emerald-800">{item.answers[0]}</p>
               </div>
             ))}
@@ -358,7 +361,7 @@ export default function OnomatopoeiaPractice({
         </div>
       )}
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed whitespace-pre-line">
-        {current.prompt}
+        {instruction(current)}
       </h2>
       {mode === 'quiz' ? (
         <div className="grid sm:grid-cols-2 gap-3">

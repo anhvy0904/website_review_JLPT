@@ -359,3 +359,21 @@ body:has(.card-player[open]) { overflow: hidden; }
   .player-stage { display: block; height: auto; overflow: visible; }
   .player-controls { position: sticky; bottom: 0; z-index: 3; background: #f8faf3; padding: .4rem; }
 }
+
+.mode-choice.lesson-choice { flex-direction: column; line-height: 1.25; padding: 1.1rem .5rem; }
+.lesson-choice strong { font-size: 1rem; }
+@media (max-width: 639px) {
+  .lesson-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.player-settings {
+  width: min(100%, 31rem); margin: auto; padding: clamp(1rem, 4vw, 1.6rem);
+  display: grid; gap: 1.2rem; overflow-y: auto;
+}
+.player-settings fieldset {
+  padding: .75rem 1rem; background: white; border: 1px solid #d1e3ce; border-radius: 1rem;
+}
+.player-settings legend { padding: 0 .35rem; font-weight: 850; color: #1f5238; }
+.player-settings label + label:has(input) { border-top: 1px solid #e9efe6; }
+.card-player .study-card [data-speaking="true"] {
+  background: #fff0ad; border-radius: .5rem; box-shadow: 0 0 0 3px #fff0ad; scroll-margin-block: .75rem;
+}

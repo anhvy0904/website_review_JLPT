@@ -17,9 +17,7 @@ import {
   PenLine,
   LockKeyhole,
 } from 'lucide-react';
-import dynamic from 'next/dynamic';
 import { vocabulary, type Course, type VocabBook } from '@/lib/vocabulary';
-const TangoPractice = dynamic(() => import('./TangoPractice'));
 
 import OnomatopoeiaList from './OnomatopoeiaList';
 import OnomatopoeiaPractice from './OnomatopoeiaPractice';
@@ -34,16 +32,17 @@ import {
   recordLesson,
   needsReview,
   resumable,
+  tangoDictationHref,
   readStudy,
 } from '@/lib/study';
 import { makeActivities } from '@/lib/onomatopoeia';
 
 const modes = [
-  { id: 'list', label: 'Danh sách', icon: BookOpen },
-  { id: 'flashcards', label: 'Flashcard', icon: Layers },
-  { id: 'quiz', label: 'Trắc nghiệm', icon: ListChecks },
-  { id: 'dictation', label: 'Chép chính tả', icon: Headphones },
-  { id: 'exercise', label: 'Bài tập', icon: PenLine },
+  { id: 'list', label: 'Danh sách', hint: 'Xem từ, cách đọc và nghĩa', icon: BookOpen },
+  { id: 'flashcards', label: 'Flashcard', hint: 'Lật thẻ hoặc xem tự động', icon: Layers },
+  { id: 'quiz', label: 'Trắc nghiệm', hint: 'Chọn đáp án đúng', icon: ListChecks },
+  { id: 'dictation', label: 'Chép chính tả', hint: 'Nghe rồi gõ lại', icon: Headphones },
+  { id: 'exercise', label: 'Bài tập', hint: 'Điền từ vào câu', icon: PenLine },
 ] as const;
 type Mode = (typeof modes)[number]['id'];
 const normalize = (s: string) =>
@@ -64,7 +63,6 @@ const defaultChapters = [
 
 type Route = {
   section: string;
-  listen?: boolean;
   mode: Mode | null;
   guided: boolean;
   review: boolean;
@@ -103,15 +101,24 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
   );
   function parseRoute() {
     const q = new URLSearchParams(window.location.search);
-    const listen = course === 'tango' && q.has('chapter');
-    const section = listen ? q.get('chapter') + '-' + q.get('unit') : q.get('lesson') || '';
+    const legacy = course === 'tango' && q.has('chapter') && q.has('unit');
+    const section = legacy ? q.get('chapter') + '-' + q.get('unit') : q.get('lesson') || '';
     const lesson = lessons.find((s) => s.id === section) || (section === 'part-1' ? lessons[0] : null);
     if (!lesson) return initial;
-    const mode = modes.find((m) => m.id === q.get('mode'))?.id || null;
-    const review = q.get('review') === '1' && !!mode && mode !== 'list';
     const target = q.get('target') || '';
+    const wrongOnly = course === 'tango' && !target && q.get('wrong') === '1';
+    const mode = legacy ? 'dictation' : modes.find((m) => m.id === q.get('mode'))?.id || null;
+    const review = legacy ? !!target || wrongOnly : q.get('review') === '1' && !!mode && mode !== 'list';
     const saved = readStudy();
-    const fixed = q.get('ids')?.split(',');
+    let fixed = q.get('ids')?.split(',');
+    if (wrongOnly && review && mode === 'dictation') {
+      let old: Record<string, { wrong?: boolean }> = {};
+      try { old = JSON.parse(learnerStorage.getItem('vuyanh-tango-n3-progress-v1') || '{}') || {}; } catch {}
+      fixed = lesson.entries.filter(e => {
+        const result = saved.items[prefix + e.id];
+        return result ? result.correct === false : old[e.id + ':word']?.wrong || old[e.id + ':example']?.wrong;
+      }).map(e => e.id);
+    }
     const reviewIds = review
       ? lesson.entries
           .filter((e) => {
@@ -120,7 +127,12 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
           })
           .map((e) => e.id)
       : [];
-    return { section: lesson.id, listen, mode, guided: q.get('guided') === '1', review, target, reviewIds };
+    if (legacy || (wrongOnly && mode === 'dictation')) {
+      const href = tangoDictationHref(section, target) +
+        (wrongOnly ? '&review=1&ids=' + encodeURIComponent(reviewIds.join(',')) : '');
+      window.history.replaceState(window.history.state, '', href);
+    }
+    return { section: lesson.id, mode, guided: q.get('guided') === '1', review, target, reviewIds };
   }
   useEffect(() => {
     try {
@@ -161,7 +173,7 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
     };
   }, [current, data]);
   useEffect(() => {
-    if (study.ready && route.mode && !route.listen) return revealActivity('lesson-activity');
+    if (study.ready && route.mode) return revealActivity('lesson-activity');
   }, [study.ready, route]);
 
   if (!study.ready)
@@ -295,7 +307,6 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
       </div>
     );
 
-  if (route.listen && course === 'tango') return <TangoPractice section={current.id} />;
   const { section, guided, review, target, reviewIds } = route;
   const available = modes.filter((m) =>
     m.id === 'list' || m.id === 'flashcards' ? current.entries.length > 0 : activities[m.id].length > 0,
@@ -310,7 +321,6 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
   const next = unlocked[current.number];
   const practiced = current.entries.filter(e => study.data.items[prefix + e.id]).length;
   const score = study.data.lessons[current.key]?.accuracy;
-  const [chapterId, unitId] = current.id.split('-');
   const resume = sessions.find((s) => s.id.startsWith(current.key + ':'));
   const lessonTitle = 'Bài ' + current.number + ' · ' + current.title;
   const assessment = study.data.lessons[current.key];
@@ -418,18 +428,16 @@ export default function OnomatopoeiaStudy({ data, course = 'ono' }: { data: Voca
               )}
             </div>
           </section>
-          <h2>Tự chọn hoạt động</h2>
+          <h2>Chọn hoạt động</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {available.map((m) => (
-              <button key={m.id} className="mode-choice" onClick={() => go(section, m.id)}>
-                <m.icon size={20} />
-                {m.label}
+              <button key={m.id} className="mode-choice lesson-choice" aria-label={m.label} onClick={() => go(section, m.id)}>
+                <m.icon size={22} />
+                <strong>{m.label}</strong>
+                <span className="text-xs font-semibold text-slate-600">{m.hint}</span>
               </button>
             ))}
           </div>
-          {course === 'tango' && <a className="study-secondary" href={base + '?chapter=' + chapterId + '&unit=' + unitId + '&mode=word'}>
-            <Headphones size={18} /> Nghe và gõ từ hoặc câu ví dụ
-          </a>}
           {due.length > 0 && (
             <button className="study-secondary" onClick={() => go(section, 'flashcards', false, true)}>
               Ôn {due.length} từ cần củng cố
