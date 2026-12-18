@@ -1,5 +1,6 @@
 "use client";
 
+import { revealActivity } from '@/components/activityScroll';
 import { reviewGrammar } from '@/lib/grammarPractice';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -99,7 +100,11 @@ export default function KeigoTopicDetailPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link href="/learn/keigo" className="study-back"><ArrowLeft/>Kính ngữ</Link>
 
-          {quizzes.length>0&&<a href="#practice" className="study-back">Luyện tập ↓</a>}
+          {quizzes.length>0&&<a href="#practice" className="study-back" onClick={event => {
+            event.preventDefault();
+            if (window.location.hash !== '#practice') window.history.pushState(null, '', '#practice');
+            revealActivity('practice');
+          }}>Luyện tập ↓</a>}
         </div>
         <div className="study-surface space-y-3">
           <header>

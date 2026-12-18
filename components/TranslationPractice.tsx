@@ -1,5 +1,6 @@
 "use client";
 import { learnerStorage } from '@/lib/learnerStorage';
+import { revealActivity } from './activityScroll';
 import { useStudySession } from "./useStudy";
 import { Frog } from './Frog';
 import { recordStudyItem } from "@/lib/study";
@@ -24,6 +25,11 @@ function JapaneseSentence({ text, furigana }: { text: string; furigana: boolean 
     if (!match) return <span key={index}>{part}</span>;
     return furigana ? <ruby key={index}>{match[1]}<rp>（</rp><rt className="text-[0.55em] font-normal text-emerald-700">{match[2]}</rt><rp>）</rp></ruby> : <span key={index}>{match[1]}</span>;
   })}</>;
+}
+
+function showSentence(index: number, focus = false) {
+  if (focus) document.getElementById('sentence-input-' + index)?.focus({ preventScroll: true });
+  return revealActivity('sentence-' + index);
 }
 
 function SentenceCard({ index, lesson, direction, furigana, work, update, onStart, onPause, ready }: {
@@ -62,7 +68,7 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
       setBusy(false);
     }
   }
-  return <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby={`sentence-title-${index}`}>
+  return <article id={`sentence-${index}`} className="activity-surface rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby={`sentence-title-${index}`}>
     <div className="flex items-center justify-between gap-4"><h3 id={`sentence-title-${index}`} className="font-bold text-emerald-900">Câu {index + 1} <span className="font-normal text-slate-500">/ {lesson.sentences.length}</span></h3><span className="text-sm font-semibold text-emerald-800">{work.grade ? `${gradeTotal(work.grade)}/10 điểm` : work.revealed ? "Đã xem mẫu · Chưa chấm" : "Chưa chấm"}</span></div>
     <div lang={toJapanese ? "vi" : "ja"} className={`mt-2 rounded-xl bg-emerald-50 p-3 text-lg leading-relaxed text-slate-800 ${toJapanese ? "" : "font-japanese"}`}>
       {toJapanese ? lesson.translation[index] : <JapaneseSentence text={lesson.sentences[index]} furigana={furigana} />}
@@ -90,7 +96,7 @@ function SentenceCard({ index, lesson, direction, furigana, work, update, onStar
         <p lang={toJapanese ? "ja" : "vi"} className="mt-1 whitespace-pre-wrap text-lg leading-8">{work.grade.correction}</p>
       </div>}
       <div><h4 className="text-sm font-semibold text-slate-600">Đáp án tham khảo · Có thể có cách dịch đúng khác</h4><p lang={toJapanese ? "ja" : "vi"} className="mt-2 text-lg leading-[2.4]">{toJapanese ? <JapaneseSentence text={lesson.sentences[index]} furigana={furigana} /> : lesson.translation[index]}</p></div>
-      {index < lesson.sentences.length - 1 && <button className={button} onClick={() => document.getElementById(`sentence-input-${index + 1}`)?.focus()}>Tiếp tục câu {index + 2}</button>}
+      {index < lesson.sentences.length - 1 && <button className={button} onClick={() => showSentence(index + 1, true)}>Tiếp tục câu {index + 2}</button>}
     </div>
   </article>;
 }
@@ -165,7 +171,15 @@ function LessonWorksheet({ lesson, direction, furigana, hints, next, hasNext }: 
   }, [running]);
 
   const [focusedSentence,setFocusedSentence] = useState(0);
-  useEffect(()=>{const q=new URLSearchParams(window.location.search);const n=Number(q.get('sentence'));if(q.get("lesson")===lesson.id&&q.get("direction")===direction&&Number.isInteger(n)&&n>=0&&n<lesson.sentences.length){setFocusedSentence(n);if(q.has('sentence'))setTimeout(()=>document.getElementById('sentence-input-'+n)?.focus(),0);}},[lesson.id]);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const n = Number(q.get('sentence'));
+    if (ready && q.has('sentence') && q.get('lesson') === lesson.id && q.get('direction') === direction &&
+        Number.isInteger(n) && n >= 0 && n < lesson.sentences.length) {
+      setFocusedSentence(n);
+      return showSentence(n, true);
+    }
+  }, [ready, lesson, direction]);
   const touch=useStudySession({id:'translation:'+lesson.id+':'+direction,topic:'Luyện dịch',title:lesson.title,mode:direction,href:'/learn/translation?lesson='+lesson.id+'&direction='+direction+'&sentence='+focusedSentence,position:focusedSentence,total:rows.length,finished:rows.length>0 && rows.every(row=>!!row.grade)},ready);
   const seconds = Math.floor(elapsed / 1000);
   const time = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
@@ -244,24 +258,25 @@ export default function TranslationPractice() {
   return <div className="study-page lesson-page space-y-2">
     <header className="flex flex-wrap items-center gap-4"><Link href="/learn" className="study-back"><ArrowLeft/>Học bài</Link><h1>Luyện dịch</h1></header>
     <div className="flex flex-wrap gap-2" aria-label="Chiều dịch">
-      <button className={direction === "vi-ja" ? primaryButton : button} aria-pressed={direction === "vi-ja"} onClick={() => setDirection("vi-ja")}>Việt → Nhật</button>
-      <button className={direction === "ja-vi" ? primaryButton : button} aria-pressed={direction === "ja-vi"} onClick={() => setDirection("ja-vi")}>Nhật → Việt</button>
+      <button className={direction === "vi-ja" ? primaryButton : button} aria-pressed={direction === "vi-ja"} onClick={() => { setDirection("vi-ja"); showSentence(0); }}>Việt → Nhật</button>
+      <button className={direction === "ja-vi" ? primaryButton : button} aria-pressed={direction === "ja-vi"} onClick={() => { setDirection("ja-vi"); showSentence(0); }}>Nhật → Việt</button>
     </div>
     <section className="grid sm:grid-cols-2 gap-2" aria-label="Chọn bài học">
       <select className="study-select" aria-label="Chủ đề" value={topic} onChange={e=>{
         setTopic(e.target.value);
+        showSentence(0);
         setLessonId(lessons.find(l=>e.target.value==="Tất cả"||l.topic===e.target.value)!.id);
       }}>{topics.map(t=><option key={t} value={t}>{t==='Tất cả'?'Tất cả chủ đề':t}</option>)}</select>
-      <select className="study-select" aria-label="Danh sách bài đọc" id="lesson-select" value={lesson.id} onChange={e=>setLessonId(e.target.value)}>
+      <select className="study-select" aria-label="Danh sách bài đọc" id="lesson-select" value={lesson.id} onChange={e=>{setLessonId(e.target.value);showSentence(0)}}>
         {filtered.map((l,i)=><option value={l.id} key={l.id}>{i+1}. {l.title}</option>)}
       </select>
     </section>
     <div className="flex gap-5 text-sm">
       <button className="study-back" aria-pressed={furigana} onClick={()=>setFurigana(!furigana)}>{furigana?"Tắt":"Bật"} Furigana</button>
-      <button className="study-back" aria-expanded={hints} aria-controls="translation-hints" onClick={()=>setHints(!hints)}>{hints?"Ẩn":"Hiện"} gợi ý</button>
+      <button className="study-back" aria-expanded={hints} aria-controls="translation-hints" onClick={()=>{setHints(!hints);if(!hints) revealActivity('translation-hints')}}>{hints?"Ẩn":"Hiện"} gợi ý</button>
     </div>
     <LessonWorksheet key={lesson.id+direction} lesson={lesson} direction={direction} furigana={furigana} hints={hints}
-      hasNext={filtered.length>1} next={()=>{setLessonId(filtered[(filtered.indexOf(lesson)+1)%filtered.length].id);window.scrollTo(0,0)}}/>
+      hasNext={filtered.length>1} next={()=>{setLessonId(filtered[(filtered.indexOf(lesson)+1)%filtered.length].id);showSentence(0)}}/>
     <TranslationLessonImporter existingIds={lessons.map((item) => item.id)} customLessons={customLessons} ready={importsReady} storageWarning={storageWarning} onImport={importLessons} />
   </div>;
 }

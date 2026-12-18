@@ -146,14 +146,14 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
 }) {
   const hv = showHanViet && hanViet(card.word, card.sinoVietnamese);
   const note = flipped && readingNote(card.word, card.reading);
-  return <section aria-label="Thẻ từ vựng" className="relative rounded-3xl border border-emerald-200 bg-emerald-50 p-3 text-center [overflow-wrap:anywhere] sm:p-5">
+  return <section aria-label="Thẻ từ vựng" className="study-card" data-face={flipped ? 'back' : 'front'}>
     <button type="button" onClick={flip} aria-expanded={flipped}
       className={'flex w-full flex-col items-center justify-center gap-3 rounded-xl pb-3 pt-2 ' + (flipped ? '' : 'min-h-64')}>
-      <span className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
+      <span className="inline-flex items-center gap-2 px-9 text-sm font-bold text-emerald-800">
         <RotateCw size={16} /> {flipped ? 'Về mặt trước' : 'Lật thẻ xem nghĩa'}
       </span>
       <span lang="ja" className={'max-w-full font-japanese font-bold text-emerald-950 ' +
-        (flipped || card.word.length > 10 ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-5xl')}>{card.word}</span>
+        (flipped || card.word.length > 10 ? 'text-2xl sm:text-3xl' : 'text-5xl sm:text-6xl')}>{card.word}</span>
       {!flipped && hv && <span className="rounded-xl bg-violet-100 px-4 py-1 font-extrabold text-violet-800">
         <span className="sr-only">Hán Việt </span>{hv}
       </span>}
@@ -166,7 +166,7 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
       </>}
     </button>
     <button type="button" onClick={speak} aria-label="Nghe phát âm"
-      className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-white text-emerald-800 shadow-sm hover:bg-lime-100">
+      className="absolute z-10 right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-white text-emerald-800 shadow-sm hover:bg-lime-100">
       <Volume2 size={20} />
     </button>
     {flipped && <CardContext word={card.word} reading={card.reading} sense={sense} example={example} />}
