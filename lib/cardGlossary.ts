@@ -84,8 +84,8 @@ const glossary: Record<string, [string, string]> = {
   '冷やしておく': ['ひやしておく', 'làm lạnh trước'],
   '出られることにして': ['でられることにして', 'coi như có thể tham dự'],
   '出られることになって': ['でられることになって', 'đã được sắp xếp để có thể tham dự'],
-  '出ることにさせて': ['でることにさせて', 'để cho quyết định tham dự'],
-  '出ることにさせられて': ['でることにさせられて', 'bị buộc phải quyết định tham dự'],
+  '出ることにさせて': ['でることにさせて', 'cho phép tôi tham dự (trong lời đề nghị)'],
+  '出ることにさせられて': ['でることにさせられて', 'bị buộc phải quyết định tham dự (cách nói gượng)'],
   '分からないと言いました': ['わからないといいました', 'đã nói là không biết'],
   '助けて': ['たすけて', 'giúp với'],
   '努力': ['どりょく', 'nỗ lực'],
@@ -191,7 +191,7 @@ const glossary: Record<string, [string, string]> = {
   '消えていた': ['きえていた', 'đã tắt, đã biến mất'],
   '消えていなかった': ['きえていなかった', 'vẫn chưa tắt'],
   '消した': ['けした', 'đã tắt, đã xóa'],
-  '消していた': ['けしていた', 'đã tắt đi'],
+  '消していた': ['けしていた', 'đang dập, đang tắt (tại một thời điểm trong quá khứ)'],
   '減らそう': ['へらそう', 'hãy giảm'],
   '温めて': ['あたためて', 'hâm nóng'],
   '炒る': ['いる', 'rang'],
@@ -207,7 +207,7 @@ const glossary: Record<string, [string, string]> = {
   '私ならできる': ['わたしならできる', 'tôi có thể làm được'],
   '秘密': ['ひみつ', 'bí mật'],
   '移した': ['うつした', 'đã chuyển'],
-  '組んで': ['くんで', 'ghép, kết hợp (thể て)'],
+  '組んで': ['くんで', 'ghép, kết hợp, bắt chéo (thể て)'],
   '緑の山': ['みどりのやま', 'núi xanh'],
   '緑の建物': ['みどりのたてもの', 'tòa nhà màu xanh lá'],
   '美しい国': ['うつくしいくに', 'đất nước tươi đẹp'],
@@ -280,7 +280,7 @@ const glossary: Record<string, [string, string]> = {
   '驚いて': ['おどろいて', 'ngạc nhiên'],
   '驚かせよう': ['おどろかせよう', 'định làm ai bất ngờ'],
   '驚かせる': ['おどろかせる', 'làm cho bất ngờ'],
-  '驚こう': ['おどろこう', 'sẽ ngạc nhiên (dạng ý chí)'],
+  '驚こう': ['おどろこう', 'dù có ngạc nhiên (trong mẫu 驚こうと)'],
 };
 
 export function correctedTerm(word: string, reading: string) {
@@ -289,4 +289,54 @@ export function correctedTerm(word: string, reading: string) {
   if (!Object.hasOwn(glossary, term)) return;
   const [kana, meaning] = glossary[term];
   return { word: term, reading: kana, meaning };
+}
+
+// Short glosses should cover the senses illustrated on the cards.
+const lessonMeanings: Record<string, string> = {
+  '皮': 'da, vỏ',
+  'ごちそう': 'món ngon, bữa tiệc, sự chiêu đãi',
+  '生': 'tươi, sống, chưa qua chế biến',
+  '写す': 'chụp ảnh, sao chép',
+  '叩く': 'gõ, đánh, vỗ',
+  '生む': 'sinh ra, tạo ra',
+  'はやる': 'thịnh hành, lan rộng',
+  '片付く': 'được dọn gọn, được giải quyết xong',
+  '下げる': 'hạ xuống, giảm, cúi xuống',
+  '借り': 'món nợ, ơn phải trả',
+  '楽しみ': 'niềm vui, điều mong đợi',
+  '消極的な': 'thụ động, thiếu chủ động',
+  '結構な': 'khá nhiều, đáng kể, tốt',
+  '宣伝': 'quảng bá, quảng cáo, tuyên truyền',
+  '衝突': 'sự va chạm, xung đột',
+  '届ける': 'giao đến, trình báo',
+  '引く': 'kéo, trừ, tra từ điển',
+  '詰まる': 'đầy, chật, bị tắc',
+  '立てる': 'dựng lên, lập kế hoạch',
+  '破る': 'xé rách, phá vỡ, vi phạm',
+  '曲がる': 'cong, rẽ',
+  '流れる': 'chảy, trôi, vang lên',
+  'トレーニング': 'tập luyện, huấn luyện',
+  'うまい': 'ngon, giỏi, khéo',
+  '保存': 'lưu, bảo quản, bảo tồn',
+  '寄せる': 'đưa lại gần, kéo sát lại',
+  '重なる': 'chồng lên nhau, trùng nhau',
+  '抜ける': 'tuột, rụng, rời khỏi',
+  '付ける': 'gắn, đeo, thêm vào',
+  '合わせる': 'ghép lại, điều chỉnh cho khớp',
+  '夏日': 'ngày có nhiệt độ cao nhất từ 25°C trở lên',
+  '真夏日': 'ngày có nhiệt độ cao nhất từ 30°C trở lên',
+  '猛暑日': 'ngày có nhiệt độ cao nhất từ 35°C trở lên',
+  '冬日': 'ngày có nhiệt độ thấp nhất dưới 0°C',
+  '真冬日': 'ngày có nhiệt độ cao nhất dưới 0°C',
+  'グルメ': 'người sành ăn, món ngon',
+  '以降': 'kể từ mốc đó trở đi',
+  '微妙な': 'tinh tế, khó nhận ra, khó nói',
+  'でたらめ（な）': 'bừa bãi, vô căn cứ',
+  'つながる': 'được kết nối, nối với, dẫn đến',
+  '申請': 'nộp đơn, đề nghị xét duyệt',
+  'お礼': 'lời cảm ơn, sự đáp lễ',
+};
+
+export function lessonCardMeaning(word: string, original: string) {
+  return lessonMeanings[word] ?? original;
 }

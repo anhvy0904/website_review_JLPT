@@ -107,9 +107,11 @@ function CardContext({ word, reading, example, sense }: { word: string; reading:
     return () => { active = false; };
   }, [attempt]);
 
-  const context = data?.[sense ?? ('reading:' + word + ':' + reading)] ?? data?.[word];
+  const context = (sense ? data?.[sense] : undefined) ?? data?.['reading:' + word + ':' + reading] ?? data?.[word];
   const local = example?.ja && example.vi?.trim() ? example : undefined;
-  const sentence = sense ? local || context?.example : context?.example || local;
+  // Keep the reviewed sentence and its phrase together. A dialogue can use a
+  // different sense, or depend on another speaker's preceding line.
+  const sentence = context?.example ?? (data || error ? local : undefined);
   return <div className="space-y-3 rounded-2xl bg-white p-4 text-left text-slate-800">
     {!!context?.phrases.length && <div>
       <h3 className="text-sm font-extrabold text-emerald-800">Cụm từ thường gặp</h3>
