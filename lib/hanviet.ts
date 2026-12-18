@@ -1281,6 +1281,16 @@ export function isKanji(char: string): boolean {
   return /[\u4e00-\u9faf\u3400-\u4dbf]/.test(char);
 }
 
+function readingAt(chars: string[], index: number) {
+  const c = chars[index];
+  const before = chars[index - 1] ?? '';
+  const after = chars[index + 1] ?? '';
+  if (c === '長' && (/[成部社校課会隊院市村船店]/.test(before) || /[男女兄姉]/.test(after))) return 'TRƯỞNG';
+  if (c === '楽' && (before === '音' || /[器曲団譜]/.test(after))) return 'NHẠC';
+  if (c === '重' && /[なね]/.test(after)) return 'TRÙNG';
+  return KANJI_HANVIET_MAP[c];
+}
+
 /**
  * Trả về âm Hán Việt cho một từ hoặc cụm từ tiếng Nhật
  * Ví dụ:
@@ -1296,9 +1306,10 @@ export function getHanViet(text: string): string {
   const chars = Array.from(text);
   const result: string[] = [];
 
-  for (const c of chars) {
+  for (let index = 0; index < chars.length; index++) {
+    const c = chars[index];
     if (isKanji(c)) {
-      const hv = KANJI_HANVIET_MAP[c];
+      const hv = readingAt(chars, index);
       if (hv) {
         result.push(hv);
       } else {
@@ -1321,10 +1332,11 @@ export function getKanjiBreakdown(text: string): Array<{ kanji: string; hanViet:
   const items: Array<{ kanji: string; hanViet: string }> = [];
   const seen = new Set<string>();
 
-  for (const c of chars) {
+  for (let index = 0; index < chars.length; index++) {
+    const c = chars[index];
     if (isKanji(c) && !seen.has(c)) {
       seen.add(c);
-      const hv = KANJI_HANVIET_MAP[c] || "";
+      const hv = readingAt(chars, index) || "";
       items.push({ kanji: c, hanViet: hv });
     }
   }

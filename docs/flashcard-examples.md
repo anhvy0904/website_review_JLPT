@@ -1,460 +1,2515 @@
 # Ví dụ tự viết cho thẻ từ
 
-Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm cần nhớ.
+Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm cần nhớ. Bản dịch câu đứng trước nghĩa riêng của cụm.
 
 ## Từ và cụm từ
 
-- 【眼鏡をかけた*男性*】が窓を開けた。 — Người đàn ông đeo kính mở cửa sổ.
-- 【若い*男性*】が道を教えてくれた。 — Một người đàn ông trẻ chỉ đường cho tôi.
-- 【駅員の*女性*】が切符を確認した。 — Nữ nhân viên nhà ga kiểm tra vé.
-- 【*高齢*の祖父】は毎朝散歩する。 — Ông tôi tuổi đã cao nhưng sáng nào cũng đi bộ.
-- 姉は私より【三つ*年上*】です。 — Chị tôi hơn tôi ba tuổi.
-- 【*目上*の人】には敬語を使う。 — Tôi dùng kính ngữ với người trên.
-- 【部活の*先輩*】に相談した。 — Tôi hỏi ý kiến anh chị khóa trên trong câu lạc bộ.
-- 【*後輩*に仕事を教える】のは楽しい。 — Chỉ việc cho đàn em rất vui.
-- 【*上司*に報告する】前に資料を確認した。 — Tôi kiểm tra tài liệu trước khi báo cáo cấp trên.
-- 【*相手*の気持ち】を考えよう。 — Hãy nghĩ tới cảm xúc của người kia.
-- 【昔の*知り合い*】に会った。 — Tôi gặp một người quen cũ.
-- 【親しい*友人*】と旅行した。 — Tôi đi du lịch cùng bạn thân.
-- 兄とは【*仲*がいい】。 — Tôi rất thân với anh trai.
-- 【*生年月日*を記入して】ください。 — Hãy điền ngày tháng năm sinh.
-- 【妹の*誕生*】を家族で喜んだ。 — Cả nhà vui mừng khi em gái chào đời.
-- 【父と同じ*年*】に生まれたそうだ。 — Nghe nói bác ấy sinh cùng năm với bố tôi.
-- 私は【大阪*出身*】です。 — Tôi quê ở Osaka.
-- 夏に【*故郷*へ帰った】。 — Hè rồi tôi về quê.
-- 毎日【子供の*成長*】を感じる。 — Mỗi ngày tôi đều cảm nhận con mình lớn lên.
-- 弟は今年【*成人*になる】。 — Em trai tôi năm nay đến tuổi trưởng thành.
-- 【試験に*合格*した】ので、お祝いした。 — Tôi ăn mừng vì đã thi đỗ.
-- 書類に【*判*を押した】。 — Tôi đóng dấu lên giấy tờ.
-- 犬は【魚のにおいを*嗅ぐ*】。 — Chó ngửi mùi cá.
-- 【ドアを*叩く*音】がした。 — Có tiếng gõ cửa.
-- 【人を*殴る*】のはいけない。 — Không được đánh người khác.
-- 【急に*黙る*】と、みんなが心配するよ。 — Bạn đột nhiên im lặng thì mọi người sẽ lo đấy.
-- 【写真に*写る*】のが苦手です。 — Tôi ngại xuất hiện trong ảnh.
-- 【先生に*教わる*】ことは多い。 — Tôi học được nhiều điều từ thầy.
-- 【家族を*亡くす*悲しみ】は深い。 — Nỗi buồn mất người thân rất sâu sắc.
-- 毎朝、【駅で*すれ違う*人】がいる。 — Có một người tôi đi lướt qua mỗi sáng ở ga.
-- よく【鍵を*無くす*】ので、置き場所を決めた。 — Tôi hay mất chìa khóa nên đã chọn một chỗ cố định để chìa.
-- このみかんは簡単に【皮が*むける*】。 — Quả quýt này dễ tróc vỏ.
-- 【席が*空く*】まで待とう。 — Mình đợi đến khi có chỗ trống nhé.
-- 【通路を*空ける*】ようにお願いします。 — Xin hãy chừa lối đi.
-- 【経験を仕事に*役立てる*】ことができた。 — Tôi đã vận dụng được kinh nghiệm vào công việc.
-- 彼は【*平気な*顔】で入ってきた。 — Anh ấy ung dung bước vào.
-- 【*悔しい*思い】をした。 — Tôi đã trải qua cảm giác ấm ức.
-- 【*我儘な*お願い】でごめんね。 — Xin lỗi vì lời nhờ vả ích kỷ của tôi nhé.
-- それは【*当然な*のです】。 — Điều đó là đương nhiên.
-- 【*むだな*時間】を減らしたい。 — Tôi muốn giảm thời gian lãng phí.
-- スープを飲むと【体が*温まる*】。 — Uống súp vào thì cơ thể ấm lên.
-- 夜には【風が*弱まる*】そうだ。 — Nghe nói tối nay gió sẽ yếu đi.
-- 【母に*似る*】とよく言われます。 — Mọi người hay nói tôi giống mẹ.
-- 【声を父に*似せる*】のは難しい。 — Bắt chước giọng bố thật khó.
-- 【挨拶に*代える*】つもりで手紙を書いた。 — Tôi viết thư thay cho lời chào.
-- 【返事が*返る*】まで一日かかった。 — Phải mất một ngày mới có hồi âm.
-- 【指にとげが*刺さる*】と痛い。 — Bị gai đâm vào ngón tay thì đau.
-- 【虫を*殺す*】代わりに外へ逃がした。 — Thay vì giết con bọ tôi thả nó ra ngoài.
-- 雪で【道が*埋まる*】ことがある。 — Đường có khi bị tuyết vùi lấp.
-- 春には【草が*生える*】。 — Cỏ mọc vào mùa xuân.
-- 【ひざを*曲げる*】と少し痛い。 — Tôi hơi đau khi gập đầu gối.
-- 風が【枝を*揺らす*】。 — Gió lay cành cây.
-- 母は近所で【*パート*をしている】。 — Mẹ tôi làm bán thời gian gần nhà.
-- 【*ばらばらな*意見】を一つにまとめた。 — Tôi tập hợp những ý kiến rời rạc lại.
-- 【*ぼろぼろな*靴】を買い替えた。 — Tôi thay đôi giày rách tả tơi.
-- 新聞で【作家の*死亡*】を知った。 — Tôi biết tin nhà văn qua đời qua báo.
-- 【学生の*割合*】が高い町だ。 — Đây là thị trấn có tỷ lệ sinh viên cao.
-- 祖父から【*戦争*の話】を聞いた。 — Tôi nghe ông kể chuyện chiến tranh.
-- 【子供を*連れる*】なら、この公園がいい。 — Nếu dẫn trẻ đi cùng thì công viên này rất hợp.
-- 【友達に本を*薦める*】のが好きだ。 — Tôi thích giới thiệu sách cho bạn bè.
-- 【相手を*思いやる*気持ち】が大事だ。 — Biết quan tâm tới người khác rất quan trọng.
-- 【牛乳を*切らす*】ことが多い。 — Nhà tôi hay hết sữa.
-- 小さな成功を【自信に*つなげる*】。 — Tôi biến những thành công nhỏ thành sự tự tin.
-- 雨で【工事が*延びる*】そうだ。 — Nghe nói công trình sẽ kéo dài do mưa.
-- 【全員が*そろう*】まで待つ。 — Tôi đợi đến khi đông đủ mọi người.
-- 違う色の【糸が*混ざる*】こともある。 — Đôi khi chỉ khác màu bị trộn lẫn.
-- 【赤と青を*混ぜる*】と紫になる。 — Trộn đỏ với xanh lam sẽ ra tím.
-- 【送料を*含める*】と千円です。 — Tính cả phí vận chuyển là một nghìn yên.
-- 【ご飯が*炊ける*】まであと五分です。 — Còn năm phút nữa cơm sẽ chín.
-- 【野菜を*蒸す*】と甘みが出る。 — Hấp rau củ làm vị ngọt nổi bật.
-- 【*互いに*助け合う】ことが大切だ。 — Điều quan trọng là giúp đỡ lẫn nhau.
-- 【電話*または*メール】でご連絡ください。 — Hãy liên hệ qua điện thoại hoặc thư điện tử.
-- 警察は【*犯人*を捜している】。 — Cảnh sát đang tìm thủ phạm.
-- 【子供を思う*父親*】の気持ちが分かった。 — Tôi hiểu tấm lòng người cha thương con.
-- 【*父親*になる】友人に花を贈った。 — Tôi tặng hoa cho người bạn sắp làm bố.
-- 【料理が得意な*母親*】に教わった。 — Tôi được mẹ, một người nấu ăn giỏi, chỉ dạy.
-- 【三姉妹の*長女*】は大学生だ。 — Chị cả trong ba chị em là sinh viên.
-- 【*長男*の誕生日】にケーキを作った。 — Tôi làm bánh nhân ngày sinh nhật con trai cả.
-- 【*次女*の入学式】に出席した。 — Tôi dự lễ nhập học của con gái thứ hai.
-- 【*次男*の部屋】は二階にある。 — Phòng của con trai thứ hai ở tầng trên.
-- 【返事を待って*いらいら*する】。 — Tôi sốt ruột chờ hồi âm.
-- 朝から【胃が*むかむか*する】。 — Từ sáng tôi đã thấy buồn nôn.
-- 【窓側の*空席*】を探した。 — Tôi tìm ghế trống bên cửa sổ.
-- 【*飛行機*に乗る】のは初めてだ。 — Đây là lần đầu tôi đi máy bay.
+- 【眼鏡をかけた*男性*】が窓を開けた。 — Người đàn ông đeo kính mở cửa sổ. — người đàn ông đeo kính
+- 【若い*男性*】が道を教えてくれた。 — Một người đàn ông trẻ chỉ đường cho tôi. — người đàn ông trẻ
+- 【駅員の*女性*】が切符を確認した。 — Nữ nhân viên nhà ga kiểm tra vé. — nữ nhân viên nhà ga
+- 【*高齢*の祖父】は毎朝散歩する。 — Ông tôi tuổi đã cao nhưng sáng nào cũng đi bộ. — ông đã cao tuổi
+- 姉は私より【三つ*年上*】です。 — Chị tôi hơn tôi ba tuổi. — hơn ba tuổi
+- 【*目上*の人】には敬語を使う。 — Tôi dùng kính ngữ với người trên. — người bề trên
+- 【部活の*先輩*】に相談した。 — Tôi hỏi ý kiến anh chị khóa trên trong câu lạc bộ. — đàn anh trong câu lạc bộ
+- 【*後輩*に仕事を教える】のは楽しい。 — Chỉ việc cho đàn em rất vui. — chỉ việc cho đàn em
+- 【*上司*に報告する】前に資料を確認した。 — Tôi kiểm tra tài liệu trước khi báo cáo cấp trên. — báo cáo cấp trên
+- 【*相手*の気持ち】を考えよう。 — Hãy nghĩ tới cảm xúc của người kia. — cảm xúc của đối phương
+- 【昔の*知り合い*】に会った。 — Tôi gặp một người quen cũ. — người quen cũ
+- 【親しい*友人*】と旅行した。 — Tôi đi du lịch cùng bạn thân. — bạn thân
+- 兄とは【*仲*がいい】。 — Tôi rất thân với anh trai. — thân nhau
+- 【*生年月日*を記入して】ください。 — Hãy điền ngày tháng năm sinh. — điền ngày sinh
+- 【妹の*誕生*】を家族で喜んだ。 — Cả nhà vui mừng khi em gái chào đời. — sự chào đời của em gái
+- 【父と同じ*年*】に生まれたそうだ。 — Nghe nói bác ấy sinh cùng năm với bố tôi. — cùng năm với bố
+- 私は【大阪*出身*】です。 — Tôi quê ở Osaka. — quê ở Osaka
+- 夏に【*故郷*へ帰った】。 — Hè rồi tôi về quê. — đã về quê
+- 毎日【子供の*成長*】を感じる。 — Mỗi ngày tôi đều cảm nhận con mình lớn lên. — sự lớn lên của trẻ
+- 弟は今年【*成人*になる】。 — Em trai tôi năm nay đến tuổi trưởng thành. — đến tuổi trưởng thành
+- 【試験に*合格*した】ので、お祝いした。 — Tôi ăn mừng vì đã thi đỗ. — đã thi đỗ
+- 書類に【*判*を押した】。 — Tôi đóng dấu lên giấy tờ. — đã đóng dấu
+- 犬は【魚のにおいを*嗅ぐ*】。 — Chó ngửi mùi cá. — ngửi mùi cá
+- 【ドアを*叩く*音】がした。 — Có tiếng gõ cửa. — tiếng gõ cửa
+- 【人を*殴る*】のはいけない。 — Không được đánh người khác. — đánh người
+- 【急に*黙る*】と、みんなが心配するよ。 — Bạn đột nhiên im lặng thì mọi người sẽ lo đấy. — đột nhiên im lặng
+- 【写真に*写る*】のが苦手です。 — Tôi ngại xuất hiện trong ảnh. — xuất hiện trong ảnh
+- 【先生に*教わる*】ことは多い。 — Tôi học được nhiều điều từ thầy. — học từ thầy cô
+- 【家族を*亡くす*悲しみ】は深い。 — Nỗi buồn mất người thân rất sâu sắc. — nỗi buồn mất người thân
+- 毎朝、【駅で*すれ違う*人】がいる。 — Có một người tôi đi lướt qua mỗi sáng ở ga. — người đi lướt qua ở ga
+- よく【鍵を*無くす*】ので、置き場所を決めた。 — Tôi hay mất chìa khóa nên đã chọn một chỗ cố định để chìa. — làm mất chìa khóa
+- このみかんは簡単に【皮が*むける*】。 — Quả quýt này dễ tróc vỏ. — vỏ tróc ra
+- 【席が*空く*】まで待とう。 — Mình đợi đến khi có chỗ trống nhé. — ghế trống ra
+- 【通路を*空ける*】ようにお願いします。 — Xin hãy chừa lối đi. — chừa lối đi
+- 【経験を仕事に*役立てる*】ことができた。 — Tôi đã vận dụng được kinh nghiệm vào công việc. — vận dụng kinh nghiệm vào công việc
+- 彼は【*平気な*顔】で入ってきた。 — Anh ấy ung dung bước vào. — vẻ mặt thản nhiên
+- 【*悔しい*思い】をした。 — Tôi đã trải qua cảm giác ấm ức. — cảm giác ấm ức
+- 【*我儘な*お願い】でごめんね。 — Xin lỗi vì lời nhờ vả ích kỷ của tôi nhé. — lời nhờ vả ích kỷ
+- それは【*当然な*のです】。 — Điều đó là đương nhiên. — là lẽ đương nhiên
+- 【*むだな*時間】を減らしたい。 — Tôi muốn giảm thời gian lãng phí. — thời gian lãng phí
+- スープを飲むと【体が*温まる*】。 — Uống súp vào thì cơ thể ấm lên. — cơ thể ấm lên
+- 夜には【風が*弱まる*】そうだ。 — Nghe nói tối nay gió sẽ yếu đi. — gió yếu đi
+- 【母に*似る*】とよく言われます。 — Mọi người hay nói tôi giống mẹ. — giống mẹ
+- 【声を父に*似せる*】のは難しい。 — Bắt chước giọng bố thật khó. — bắt chước giọng bố
+- 【挨拶に*代える*】つもりで手紙を書いた。 — Tôi viết thư thay cho lời chào. — thay lời chào
+- 【返事が*返る*】まで一日かかった。 — Phải mất một ngày mới có hồi âm. — có hồi âm
+- 【指にとげが*刺さる*】と痛い。 — Bị gai đâm vào ngón tay thì đau. — gai đâm vào ngón tay
+- 【虫を*殺す*】代わりに外へ逃がした。 — Thay vì giết con bọ tôi thả nó ra ngoài. — giết côn trùng
+- 雪で【道が*埋まる*】ことがある。 — Đường có khi bị tuyết vùi lấp. — đường bị vùi lấp
+- 春には【草が*生える*】。 — Cỏ mọc vào mùa xuân. — cỏ mọc
+- 【ひざを*曲げる*】と少し痛い。 — Tôi hơi đau khi gập đầu gối. — gập đầu gối
+- 風が【枝を*揺らす*】。 — Gió lay cành cây. — làm cành cây rung rinh
+- 母は近所で【*パート*をしている】。 — Mẹ tôi làm bán thời gian gần nhà. — đang làm bán thời gian
+- 【*ばらばらな*意見】を一つにまとめた。 — Tôi tập hợp những ý kiến rời rạc lại. — những ý kiến rời rạc
+- 【*ぼろぼろな*靴】を買い替えた。 — Tôi thay đôi giày rách tả tơi. — đôi giày rách tả tơi
+- 新聞で【作家の*死亡*】を知った。 — Tôi biết tin nhà văn qua đời qua báo. — cái chết của nhà văn
+- 【学生の*割合*】が高い町だ。 — Đây là thị trấn có tỷ lệ sinh viên cao. — tỷ lệ sinh viên
+- 祖父から【*戦争*の話】を聞いた。 — Tôi nghe ông kể chuyện chiến tranh. — chuyện chiến tranh
+- 【子供を*連れる*】なら、この公園がいい。 — Nếu dẫn trẻ đi cùng thì công viên này rất hợp. — dẫn trẻ đi cùng
+- 【友達に本を*薦める*】のが好きだ。 — Tôi thích giới thiệu sách cho bạn bè. — giới thiệu sách cho bạn
+- 【相手を*思いやる*気持ち】が大事だ。 — Biết quan tâm tới người khác rất quan trọng. — tấm lòng biết nghĩ cho người khác
+- 【牛乳を*切らす*】ことが多い。 — Nhà tôi hay hết sữa. — dùng hết sữa
+- 小さな成功を【自信に*つなげる*】。 — Tôi biến những thành công nhỏ thành sự tự tin. — tạo thành sự tự tin
+- 雨で【工事が*延びる*】そうだ。 — Nghe nói công trình sẽ kéo dài do mưa. — công trình kéo dài
+- 【全員が*そろう*】まで待つ。 — Tôi đợi đến khi đông đủ mọi người. — mọi người có mặt đông đủ
+- 違う色の【糸が*混ざる*】こともある。 — Đôi khi chỉ khác màu bị trộn lẫn. — chỉ bị lẫn vào
+- 【赤と青を*混ぜる*】と紫になる。 — Trộn đỏ với xanh lam sẽ ra tím. — trộn màu đỏ và xanh lam
+- 【送料を*含める*】と千円です。 — Tính cả phí vận chuyển là một nghìn yên. — tính cả phí vận chuyển
+- 【ご飯が*炊ける*】まであと五分です。 — Còn năm phút nữa cơm sẽ chín. — cơm chín
+- 【野菜を*蒸す*】と甘みが出る。 — Hấp rau củ làm vị ngọt nổi bật. — hấp rau củ
+- 【*互いに*助け合う】ことが大切だ。 — Điều quan trọng là giúp đỡ lẫn nhau. — giúp đỡ lẫn nhau
+- 【電話*または*メール】でご連絡ください。 — Hãy liên hệ qua điện thoại hoặc thư điện tử. — điện thoại hoặc email
+- 警察は【*犯人*を捜している】。 — Cảnh sát đang tìm thủ phạm. — đang tìm thủ phạm
+- 【子供を思う*父親*】の気持ちが分かった。 — Tôi hiểu tấm lòng người cha thương con. — người cha thương con
+- 【*父親*になる】友人に花を贈った。 — Tôi tặng hoa cho người bạn sắp làm bố. — trở thành cha
+- 【料理が得意な*母親*】に教わった。 — Tôi được mẹ, một người nấu ăn giỏi, chỉ dạy. — người mẹ nấu ăn giỏi
+- 【三姉妹の*長女*】は大学生だ。 — Chị cả trong ba chị em là sinh viên. — chị cả trong ba chị em
+- 【*長男*の誕生日】にケーキを作った。 — Tôi làm bánh nhân ngày sinh nhật con trai cả. — sinh nhật con trai cả
+- 【*次女*の入学式】に出席した。 — Tôi dự lễ nhập học của con gái thứ hai. — lễ nhập học của con gái thứ hai
+- 【*次男*の部屋】は二階にある。 — Phòng của con trai thứ hai ở tầng trên. — phòng con trai thứ hai
+- 【返事を待って*いらいら*する】。 — Tôi sốt ruột chờ hồi âm. — sốt ruột chờ hồi âm
+- 朝から【胃が*むかむか*する】。 — Từ sáng tôi đã thấy buồn nôn. — cồn cào buồn nôn
+- 【窓側の*空席*】を探した。 — Tôi tìm ghế trống bên cửa sổ. — ghế trống bên cửa sổ
+- 【*飛行機*に乗る】のは初めてだ。 — Đây là lần đầu tôi đi máy bay. — lên máy bay
 
-- 二人で【チームを*組む*】ことにした。 — Hai người quyết định lập một đội.
-- 【旅行の*翌週*】に試験がある。 — Tuần sau chuyến đi tôi có kỳ thi.
-- 習った文法を【会話に*応用して*】みた。 — Tôi thử áp dụng ngữ pháp đã học vào hội thoại.
-- 島の【*全人口*の半分】が港の近くに住む。 — Nửa dân số trên đảo sống gần cảng.
-- 【*全*社員】が研修を受けた。 — Toàn bộ nhân viên đã tham gia tập huấn.
-- 【*父の弟*の家】は駅に近い。 — Nhà chú tôi gần ga.
-- 【*母の姉*の店】で手伝った。 — Tôi phụ việc ở cửa hàng của bác gái bên ngoại.
-- 【*兄の子ども*たち】と遊んだ。 — Tôi chơi cùng các con của anh trai.
-- 【*娘の息子*と散歩する】のが楽しみだ。 — Tôi thích đi dạo với cháu trai bên con gái.
-- 【*さっき始めた*ばかり】だよ。 — Tôi vừa mới bắt đầu thôi.
-- 【小さな音にも*すぐ驚く*】猫だ。 — Chú mèo dễ giật mình dù chỉ có tiếng động nhỏ.
-- 妹は【冗談を聞くと*すぐ笑う*】。 — Em tôi cứ nghe chuyện đùa là cười ngay.
-- 弟は【負けると*すぐ泣く*】。 — Em trai tôi cứ thua là khóc ngay.
-- 【*アンケート用紙*を配る】のを手伝った。 — Tôi giúp phát phiếu khảo sát.
-- 【文章を*区切る*】位置を変えた。 — Tôi đổi chỗ ngắt câu.
-- 【*なだらか*な丘】を歩いた。 — Tôi đi bộ trên đồi thoai thoải.
-- 【傘の骨が*折れています*】。 — Nan ô bị gãy rồi.
-- 【細い枝が*折れそうです*】。 — Cành nhỏ có vẻ sắp gãy.
-- 【鉛筆の芯が*折れたんです*】。 — Ruột bút chì bị gãy rồi.
-- 【変更を*お知らせして*】ください。 — Xin hãy thông báo thay đổi.
-- 【今年の*観客数*】は去年より多い。 — Lượng khán giả năm nay đông hơn năm trước.
-- 【間違いに*気がつく*】のが遅かった。 — Tôi nhận ra lỗi hơi muộn.
-- 妹に【自分で切符を*買わせたい*】。 — Tôi muốn để em gái tự mua vé.
-- 【新しい靴を*買っていい*】ですか。 — Tôi mua giày mới được không?
-- 【道具の*使いやすさ*】を比べた。 — Tôi so sánh độ dễ dùng của các dụng cụ.
-- 【白い*柔道着*】を洗った。 — Tôi giặt bộ võ phục judo trắng.
-- 【大会の*参加料*】を払った。 — Tôi đóng phí tham gia giải đấu.
-- 【自信を*とり返して*】ほしい。 — Tôi mong bạn lấy lại tự tin.
-- 今日は【*特別に*許可した】。 — Hôm nay tôi đặc cách cho phép.
-- 大勢の人に【到着を*待たれて*】いた。 — Rất nhiều người đã đợi tôi đến.
-- 【受付で*待たせられて*】困った。 — Tôi khổ sở vì bị bắt chờ ở quầy lễ tân.
-- 【ジュースを*冷やしている*】ところだ。 — Tôi đang ướp lạnh nước trái cây.
-- 【お茶を*冷やしておく*】ね。 — Để tôi ướp lạnh trà sẵn nhé.
-- 【水はもう*冷やしてある*】よ。 — Nước đã được làm lạnh sẵn rồi.
-- 午後から【京都に*向かうらしい*】。 — Nghe nói chiều nay họ sẽ đi Kyoto.
-- 【先頭の選手を*追い抜く*】のは難しい。 — Vượt vận động viên dẫn đầu rất khó.
-- 【前の人を*追い抜こう*】とした。 — Tôi định vượt người phía trước.
-- 【ライバルを*追い抜きたい*】と思う。 — Tôi muốn vượt qua đối thủ.
-- 【二人を*追い抜いて*】一位になった。 — Tôi vượt hai người và về nhất.
-- 【私の*存じる*限り】では初めてです。 — Theo tôi được biết thì đây là lần đầu.
-- 【その件は*存じています*】。 — Tôi đã biết việc đó.
-- 【その*国へ行けば*】本場の味が楽しめる。 — Đến nước ấy sẽ được thưởng thức hương vị bản địa.
-- 【日本語を仕事で*使いたいです*】。 — Tôi muốn dùng tiếng Nhật trong công việc.
-- 【急に言われても*困ります*】。 — Anh nói đột ngột thế tôi khó xử lắm.
-- 【*遂に*完成した】作品を見た。 — Tôi đã xem tác phẩm cuối cùng cũng hoàn thành.
-- 【*大きい木*の下】で休んだ。 — Tôi nghỉ dưới gốc cây to.
-- ここは【静かな*森のような所*】だ。 — Nơi này yên tĩnh như một khu rừng.
-- 窓から【*緑の山*が見える】。 — Từ cửa sổ nhìn thấy núi xanh.
-- 【駅前の*緑の建物*】が図書館だ。 — Tòa nhà màu xanh trước ga là thư viện.
-- 【髪を*束ねる*】のにゴムを使う。 — Tôi dùng dây chun để buộc tóc.
-- 【権力者に*阿ねて*】はいけない。 — Không nên xu nịnh người có quyền.
-- ケーキを【三*等分*する】。 — Tôi chia bánh thành ba phần bằng nhau.
-- 【地道な*努力が必要な*仕事】だ。 — Công việc này cần nỗ lực bền bỉ.
-- 【*10以上*の数字】を選ぶ。 — Chọn một số từ 10 trở lên.
-- 【道具が*揃う*】まで待つ。 — Tôi đợi đến khi đủ dụng cụ.
-- 【家族が*全員集まった*】。 — Cả nhà đã có mặt đông đủ.
-- 【明かりが*消えていた*】ので帰った。 — Đèn đã tắt nên tôi ra về.
-- 【ここに*住んでもいい*】ですか。 — Tôi có thể sống ở đây không?
-- 【牛乳が*飲めなくて*】困った。 — Tôi khổ sở vì không uống được sữa.
-- 【薬が*飲めないと*】きは相談してください。 — Hãy hỏi ý kiến khi bạn không uống được thuốc.
-- 【コーヒーが*飲めなければ*】お茶はどうですか。 — Nếu bạn không uống được cà phê thì trà nhé?
-- 【*長く使える*道具】を選ぶ。 — Tôi chọn dụng cụ dùng được lâu.
-- 【*品質のいい*布】を買った。 — Tôi mua vải chất lượng tốt.
-- 【先生に*言われたから*】やってみた。 — Vì thầy dặn nên tôi thử làm.
-- 【この色が*気に入ったら*】教えてね。 — Nếu thích màu này hãy cho tôi biết nhé.
-- 【*例えば*こんな方法】があります。 — Chẳng hạn có cách như thế này.
-- 【木の*碁盤*】を机に置いた。 — Tôi đặt bàn cờ vây bằng gỗ lên bàn.
-- 【お寺の御*朱印*】を集めている。 — Tôi đang sưu tầm ấn đỏ của các chùa.
-- 【猫の背中に*触った*】。 — Tôi chạm vào lưng mèo.
-- 朝、【庭を*掃いた*】。 — Buổi sáng tôi quét sân.
-- 【気持ちの*伝え合い*】を大切にする。 — Tôi coi trọng việc chia sẻ cảm xúc với nhau.
-- 【お互いの*ゆずり合い*】が大切だ。 — Điều quan trọng là nhường nhịn lẫn nhau.
-- 【*乗りこし*の精算】をした。 — Tôi trả thêm tiền đi quá ga.
-- 【費用の*計算書*】を確認した。 — Tôi kiểm tra bảng tính chi phí.
-- 【計画を*すぐ実行した*】。 — Tôi thực hiện kế hoạch ngay.
-- 【宿題は*今はやらない*】よ。 — Giờ tôi chưa làm bài tập đâu.
-- 【*少しおくれて*到着した】。 — Tôi đến hơi muộn.
-- 【父の*生まれた所*】を訪ねた。 — Tôi đến thăm nơi bố sinh ra.
-- 【次に*行きたい所*】は奈良だ。 — Nơi tôi muốn đến tiếp theo là Nara.
-- 【友達に*会えなかった*】のが残念だ。 — Tôi tiếc vì không gặp được bạn.
-- 誰が【どんなに*驚こう*と】決心は変わらない。 — Dù ai có kinh ngạc đến đâu tôi vẫn giữ quyết định.
-- 【妹を*驚かせよう*】と花を用意した。 — Tôi chuẩn bị hoa để làm em gái bất ngờ.
-- 【ごまを*炒る*】といい香りがする。 — Rang vừng lên sẽ thấy thơm.
-- 弟は【朝もパンを*食べるらしく*】、毎日パンを買う。 — Hình như em trai cũng ăn bánh mì buổi sáng nên ngày nào cũng mua.
-- 【まだ使える物が*捨てられる*】のは残念だ。 — Thật tiếc khi đồ còn dùng được lại bị vứt đi.
-- 【一度で*覚えられる*歌】だ。 — Bài hát này nghe một lần là nhớ được.
-- 【*それと同時に*出発した】。 — Cùng lúc đó tôi lên đường.
-- 【*世界共通言語*としての英語】を学ぶ。 — Tôi học tiếng Anh như một ngôn ngữ chung của thế giới.
-- 【満開の*桜の美しさ*】に感動した。 — Tôi xúc động trước vẻ đẹp hoa anh đào nở rộ.
-- 【*本当の国際人*とは】どんな人だろう。 — Thế nào là một công dân quốc tế thực thụ?
-- 【*日本人の感性*について】本を読んだ。 — Tôi đọc sách về cảm quan của người Nhật.
-- 【世界の*数億人*】がこの競技を楽しむ。 — Hàng trăm triệu người trên thế giới yêu thích môn thể thao này.
-- 【子猫を*救おう*】と手を伸ばした。 — Tôi đưa tay ra để cứu mèo con.
-- 【*年始*の挨拶】に出かけた。 — Tôi đi chúc Tết đầu năm.
+- 二人で【チームを*組む*】ことにした。 — Hai người quyết định lập một đội. — lập đội
+- 【旅行の*翌週*】に試験がある。 — Tuần sau chuyến đi tôi có kỳ thi. — tuần sau chuyến đi
+- 習った文法を【会話に*応用して*】みた。 — Tôi thử áp dụng ngữ pháp đã học vào hội thoại. — áp dụng vào hội thoại
+- 島の【*全人口*の半分】が港の近くに住む。 — Nửa dân số trên đảo sống gần cảng. — một nửa tổng dân số
+- 【*全*社員】が研修を受けた。 — Toàn bộ nhân viên đã tham gia tập huấn. — toàn thể nhân viên
+- 【*父の弟*の家】は駅に近い。 — Nhà chú tôi gần ga. — nhà chú ruột
+- 【*母の姉*の店】で手伝った。 — Tôi phụ việc ở cửa hàng của bác gái bên ngoại. — cửa hàng của bác gái bên ngoại
+- 【*兄の子ども*たち】と遊んだ。 — Tôi chơi cùng các con của anh trai. — các con của anh trai
+- 【*娘の息子*と散歩する】のが楽しみだ。 — Tôi thích đi dạo với cháu trai bên con gái. — đi dạo với cháu trai bên ngoại
+- 【*さっき始めた*ばかり】だよ。 — Tôi vừa mới bắt đầu thôi. — chỉ vừa mới bắt đầu
+- 【小さな音にも*すぐ驚く*】猫だ。 — Chú mèo dễ giật mình dù chỉ có tiếng động nhỏ. — dễ giật mình cả vì tiếng động nhỏ
+- 妹は【冗談を聞くと*すぐ笑う*】。 — Em tôi cứ nghe chuyện đùa là cười ngay. — nghe chuyện đùa là cười ngay
+- 弟は【負けると*すぐ泣く*】。 — Em trai tôi cứ thua là khóc ngay. — thua là khóc ngay
+- 【*アンケート用紙*を配る】のを手伝った。 — Tôi giúp phát phiếu khảo sát. — phát phiếu khảo sát
+- 【文章を*区切る*】位置を変えた。 — Tôi đổi chỗ ngắt câu. — ngắt đoạn văn
+- 【*なだらか*な丘】を歩いた。 — Tôi đi bộ trên đồi thoai thoải. — đồi thoai thoải
+- 【傘の骨が*折れています*】。 — Nan ô bị gãy rồi. — nan ô đang bị gãy
+- 【細い枝が*折れそうです*】。 — Cành nhỏ có vẻ sắp gãy. — cành nhỏ sắp gãy
+- 【鉛筆の芯が*折れたんです*】。 — Ruột bút chì bị gãy rồi. — ruột bút chì đã gãy
+- 【変更を*お知らせして*】ください。 — Xin hãy thông báo thay đổi. — thông báo thay đổi
+- 【今年の*観客数*】は去年より多い。 — Lượng khán giả năm nay đông hơn năm trước. — lượng khán giả năm nay
+- 【間違いに*気がつく*】のが遅かった。 — Tôi nhận ra lỗi hơi muộn. — nhận ra lỗi
+- 妹に【自分で切符を*買わせたい*】。 — Tôi muốn để em gái tự mua vé. — muốn để ai đó tự mua vé
+- 【新しい靴を*買っていい*】ですか。 — Tôi mua giày mới được không? — được phép mua giày mới
+- 【道具の*使いやすさ*】を比べた。 — Tôi so sánh độ dễ dùng của các dụng cụ. — tính dễ dùng của dụng cụ
+- 【白い*柔道着*】を洗った。 — Tôi giặt bộ võ phục judo trắng. — võ phục judo trắng
+- 【大会の*参加料*】を払った。 — Tôi đóng phí tham gia giải đấu. — phí tham gia giải đấu
+- 【自信を*とり返して*】ほしい。 — Tôi mong bạn lấy lại tự tin. — lấy lại tự tin
+- 今日は【*特別に*許可した】。 — Hôm nay tôi đặc cách cho phép. — đã đặc cách cho phép
+- 大勢の人に【到着を*待たれて*】いた。 — Rất nhiều người đã đợi tôi đến. — được chờ đón khi đến nơi
+- 【受付で*待たせられて*】困った。 — Tôi khổ sở vì bị bắt chờ ở quầy lễ tân. — bị bắt chờ ở quầy lễ tân
+- 【ジュースを*冷やしている*】ところだ。 — Tôi đang ướp lạnh nước trái cây. — đang ướp lạnh nước trái cây
+- 【お茶を*冷やしておく*】ね。 — Để tôi ướp lạnh trà sẵn nhé. — ướp lạnh trà sẵn
+- 【水はもう*冷やしてある*】よ。 — Nước đã được làm lạnh sẵn rồi. — nước đã được làm lạnh sẵn
+- 午後から【京都に*向かうらしい*】。 — Nghe nói chiều nay họ sẽ đi Kyoto. — hình như sẽ đi Kyoto
+- 【先頭の選手を*追い抜く*】のは難しい。 — Vượt vận động viên dẫn đầu rất khó. — vượt vận động viên dẫn đầu
+- 【前の人を*追い抜こう*】とした。 — Tôi định vượt người phía trước. — định vượt người phía trước
+- 【ライバルを*追い抜きたい*】と思う。 — Tôi muốn vượt qua đối thủ. — muốn vượt đối thủ
+- 【二人を*追い抜いて*】一位になった。 — Tôi vượt hai người và về nhất. — vượt qua hai người
+- 【私の*存じる*限り】では初めてです。 — Theo tôi được biết thì đây là lần đầu. — theo tôi được biết
+- 【その件は*存じています*】。 — Tôi đã biết việc đó. — tôi đã biết việc đó
+- 【その*国へ行けば*】本場の味が楽しめる。 — Đến nước ấy sẽ được thưởng thức hương vị bản địa. — nếu đến nước đó
+- 【日本語を仕事で*使いたいです*】。 — Tôi muốn dùng tiếng Nhật trong công việc. — muốn dùng tiếng Nhật trong công việc
+- 【急に言われても*困ります*】。 — Anh nói đột ngột thế tôi khó xử lắm. — bị nói đột ngột thì khó xử
+- 【*遂に*完成した】作品を見た。 — Tôi đã xem tác phẩm cuối cùng cũng hoàn thành. — cuối cùng đã hoàn thành
+- 【*大きい木*の下】で休んだ。 — Tôi nghỉ dưới gốc cây to. — dưới gốc cây to
+- ここは【静かな*森のような所*】だ。 — Nơi này yên tĩnh như một khu rừng. — nơi yên tĩnh như rừng
+- 窓から【*緑の山*が見える】。 — Từ cửa sổ nhìn thấy núi xanh. — nhìn thấy núi xanh
+- 【駅前の*緑の建物*】が図書館だ。 — Tòa nhà màu xanh trước ga là thư viện. — tòa nhà màu xanh trước ga
+- 【髪を*束ねる*】のにゴムを使う。 — Tôi dùng dây chun để buộc tóc. — buộc tóc
+- 【権力者に*阿ねて*】はいけない。 — Không nên xu nịnh người có quyền. — xu nịnh người có quyền
+- ケーキを【三*等分*する】。 — Tôi chia bánh thành ba phần bằng nhau. — chia ba phần bằng nhau
+- 【地道な*努力が必要な*仕事】だ。 — Công việc này cần nỗ lực bền bỉ. — công việc cần nỗ lực bền bỉ
+- 【*10以上*の数字】を選ぶ。 — Chọn một số từ 10 trở lên. — số từ mười trở lên
+- 【道具が*揃う*】まで待つ。 — Tôi đợi đến khi đủ dụng cụ. — có đủ dụng cụ
+- 【家族が*全員集まった*】。 — Cả nhà đã có mặt đông đủ. — cả nhà đã tụ họp đông đủ
+- 【明かりが*消えていた*】ので帰った。 — Đèn đã tắt nên tôi ra về. — đèn đã tắt
+- 【ここに*住んでもいい*】ですか。 — Tôi có thể sống ở đây không? — được phép sống ở đây
+- 【牛乳が*飲めなくて*】困った。 — Tôi khổ sở vì không uống được sữa. — không uống được sữa
+- 【薬が*飲めないと*】きは相談してください。 — Hãy hỏi ý kiến khi bạn không uống được thuốc. — nếu không uống được thuốc
+- 【コーヒーが*飲めなければ*】お茶はどうですか。 — Nếu bạn không uống được cà phê thì trà nhé? — nếu không uống được cà phê
+- 【*長く使える*道具】を選ぶ。 — Tôi chọn dụng cụ dùng được lâu. — dụng cụ dùng được lâu
+- 【*品質のいい*布】を買った。 — Tôi mua vải chất lượng tốt. — vải chất lượng tốt
+- 【先生に*言われたから*】やってみた。 — Vì thầy dặn nên tôi thử làm. — vì thầy cô dặn
+- 【この色が*気に入ったら*】教えてね。 — Nếu thích màu này hãy cho tôi biết nhé. — nếu thích màu này
+- 【*例えば*こんな方法】があります。 — Chẳng hạn có cách như thế này. — ví dụ như cách này
+- 【木の*碁盤*】を机に置いた。 — Tôi đặt bàn cờ vây bằng gỗ lên bàn. — bàn cờ vây bằng gỗ
+- 【お寺の御*朱印*】を集めている。 — Tôi đang sưu tầm ấn đỏ của các chùa. — ấn đỏ của chùa
+- 【猫の背中に*触った*】。 — Tôi chạm vào lưng mèo. — đã chạm vào lưng mèo
+- 朝、【庭を*掃いた*】。 — Buổi sáng tôi quét sân. — đã quét sân
+- 【気持ちの*伝え合い*】を大切にする。 — Tôi coi trọng việc chia sẻ cảm xúc với nhau. — việc chia sẻ cảm xúc
+- 【お互いの*ゆずり合い*】が大切だ。 — Điều quan trọng là nhường nhịn lẫn nhau. — sự nhường nhịn lẫn nhau
+- 【*乗りこし*の精算】をした。 — Tôi trả thêm tiền đi quá ga. — thanh toán tiền đi quá ga
+- 【費用の*計算書*】を確認した。 — Tôi kiểm tra bảng tính chi phí. — bảng tính chi phí
+- 【計画を*すぐ実行した*】。 — Tôi thực hiện kế hoạch ngay. — đã thực hiện kế hoạch ngay
+- 【宿題は*今はやらない*】よ。 — Giờ tôi chưa làm bài tập đâu. — giờ chưa làm bài tập
+- 【*少しおくれて*到着した】。 — Tôi đến hơi muộn. — đã đến hơi muộn
+- 【父の*生まれた所*】を訪ねた。 — Tôi đến thăm nơi bố sinh ra. — nơi bố sinh ra
+- 【次に*行きたい所*】は奈良だ。 — Nơi tôi muốn đến tiếp theo là Nara. — nơi muốn đến tiếp theo
+- 【友達に*会えなかった*】のが残念だ。 — Tôi tiếc vì không gặp được bạn. — đã không gặp được bạn
+- 誰が【どんなに*驚こう*と】決心は変わらない。 — Dù ai có kinh ngạc đến đâu tôi vẫn giữ quyết định. — dù kinh ngạc đến đâu
+- 【妹を*驚かせよう*】と花を用意した。 — Tôi chuẩn bị hoa để làm em gái bất ngờ. — định làm em gái bất ngờ
+- 【ごまを*炒る*】といい香りがする。 — Rang vừng lên sẽ thấy thơm. — rang vừng
+- 弟は【朝もパンを*食べるらしく*】、毎日パンを買う。 — Hình như em trai cũng ăn bánh mì buổi sáng nên ngày nào cũng mua. — hình như buổi sáng cũng ăn bánh mì
+- 【まだ使える物が*捨てられる*】のは残念だ。 — Thật tiếc khi đồ còn dùng được lại bị vứt đi. — đồ còn dùng được bị vứt đi
+- 【一度で*覚えられる*歌】だ。 — Bài hát này nghe một lần là nhớ được. — bài hát nghe một lần là nhớ
+- 【*それと同時に*出発した】。 — Cùng lúc đó tôi lên đường. — đã khởi hành cùng lúc đó
+- 【*世界共通言語*としての英語】を学ぶ。 — Tôi học tiếng Anh như một ngôn ngữ chung của thế giới. — tiếng Anh với tư cách ngôn ngữ chung của thế giới
+- 【満開の*桜の美しさ*】に感動した。 — Tôi xúc động trước vẻ đẹp hoa anh đào nở rộ. — vẻ đẹp của hoa anh đào nở rộ
+- 【*本当の国際人*とは】どんな人だろう。 — Thế nào là một công dân quốc tế thực thụ? — thế nào là công dân quốc tế thực thụ
+- 【*日本人の感性*について】本を読んだ。 — Tôi đọc sách về cảm quan của người Nhật. — về cảm quan của người Nhật
+- 【世界の*数億人*】がこの競技を楽しむ。 — Hàng trăm triệu người trên thế giới yêu thích môn thể thao này. — hàng trăm triệu người trên thế giới
+- 【子猫を*救おう*】と手を伸ばした。 — Tôi đưa tay ra để cứu mèo con. — định cứu mèo con
+- 【*年始*の挨拶】に出かけた。 — Tôi đi chúc Tết đầu năm. — lời chúc đầu năm
 
-- 【*とても急いでいる*人】に道を譲った。 — Tôi nhường đường cho một người đang rất vội.
-- 彼は【日曜日は*行けないと言いました*】。 — Anh ấy bảo Chủ nhật không đi được.
-- 母は【もう少し*考えると言いました*】。 — Mẹ bảo sẽ suy nghĩ thêm một chút.
-- 妹は【道が*分からないと言いました*】。 — Em gái bảo không biết đường.
-- 【手紙に*返事をしませんでした*】。 — Tôi đã không trả lời thư.
-- この町は【海の近くで*食べ物がおいしいです*】。 — Thị trấn này gần biển và có đồ ăn ngon.
-- 【この台所で*自由に料理してもいいです*】よ。 — Bạn cứ tự nhiên nấu nướng trong bếp này nhé.
-- 【大学の食堂は*食べ物が安いです*】。 — Đồ ăn ở căng tin trường đại học rẻ.
-- 【パンは*いくら食べてもいいです*】よ。 — Bạn ăn bao nhiêu bánh mì cũng được.
-- この祭りは【地元の*庶民のものだから*】、誰でも参加できる。 — Lễ hội này dành cho dân thường địa phương nên ai cũng tham gia được.
-- これは【紙に*印刷したものだから*】、水に弱い。 — Cái này in trên giấy nên không chịu được nước.
-- 【自分には*価値のないものだから*】といって、捨てないで。 — Đừng vứt đi chỉ vì nó không có giá trị với bạn.
-- この写真は【春の*歌舞伎の広告用だから*】、桜も写したい。 — Vì ảnh này dùng để quảng cáo kịch kabuki mùa xuân nên tôi muốn chụp cả hoa anh đào.
-- 【特別な*努力がいらない*】方法を探した。 — Tôi tìm một cách không cần nỗ lực đặc biệt.
-- 【練習は*雨が降ってもやります*】。 — Dù trời mưa chúng tôi vẫn tập.
-- 【外の作業は*雨が降ったらやりません*】。 — Nếu mưa chúng tôi sẽ không làm việc ngoài trời.
-- 【風が吹いても*雨が降ってもすぐやめます*】。 — Dù gió nổi hay trời mưa chúng tôi đều sẽ dừng ngay.
-- 【廊下の電気が*消えていなかった*】。 — Đèn hành lang vẫn chưa tắt.
-- 明日は【帽子を*お持ちください*】。 — Ngày mai vui lòng mang theo mũ.
-- 【旅行の計画を*もう一度考えた*】。 — Tôi đã suy nghĩ lại về kế hoạch du lịch.
-- 【一口も*食べないうちに*】電話が鳴った。 — Tôi chưa kịp ăn miếng nào thì điện thoại reo.
-- 【参加者*全員の年齢を証明するもの*】をご用意ください。 — Vui lòng chuẩn bị giấy tờ xác nhận tuổi của tất cả người tham gia.
-- 【*家族みんなの写真*を飾った】。 — Tôi treo bức ảnh chụp cả gia đình.
+- 【*とても急いでいる*人】に道を譲った。 — Tôi nhường đường cho một người đang rất vội. — người đang rất vội
+- 彼は【日曜日は*行けないと言いました*】。 — Anh ấy bảo Chủ nhật không đi được. — đã nói Chủ nhật không đi được
+- 母は【もう少し*考えると言いました*】。 — Mẹ bảo sẽ suy nghĩ thêm một chút. — đã nói sẽ suy nghĩ thêm chút nữa
+- 妹は【道が*分からないと言いました*】。 — Em gái bảo không biết đường. — đã nói là không biết đường
+- 【手紙に*返事をしませんでした*】。 — Tôi đã không trả lời thư. — đã không trả lời thư
+- この町は【海の近くで*食べ物がおいしいです*】。 — Thị trấn này gần biển và có đồ ăn ngon. — gần biển và có đồ ăn ngon
+- 【この台所で*自由に料理してもいいです*】よ。 — Bạn cứ tự nhiên nấu nướng trong bếp này nhé. — được tự do nấu nướng trong bếp này
+- 【大学の食堂は*食べ物が安いです*】。 — Đồ ăn ở căng tin trường đại học rẻ. — đồ ăn ở căng tin trường đại học rẻ
+- 【パンは*いくら食べてもいいです*】よ。 — Bạn ăn bao nhiêu bánh mì cũng được. — được ăn bánh mì tùy thích
+- この祭りは【地元の*庶民のものだから*】、誰でも参加できる。 — Lễ hội này dành cho dân thường địa phương nên ai cũng tham gia được. — vì thuộc về người dân địa phương
+- これは【紙に*印刷したものだから*】、水に弱い。 — Cái này in trên giấy nên không chịu được nước. — vì là thứ in trên giấy
+- 【自分には*価値のないものだから*】といって、捨てないで。 — Đừng vứt đi chỉ vì nó không có giá trị với bạn. — vì không có giá trị với mình
+- この写真は【春の*歌舞伎の広告用だから*】、桜も写したい。 — Vì ảnh này dùng để quảng cáo kịch kabuki mùa xuân nên tôi muốn chụp cả hoa anh đào. — vì dùng để quảng cáo kịch kabuki mùa xuân
+- 【特別な*努力がいらない*】方法を探した。 — Tôi tìm một cách không cần nỗ lực đặc biệt. — không cần nỗ lực đặc biệt
+- 【練習は*雨が降ってもやります*】。 — Dù trời mưa chúng tôi vẫn tập. — vẫn tập dù trời mưa
+- 【外の作業は*雨が降ったらやりません*】。 — Nếu mưa chúng tôi sẽ không làm việc ngoài trời. — không làm việc ngoài trời nếu mưa
+- 【風が吹いても*雨が降ってもすぐやめます*】。 — Dù gió nổi hay trời mưa chúng tôi đều sẽ dừng ngay. — dù có gió hay mưa cũng dừng ngay
+- 【廊下の電気が*消えていなかった*】。 — Đèn hành lang vẫn chưa tắt. — đèn hành lang vẫn chưa tắt
+- 明日は【帽子を*お持ちください*】。 — Ngày mai vui lòng mang theo mũ. — xin mang theo mũ
+- 【旅行の計画を*もう一度考えた*】。 — Tôi đã suy nghĩ lại về kế hoạch du lịch. — đã cân nhắc lại kế hoạch du lịch
+- 【一口も*食べないうちに*】電話が鳴った。 — Tôi chưa kịp ăn miếng nào thì điện thoại reo. — khi chưa ăn được một miếng nào
+- 【参加者*全員の年齢を証明するもの*】をご用意ください。 — Vui lòng chuẩn bị giấy tờ xác nhận tuổi của tất cả người tham gia. — giấy tờ chứng minh tuổi của tất cả người tham gia
+- 【*家族みんなの写真*を飾った】。 — Tôi treo bức ảnh chụp cả gia đình. — đã trưng ảnh cả gia đình
+
+## Luyện dùng từ
+
+- 妹は一番上の【棚から本を*取る*】ことができない。 — Em gái tôi không lấy được sách trên kệ cao nhất. — lấy sách từ kệ
+- 私は駅で【友達を*待つ*】間に本を読んだ。 — Tôi đọc sách trong lúc chờ bạn ở ga. — chờ bạn
+- 【*空席*を探す】ために車内を歩いた。 — Tôi đi dọc toa tàu để tìm chỗ trống. — tìm chỗ trống
+- 【*飛行機*の予約】を変更した。 — Tôi đã đổi đặt chỗ chuyến bay. — đặt chỗ máy bay
+- あの人は【*席*を立つ】前にお辞儀をした。 — Người đó cúi chào trước khi rời chỗ. — rời chỗ
+- 【*席*を譲る】と、おばあさんが笑顔でお礼を言った。 — Khi tôi nhường ghế, bà cụ mỉm cười cảm ơn. — nhường ghế
+
+- 新しい言葉は【辞書を*引く*】と覚えやすい。 — Tra từ điển giúp tôi dễ nhớ từ mới. — tra từ điển
+- 【*母親*に相談する】と安心する。 — Tôi thấy yên tâm khi hỏi ý kiến mẹ. — hỏi ý kiến mẹ
+- 【働く*女性*】を応援する会社です。 — Đây là công ty hỗ trợ phụ nữ đi làm. — phụ nữ đi làm
+- 【*高齢*の方】に席を譲った。 — Tôi nhường ghế cho người cao tuổi. — người cao tuổi
+- 【*年上*の友達】とよく映画を見る。 — Tôi thường xem phim với người bạn lớn tuổi hơn. — bạn lớn tuổi hơn
+- 母は【*長女*を迎えに行く】ところだ。 — Mẹ đang chuẩn bị đi đón con gái cả. — đi đón con gái cả
+- 【*長男*の成長】が楽しみだ。 — Tôi mong được nhìn con trai cả lớn lên. — sự trưởng thành của con trai cả
+- 【*先輩*に相談する】と気持ちが楽になる。 — Tôi nhẹ lòng hơn khi hỏi ý kiến anh chị khóa trên. — hỏi ý kiến tiền bối
+- 【頭を*使う*仕事】が好きです。 — Tôi thích công việc đòi hỏi suy nghĩ. — công việc trí óc
+- 犬は【木の枝を*折る*】のが好きだ。 — Chú chó thích bẻ cành cây. — bẻ cành cây
+- 【*さっぱり*した味】のスープを作った。 — Tôi nấu món súp có vị thanh mát. — vị thanh mát
+- 母は【秘密を*ぺらぺら*しゃべる】人が嫌いだ。 — Mẹ ghét người bô bô kể hết bí mật. — bô bô kể bí mật
+
+- 私はよく【*友人*と食事する】。 — Tôi thường đi ăn với bạn. — đi ăn với bạn
+- 次は【*大学院*に*進学*する】予定です。 — Lần tới tôi dự định học lên cao học. — học lên cao học
+- 次は【*海外*で*就職*する】予定です。 — Lần tới tôi dự định tìm việc ở nước ngoài. — tìm việc ở nước ngoài
+- 次は【*面接*に*参加*する】予定です。 — Lần tới tôi dự định tham gia phỏng vấn. — tham gia phỏng vấn
+- 次は【*帰省*の*日程*を*決める*】予定です。 — Lần tới tôi dự định chốt lịch về quê. — chốt lịch về quê
+- 次は【*観光**ツアー*に*申し込む*】予定です。 — Lần tới tôi dự định đăng ký tour tham quan. — đăng ký tour tham quan
+- 次は【*計画*を*実行*する】予定です。 — Lần tới tôi dự định thực hiện kế hoạch. — thực hiện kế hoạch
+- 次は【*引っ越し*の*準備*を手伝う】予定です。 — Lần tới tôi dự định giúp chuẩn bị chuyển nhà. — giúp chuẩn bị chuyển nhà
+- 次は【*化粧*の*方法*を*教え*る】予定です。 — Lần tới tôi dự định dạy cách trang điểm. — dạy cách trang điểm
+- 最近、【*退学*する*生徒*が*増える**傾向*にある】。 — Gần đây số học sinh bỏ học có xu hướng tăng. — số học sinh bỏ học có xu hướng tăng
+- 最近、【*退職*する人が*多い*】。 — Gần đây có nhiều người nghỉ việc. — có nhiều người nghỉ việc
+- 最近、【*失業*の*不安*が*広がる*】。 — Gần đây nỗi lo thất nghiệp lan rộng. — nỗi lo thất nghiệp lan rộng
+- 最近、【*残業*が*減る**傾向*にある】。 — Gần đây việc tăng ca có xu hướng giảm. — việc tăng ca có xu hướng giảm
+- 最近、【*生活費*が*増える*】。 — Gần đây chi phí sinh hoạt tăng. — chi phí sinh hoạt tăng
+- 最近、【*給料*が*上がる*会社もある】。 — Gần đây cũng có công ty tăng lương. — cũng có công ty tăng lương
+- 最近、【食料品の*値上がり*が*続く*】。 — Gần đây thực phẩm liên tục tăng giá. — thực phẩm liên tục tăng giá
+- 最近、【*身長*が*急に*伸びた】。 — Gần đây chiều cao tăng vọt. — chiều cao tăng vọt
+- 最近、【*体重*が少し減った】。 — Gần đây cân nặng giảm nhẹ. — cân nặng giảm nhẹ
+- 最近、【*趣味*の合う*友人*ができた】。 — Gần đây tôi đã có bạn cùng sở thích. — tôi đã có bạn cùng sở thích
+- 最近、【*冗談*を言う余裕がない】。 — Gần đây chẳng còn tâm trí đùa giỡn. — chẳng còn tâm trí đùa giỡn
+- 彼はいつも【*電車*で*通勤*する】。 — Anh ấy luôn đi làm bằng tàu điện. — đi làm bằng tàu điện
+- 彼はいつも【*早めに**帰宅*する】。 — Anh ấy luôn về nhà sớm. — về nhà sớm
+- 彼はいつも【会議に*出席*する】。 — Anh ấy luôn dự họp. — dự họp
+- 彼はいつも【*休憩*を*取る*】。 — Anh ấy luôn nghỉ giải lao. — nghỉ giải lao
+- 彼はいつも【授業に*遅刻*する】。 — Anh ấy luôn đi học muộn. — đi học muộn
+- 彼はいつも【*レジ*で*支払う*】。 — Anh ấy luôn trả tiền ở quầy. — trả tiền ở quầy
+- 彼はいつも【*給料*の一部を*貯金*する】。 — Anh ấy luôn tiết kiệm một phần lương. — tiết kiệm một phần lương
+- 彼はいつも【*注文*を*確認*する】。 — Anh ấy luôn kiểm tra đơn đặt hàng. — kiểm tra đơn đặt hàng
+- 彼はいつも【*失敗*を恐れる】。 — Anh ấy luôn sợ thất bại. — sợ thất bại
+- 彼はいつも【*最後*まで*我慢*する】。 — Anh ấy luôn chịu đựng đến cùng. — chịu đựng đến cùng
+- 彼はいつも【*周り*に*迷惑*をかける】。 — Anh ấy luôn gây phiền cho người xung quanh. — gây phiền cho người xung quanh
+- 彼はいつも【*相手*に*遠慮*する】。 — Anh ấy luôn giữ ý với đối phương. — giữ ý với đối phương
+- 彼はいつも【*約束*を*守る*】。 — Anh ấy luôn giữ lời hứa. — giữ lời hứa
+- 【*学歴*と*実力*】は必ずしも一致しない。 — Học vấn và thực lực không phải lúc nào cũng tương xứng. — trình độ học vấn và thực lực
+- まだ【*帰国*の時期】は決まっていない。 — Tôi vẫn chưa quyết định khi nào về nước. — thời điểm về nước
+- 先生に【*欠席*の理由】を伝えた。 — Tôi đã báo với thầy lý do nghỉ học. — lý do vắng mặt
+- 毎日の練習が【*成功*の秘訣】だ。 — Luyện tập hằng ngày là bí quyết thành công. — bí quyết thành công
+- 【*徹夜*の*影響*】で頭が痛い。 — Tôi đau đầu vì thức trắng đêm. — ảnh hưởng của việc thức trắng đêm
+- 今回の【*旅行*の*目的*】は祖父に会うことだ。 — Mục đích chuyến đi lần này là về thăm ông. — mục đích chuyến đi
+- この写真を見ると【学生時代の*思い出*】がよみがえる。 — Nhìn ảnh này, bao kỷ niệm thời học sinh lại ùa về. — kỷ niệm thời đi học
+- 子供たちは【将来の*夢*】を絵に描いた。 — Bọn trẻ vẽ ước mơ tương lai của mình. — ước mơ tương lai
+- 【*想像*と*現実*】には差があった。 — Có khoảng cách giữa tưởng tượng và thực tế. — tưởng tượng và thực tế
+- 優勝はみんなの【*努力*の*結果*】だ。 — Chức vô địch là kết quả nỗ lực của cả đội. — kết quả nỗ lực
+- 【*地球*の*温暖化*】を防ぐには何ができるだろう。 — Chúng ta có thể làm gì để ngăn Trái Đất nóng lên? — hiện tượng Trái Đất nóng lên
+- 【*梅雨*の*湿気*】で洗濯物が乾かない。 — Quần áo phơi mãi không khô vì độ ẩm mùa mưa. — độ ẩm mùa mưa
+- 【*暖房*の*温度*】を一度下げた。 — Tôi giảm nhiệt độ máy sưởi xuống một độ. — nhiệt độ máy sưởi
+- 【*近所*の*寺*】から鐘の音が聞こえた。 — Tôi nghe thấy tiếng chuông từ ngôi chùa gần nhà. — ngôi chùa gần nhà
+- 【*道路*の*工事*】でバスが遅れた。 — Xe buýt đến muộn vì đường đang thi công. — công trình làm đường
+- 私は【*交通**事故*で*けが*をした】。 — Tôi bị thương do tai nạn giao thông. — bị thương do tai nạn giao thông
+- 私は【クラス*会*を開く】。 — Tôi tổ chức họp lớp. — tổ chức họp lớp
+- 私は【日本*文化*に*興味*がある】。 — Tôi quan tâm tới văn hóa Nhật Bản. — quan tâm tới văn hóa Nhật Bản
+- 私は【*友達*と*おしゃべり*する】。 — Tôi trò chuyện với bạn. — trò chuyện với bạn
+- 私は【家族の*希望*を聞く】。 — Tôi lắng nghe nguyện vọng của gia đình. — lắng nghe nguyện vọng của gia đình
+- 私は【*提案*に*賛成*する】。 — Tôi tán thành đề xuất. — tán thành đề xuất
+- 私は【*計画*に*反対*する】。 — Tôi phản đối kế hoạch. — phản đối kế hoạch
+- 私は【*書類*を*整理*する】。 — Tôi sắp xếp giấy tờ. — sắp xếp giấy tờ
+- 私は【*合計*を*計算*する】。 — Tôi tính tổng. — tính tổng
+- 私は【*警察*に*届ける*】。 — Tôi trình báo cảnh sát. — trình báo cảnh sát
+- 私は【運転*免許*を*取る*】。 — Tôi lấy bằng lái. — lấy bằng lái
+- 私は【*名刺*を*交換*する】。 — Tôi trao đổi danh thiếp. — trao đổi danh thiếp
+- 私は【*順番*を*待つ*】。 — Tôi chờ đến lượt. — chờ đến lượt
+- 時々、【*湿度*が高くなる】ことがある。 — Thỉnh thoảng độ ẩm tăng lên. — độ ẩm tăng lên
+- 時々、【壁に*かび*が*生える*】ことがある。 — Thỉnh thoảng tường bị mốc. — tường bị mốc
+- 時々、【*画面*が暗くなる】ことがある。 — Thỉnh thoảng màn hình tối đi. — màn hình tối đi
+- 時々、【*小銭*が足りない】ことがある。 — Thỉnh thoảng thiếu tiền lẻ. — thiếu tiền lẻ
+- 時々、【*煙*が目に入る】ことがある。 — Thỉnh thoảng khói bay vào mắt. — khói bay vào mắt
+- 時々、【のどが*渇く*】ことがある。 — Thỉnh thoảng thấy khát. — thấy khát
+- 時々、【木が*倒れる*】ことがある。 — Thỉnh thoảng cây đổ. — cây đổ
+- 時々、【*洗濯物*がすぐ*乾く*】ことがある。 — Thỉnh thoảng đồ giặt khô ngay. — đồ giặt khô ngay
+- 時々、【傘を*忘れる*】ことがある。 — Thỉnh thoảng quên ô. — quên ô
+- 時々、【時間が*掛かる*】ことがある。 — Thỉnh thoảng mất thời gian. — mất thời gian
+- 時々、【皿が*割れる*】ことがある。 — Thỉnh thoảng đĩa vỡ. — đĩa vỡ
+- 私は【*まぶしい**太陽*】が好きだ。 — Tôi thích mặt trời chói chang. — mặt trời chói chang
+- 私は【*海外*の*番組*】が好きだ。 — Tôi thích chương trình nước ngoài. — chương trình nước ngoài
+- 私は【*新聞*の*記事*】が好きだ。 — Tôi thích bài báo. — bài báo
+- 私は【母の*ごちそう*】が好きだ。 — Tôi thích món ngon của mẹ. — món ngon của mẹ
+- 私は【この*作者*の*作品*】が好きだ。 — Tôi thích tác phẩm của tác giả này. — tác phẩm của tác giả này
+- 私は【学校の*制服*】が好きだ。 — Tôi thích đồng phục trường. — đồng phục trường
+- 私は【*地下*の*店*】が好きだ。 — Tôi thích cửa hàng dưới tầng hầm. — cửa hàng dưới tầng hầm
+- 私は【*最初*の*場面*】が好きだ。 — Tôi thích cảnh đầu tiên. — cảnh đầu tiên
+- 私は【彼の明るい*性格*】が好きだ。 — Tôi thích tính cách vui vẻ của anh ấy. — tính cách vui vẻ của anh ấy
+- 私は【*生*の魚】が好きだ。 — Tôi thích cá sống. — cá sống
+- これは【*缶*の*底*】です。 — Đây là đáy lon. — đáy lon
+- これは【火山の*灰*】です。 — Đây là tro núi lửa. — tro núi lửa
+- これは【試合の*前半*】です。 — Đây là nửa đầu trận đấu. — nửa đầu trận đấu
+- これは【*後半*の見どころ】です。 — Đây là điểm đáng chú ý trong hiệp sau. — điểm đáng chú ý trong hiệp sau
+- これは【*最高*の*景色*】です。 — Đây là phong cảnh đẹp nhất. — phong cảnh đẹp nhất
+- これは【*最低*の*温度*】です。 — Đây là nhiệt độ thấp nhất. — nhiệt độ thấp nhất
+- 入口の【*自動ドア*が開く】と、猫が入ってきた。 — Khi cửa tự động ở lối vào mở ra, một con mèo chạy vào. — cửa tự động mở ra
+- これは【*洗剤*の*種類*】です。 — Đây là loại chất tẩy rửa. — loại chất tẩy rửa
+- これは【水の*性質*】です。 — Đây là tính chất của nước. — tính chất của nước
+- これは【*新しい**製品*】です。 — Đây là sản phẩm mới. — sản phẩm mới
+- これは【私の*番*】です。 — Đây là lượt của tôi. — lượt của tôi
+- 私はよく【公園でボールを*ける*】。 — Tôi thường đá bóng ở công viên. — đá bóng ở công viên
+- 私はよく【子どもを*抱く*】。 — Tôi thường ôm con. — ôm con
+- 私はよく【コップを*倒す*】。 — Tôi thường làm đổ cốc. — làm đổ cốc
+- 私はよく【道を*尋ねる*】。 — Tôi thường hỏi đường. — hỏi đường
+- 私はよく【タクシーを*呼ぶ*】。 — Tôi thường gọi taxi. — gọi taxi
+- 私はよく【*大声*で*叫ぶ*】。 — Tôi thường hét to. — hét to
+- 私はよく【人数を*数える*】。 — Tôi thường đếm số người. — đếm số người
+- 私はよく【*友人*を食事に*誘う*】。 — Tôi thường rủ bạn đi ăn. — rủ bạn đi ăn
+- 私はよく【*後輩*に*おごる*】。 — Tôi thường đãi đàn em. — đãi đàn em
+- 私はよく【*荷物*を*預ける*】。 — Tôi thường gửi hành lý. — gửi hành lý
+- 私はよく【留守中に猫を*預かる*】。 — Tôi thường trông mèo hộ khi chủ đi vắng. — trông mèo hộ khi chủ đi vắng
+- 私はよく【ノートに*写す*】。 — Tôi thường chép vào vở. — chép vào vở
+- 私はよく【*故郷*を*思い出す*】。 — Tôi thường nhớ về quê hương. — nhớ về quê hương
+- 私はよく【誘いを*断る*】。 — Tôi thường từ chối lời mời. — từ chối lời mời
+- 私はよく【*新しい**お店*を*見つける*】。 — Tôi thường tìm thấy cửa hàng mới. — tìm thấy cửa hàng mới
+- 私はよく【バスに*乗る*】。 — Tôi thường đi xe buýt. — đi xe buýt
+- 私はよく【*助手席*に*友人*を*乗せる*】。 — Tôi thường cho bạn ngồi ghế phụ. — cho bạn ngồi ghế phụ
+- 私はよく【ここで*降りる*】。 — Tôi thường xuống xe ở đây. — xuống xe ở đây
+- 私はよく【駅で客を*降ろす*】。 — Tôi thường cho khách xuống ở ga. — cho khách xuống ở ga
+- 私はよく【*間違い*を*直す*】。 — Tôi thường sửa lỗi. — sửa lỗi
+- 私はよく【*親類*を*訪ねる*】。 — Tôi thường đến thăm họ hàng. — đến thăm họ hàng
+- 私はよく【学校に*通う*】。 — Tôi thường đi học. — đi học
+- 私はよく【体を*動かす*】。 — Tôi thường vận động cơ thể. — vận động cơ thể
+- 私はよく【壁に頭を*ぶつける*】。 — Tôi thường va đầu vào tường. — va đầu vào tường
+- 私はよく【水を*こぼす*】。 — Tôi thường làm đổ nước. — làm đổ nước
+- 私はよく【部屋を*片付ける*】。 — Tôi thường dọn phòng. — dọn phòng
+- 毎朝、【六時に*起きる*】。 — Sáng nào tôi cũng dậy lúc sáu giờ. — dậy lúc sáu giờ
+- 毎朝、【弟を*起こす*】。 — Sáng nào tôi cũng đánh thức em trai. — đánh thức em trai
+- 毎朝、【*ドライヤー*で髪を*乾かす*】。 — Sáng nào tôi cũng sấy tóc bằng máy sấy. — sấy tóc bằng máy sấy
+- 毎朝、【服を*畳む*】。 — Sáng nào tôi cũng gấp quần áo. — gấp quần áo
+- 毎朝、【窓を開けて空気を入れ*替える*】。 — Sáng nào tôi cũng mở cửa sổ đón không khí mới. — mở cửa sổ đón không khí mới
+- 毎朝、【机を*ふく*】。 — Sáng nào tôi cũng lau bàn. — lau bàn
+- 毎朝、【お湯を*沸かす*】。 — Sáng nào tôi cũng đun nước. — đun nước
+- 毎朝、【卵を*割る*】。 — Sáng nào tôi cũng đập trứng. — đập trứng
+- 毎朝、【りんごの*皮*をむく】。 — Sáng nào tôi cũng gọt vỏ táo. — gọt vỏ táo
+- 妹は【犬を*飼う*】。 — Em gái tôi nuôi chó. — nuôi chó
+- 妹は【虫を*捕まえる*】。 — Em gái tôi bắt côn trùng. — bắt côn trùng
+- 妹は【風邪を早く*治す*ように休む】。 — Em gái tôi nghỉ ngơi để mau chữa khỏi cảm. — nghỉ ngơi để mau chữa khỏi cảm
+- 妹は【*友人*と長く*付き合う*】。 — Em gái tôi duy trì tình bạn lâu dài. — duy trì tình bạn lâu dài
+- 妹は【*電車*に*間に合う*】。 — Em gái tôi kịp chuyến tàu. — kịp chuyến tàu
+- 妹は【*締め切り*に*間に合わせる*】。 — Em gái tôi làm cho kịp hạn chót. — làm cho kịp hạn chót
+- 妹は【壁に絵を*掛ける*】。 — Em gái tôi treo tranh lên tường. — treo tranh lên tường
+- 妹は【*故郷*を*離れる*】。 — Em gái tôi rời quê hương. — rời quê hương
+- 妹は【紙で箱を*包む*】。 — Em gái tôi bọc hộp bằng giấy. — bọc hộp bằng giấy
+- 妹は【壁にポスターを*張る*】。 — Em gái tôi dán áp phích lên tường. — dán áp phích lên tường
+- 妹は【*食べ物*を*残す*】。 — Em gái tôi để thừa thức ăn. — để thừa thức ăn
+- 妹は【*荷物*を*積む*】。 — Em gái tôi chất hành lý lên xe. — chất hành lý lên xe
+- 妹は【丁寧に頭を*下げる*】。 — Em gái tôi cúi đầu lễ phép. — cúi đầu lễ phép
+- 妹は【麦茶を*冷やす*】。 — Em gái tôi ướp lạnh trà lúa mạch. — ướp lạnh trà lúa mạch
+- 妹は【スープを*冷ます*】。 — Em gái tôi để súp nguội. — để súp nguội
+- 妹は【紙を*燃やす*】。 — Em gái tôi đốt giấy. — đốt giấy
+- 妹は【ベルを*鳴らす*】。 — Em gái tôi rung chuông. — rung chuông
+- 【予定が*決まる*】こともある。 — Cũng có khi lịch trình được chốt. — lịch trình được chốt
+- 【なくした物が*見つかる*】こともある。 — Cũng có khi tìm thấy đồ bị mất. — tìm thấy đồ bị mất
+- 【*犯人*が*捕まる*】こともある。 — Cũng có khi thủ phạm bị bắt. — thủ phạm bị bắt
+- 【*時計*が*直る*】こともある。 — Cũng có khi đồng hồ hoạt động lại. — đồng hồ hoạt động lại
+- 【*自然*に*治る*】こともある。 — Cũng có khi tự khỏi. — tự khỏi
+- 【*事故*で*亡くなる*】こともある。 — Cũng có khi có người mất vì tai nạn. — có người mất vì tai nạn
+- 【*新しい*命が*生まれる*】こともある。 — Cũng có khi một sinh linh mới chào đời. — một sinh linh mới chào đời
+- 【*誤解*を*生む*】こともある。 — Cũng có khi gây hiểu lầm. — gây hiểu lầm
+- 【*偶然*に*出会う*】こともある。 — Cũng có khi tình cờ gặp nhau. — tình cờ gặp nhau
+- 【薬が*効く*】こともある。 — Cũng có khi thuốc có tác dụng. — thuốc có tác dụng
+- 【風邪が*はやる*】こともある。 — Cũng có khi cảm cúm lan rộng. — cảm cúm lan rộng
+- 【何年も*経つ*】こともある。 — Cũng có khi nhiều năm trôi qua. — nhiều năm trôi qua
+- 【*道路*が*込む*】こともある。 — Cũng có khi đường đông. — đường đông
+- 【機械が*動く*】こともある。 — Cũng có khi máy hoạt động. — máy hoạt động
+- 【*思わず*手を*離す*】こともある。 — Cũng có khi bất giác buông tay. — bất giác buông tay
+- 【人に*ぶつかる*】こともある。 — Cũng có khi va vào người khác. — va vào người khác
+- 【涙が*こぼれる*】こともある。 — Cũng có khi nước mắt trào ra. — nước mắt trào ra
+- 【仕事が*片付く*】こともある。 — Cũng có khi công việc được giải quyết xong. — công việc được giải quyết xong
+- 【*自信*が*無くなる*】こともある。 — Cũng có khi mất tự tin. — mất tự tin
+- 【*記憶*に*残る*】こともある。 — Cũng có khi điều gì đó đọng lại trong ký ức. — điều gì đó đọng lại trong ký ức
+- 【*食品*が*腐る*】こともある。 — Cũng có khi thực phẩm bị hỏng. — thực phẩm bị hỏng
+- 【足が*滑る*】こともある。 — Cũng có khi trượt chân. — trượt chân
+- 【雪が*積もる*】こともある。 — Cũng có khi tuyết tích lại. — tuyết tích lại
+- 【熱が*下がる*】こともある。 — Cũng có khi hạ sốt. — hạ sốt
+- 【体が*冷える*】こともある。 — Cũng có khi cơ thể bị lạnh. — cơ thể bị lạnh
+- 【料理が*冷める*】こともある。 — Cũng có khi đồ ăn nguội đi. — đồ ăn nguội đi
+- 【紙が*燃える*】こともある。 — Cũng có khi giấy bốc cháy. — giấy bốc cháy
+- 【お湯が*沸く*】こともある。 — Cũng có khi nước sôi. — nước sôi
+- 【*チャイム*が*鳴る*】こともある。 — Cũng có khi chuông reo. — chuông reo
+- 【*知識*が*役立つ*】こともある。 — Cũng có khi kiến thức phát huy tác dụng. — kiến thức phát huy tác dụng
+- 【正月の*飾り*】を玄関に置いた。 — Tôi đặt đồ trang trí năm mới ở lối vào nhà. — đồ trang trí năm mới
+- 友達と【子供の*遊び*】について話した。 — Tôi đã nói chuyện với bạn về trò chơi trẻ em. — trò chơi trẻ em
+- 友達と【*家庭*の*集まり*】について話した。 — Tôi đã nói chuyện với bạn về buổi họp mặt gia đình. — buổi họp mặt gia đình
+- 友達と【先生の*教え*】について話した。 — Tôi đã nói chuyện với bạn về lời dạy của thầy. — lời dạy của thầy
+- 祭りで【伝統的な*踊り*】を見た。 — Tôi xem điệu múa truyền thống trong lễ hội. — điệu múa truyền thống
+- 友達と【家族への*思い*】について話した。 — Tôi đã nói chuyện với bạn về tình cảm dành cho gia đình. — tình cảm dành cho gia đình
+- 友達と【彼の*考え*】について話した。 — Tôi đã nói chuyện với bạn về ý kiến của anh ấy. — ý kiến của anh ấy
+- 日曜日に【*部屋*の*片づけ*】をする。 — Chủ nhật tôi sẽ dọn phòng. — việc dọn phòng
+- 友達と【家事の*手伝い*】について話した。 — Tôi đã nói chuyện với bạn về việc phụ giúp việc nhà. — việc phụ giúp việc nhà
+- 【*心臓*の*働き*】を図で説明した。 — Tôi dùng sơ đồ để giải thích hoạt động của tim. — hoạt động của tim
+- 生徒が【学校の*決まり*】を守る。 — Học sinh tuân thủ nội quy nhà trường. — nội quy trường học
+- 友達と【*昨日*の*騒ぎ*】について話した。 — Tôi đã nói chuyện với bạn về vụ ồn ào hôm qua. — vụ ồn ào hôm qua
+- 【*突然*の*知らせ*】にみんな驚いた。 — Tin bất ngờ khiến ai cũng sửng sốt. — tin bất ngờ
+- 【*友人*の*頼み*】を断れなかった。 — Tôi không thể từ chối lời nhờ vả của bạn. — lời nhờ vả của bạn
+- 温泉で【旅の*疲れ*】を取った。 — Tôi ngâm suối nước nóng cho hết mệt sau chuyến đi. — sự mệt mỏi sau chuyến đi
+- 食事の時に【*文化*の*違い*】を感じた。 — Tôi cảm nhận được sự khác biệt văn hóa trong bữa ăn. — khác biệt văn hóa
+- 【年の*始め*】に目標を決める。 — Tôi đặt mục tiêu vào đầu năm. — đầu năm
+- 早く【*物語*の*続き*】が読みたい。 — Tôi muốn sớm được đọc phần tiếp theo của câu chuyện. — phần tiếp theo của câu chuyện
+- 【年の*暮れ*】に大掃除をする。 — Cuối năm chúng tôi tổng vệ sinh nhà cửa. — cuối năm
+- 【東京*行き*の列車】に乗った。 — Tôi lên chuyến tàu đi Tokyo. — tàu đi Tokyo
+- 【*帰り*のバス】で眠ってしまった。 — Tôi ngủ quên trên chuyến xe buýt về nhà. — xe buýt chiều về
+- 【*急ぎ*の仕事】が入ったので、先に帰ってください。 — Tôi có việc gấp nên bạn cứ về trước nhé. — việc gấp
+- 【*電車*の*遅れ*】で授業に間に合わなかった。 — Vì tàu trễ nên tôi không kịp giờ học. — việc tàu trễ
+- 友達とは【お金の*貸し*借り】をしない。 — Tôi không vay mượn tiền bạc với bạn bè. — việc cho vay và vay tiền
+- 友達と【*チーム*の*勝ち*】について話した。 — Tôi đã nói chuyện với bạn về chiến thắng của đội. — chiến thắng của đội
+- 友達と【試合の*負け*】について話した。 — Tôi đã nói chuyện với bạn về thất bại trong trận đấu. — thất bại trong trận đấu
+- 今日は私が【子供の*迎え*】に行く。 — Hôm nay tôi đi đón con. — việc đón con
+- 【*学期*の*始まり*】に教科書を買った。 — Tôi mua sách giáo khoa vào đầu học kỳ. — đầu học kỳ
+- 【*夏休み*の*終わり*】に海へ行った。 — Cuối kỳ nghỉ hè tôi đi biển. — cuối kỳ nghỉ hè
+- 今夜は【父の*戻り*】が遅い。 — Tối nay bố về muộn. — giờ bố về
+- 駅で【*友人*との*別れ*】を惜しんだ。 — Tôi lưu luyến chia tay bạn ở nhà ga. — cuộc chia tay bạn bè
+- 仲間と【*優勝*の*喜び*】を分かち合った。 — Tôi chia sẻ niềm vui vô địch với đồng đội. — niềm vui vô địch
+- 釣りが父の【週末の*楽しみ*】だ。 — Câu cá là thú vui cuối tuần của bố. — thú vui cuối tuần
+- 公園から【子供の*笑い*声】が聞こえる。 — Tiếng cười trẻ thơ vọng lại từ công viên. — tiếng cười trẻ thơ
+- 彼は一瞬【*驚き*の*表情*】を見せた。 — Trong thoáng chốc anh ấy lộ vẻ ngạc nhiên. — vẻ mặt ngạc nhiên
+- やっと彼の【*怒り*の*原因*】がわかった。 — Cuối cùng tôi cũng hiểu vì sao anh ấy giận. — nguyên nhân cơn giận
+- 手紙を書いて【*別れ*の*悲しみ*】を紛らわせた。 — Tôi viết thư để nguôi nỗi buồn chia ly. — nỗi buồn chia ly
+- あれは【*幸せな**夫婦*】です。 — Kia là đôi vợ chồng hạnh phúc. — đôi vợ chồng hạnh phúc
+- あれは【*英会話*が*得意な*先生】です。 — Kia là giáo viên giỏi giao tiếp tiếng Anh. — giáo viên giỏi giao tiếp tiếng Anh
+- あれは【運動が*苦手な*子】です。 — Kia là đứa trẻ kém thể thao. — đứa trẻ kém thể thao
+- あれは【*研究**熱心な**教授*】です。 — Kia là giáo sư say mê nghiên cứu. — giáo sư say mê nghiên cứu
+- あれは【*読書*に*夢中な**生徒*】です。 — Kia là học sinh mê đọc sách. — học sinh mê đọc sách
+- あれは【*退屈な**講義*】です。 — Kia là bài giảng nhàm chán. — bài giảng nhàm chán
+- あれは【*健康な*子供】です。 — Kia là đứa trẻ khỏe mạnh. — đứa trẻ khỏe mạnh
+- あれは【*おとなしい*犬】です。 — Kia là chú chó hiền lành. — chú chó hiền lành
+- あれは【*我慢強い*人】です。 — Kia là người kiên nhẫn. — người kiên nhẫn
+- あれは【*正直な*人】です。 — Kia là người trung thực. — người trung thực
+- あれは【*けちな*社長】です。 — Kia là giám đốc keo kiệt. — giám đốc keo kiệt
+- あれは【*積極的な**態度*】です。 — Kia là thái độ tích cực. — thái độ tích cực
+- あれは【*消極的な**態度*】です。 — Kia là thái độ thụ động. — thái độ thụ động
+- あれは【*失礼な*質問】です。 — Kia là câu hỏi bất lịch sự. — câu hỏi bất lịch sự
+- あれは【*派手な*服】です。 — Kia là trang phục sặc sỡ. — trang phục sặc sỡ
+- あれは【*地味な*色】です。 — Kia là màu sắc giản dị. — màu sắc giản dị
+- あれは【*おしゃれな*人】です。 — Kia là người ăn mặc thời trang. — người ăn mặc thời trang
+- あれは【*不思議な*形】です。 — Kia là hình dạng kỳ lạ. — hình dạng kỳ lạ
+- あれは【体の*不自由な*人】です。 — Kia là người khuyết tật vận động. — người khuyết tật vận động
+- これは【*苦しい**生活*】です。 — Đây là cuộc sống khó khăn. — cuộc sống khó khăn
+- これは【*満足な**結果*】です。 — Đây là kết quả thỏa đáng. — kết quả thỏa đáng
+- これは【*不満な*点】です。 — Đây là điểm chưa hài lòng. — điểm chưa hài lòng
+- これは【*不安な**気持ち*】です。 — Đây là cảm giác lo lắng. — cảm giác lo lắng
+- これは【*大変な*仕事】です。 — Đây là công việc vất vả. — công việc vất vả
+- これは【*無理な**注文*】です。 — Đây là yêu cầu quá sức. — yêu cầu quá sức
+- これは【*不注意な**ミス*】です。 — Đây là lỗi do bất cẩn. — lỗi do bất cẩn
+- これは【*楽な*姿勢】です。 — Đây là tư thế thoải mái. — tư thế thoải mái
+- これは【*面倒な**手続き*】です。 — Đây là thủ tục rắc rối. — thủ tục rắc rối
+- これは【*意外な**発見*】です。 — Đây là phát hiện bất ngờ. — phát hiện bất ngờ
+- これは【*結構な*金額】です。 — Đây là khoản tiền khá lớn. — khoản tiền khá lớn
+- これは【*変な*音】です。 — Đây là âm thanh lạ. — âm thanh lạ
+- これは【前より*ましな**方法*】です。 — Đây là cách khá hơn trước. — cách khá hơn trước
+- これは【*自由な*時間】です。 — Đây là thời gian tự do. — thời gian tự do
+- 最近、【*友達*が*うらやましい*】。 — Gần đây tôi thấy ghen tị với bạn. — tôi thấy ghen tị với bạn
+- 最近、【目が*かゆい*】。 — Gần đây mắt tôi bị ngứa. — mắt tôi bị ngứa
+- 最近、【*関心*が高まっている】。 — Gần đây sự quan tâm đang tăng lên. — sự quan tâm đang tăng lên
+- 最近、【風が*強まる*日が多い】。 — Gần đây nhiều ngày gió mạnh lên. — nhiều ngày gió mạnh lên
+- 最近、【*うわさ*が広まっている】。 — Gần đây tin đồn đang lan rộng. — tin đồn đang lan rộng
+- 最近、【*理解*が深まった】。 — Gần đây tôi đã hiểu sâu hơn. — tôi đã hiểu sâu hơn
+- 最近、【*人気*が*高い*】。 — Gần đây món này rất được ưa chuộng. — món này rất được ưa chuộng
+- 最近、【駅の*混雑*が*ひどい*】。 — Gần đây nhà ga rất đông đúc. — nhà ga rất đông đúc
+- 最近、【*事故*の*被害*が増えた】。 — Gần đây thiệt hại do tai nạn đã tăng. — thiệt hại do tai nạn đã tăng
+- 最近、【*技術*が*進歩*した】。 — Gần đây kỹ thuật đã tiến bộ. — kỹ thuật đã tiến bộ
+- 最近、【*渋滞*が*ひどい*】。 — Gần đây tình trạng tắc đường rất nghiêm trọng. — tình trạng tắc đường rất nghiêm trọng
+- みんなで【料理を*温める*】ことにした。 — Cả nhóm quyết định hâm nóng đồ ăn. — hâm nóng đồ ăn
+- みんなで【意識を*高める*】ことにした。 — Cả nhóm quyết định nâng cao nhận thức. — nâng cao nhận thức
+- みんなで【*協力*を*強める*】ことにした。 — Cả nhóm quyết định tăng cường hợp tác. — tăng cường hợp tác
+- みんなで【火を*弱める*】ことにした。 — Cả nhóm quyết định giảm lửa. — giảm lửa
+- みんなで【*知識*を*広める*】ことにした。 — Cả nhóm quyết định phổ biến kiến thức. — phổ biến kiến thức
+- みんなで【*交流*を*深める*】ことにした。 — Cả nhóm quyết định tăng cường giao lưu. — tăng cường giao lưu
+- みんなで【子供の*世話*をする】ことにした。 — Cả nhóm quyết định chăm sóc trẻ em. — chăm sóc trẻ em
+- みんなで【*感謝*の*気持ち*を*伝える*】ことにした。 — Cả nhóm quyết định bày tỏ lòng biết ơn. — bày tỏ lòng biết ơn
+- みんなで【*お礼*を言う】ことにした。 — Cả nhóm quyết định nói lời cảm ơn. — nói lời cảm ơn
+- みんなで【*お詫び*に行く】ことにした。 — Cả nhóm quyết định đi xin lỗi. — đi xin lỗi
+- みんなで【電気を*節約*する】ことにした。 — Cả nhóm quyết định tiết kiệm điện. — tiết kiệm điện
+- みんなで【会社を*経営*する】ことにした。 — Cả nhóm quyết định điều hành công ty. — điều hành công ty
+- みんなで【*失敗*を*反省*する】ことにした。 — Cả nhóm quyết định kiểm điểm thất bại. — kiểm điểm thất bại
+- みんなで【*体力*をつける】ことにした。 — Cả nhóm quyết định rèn thể lực. — rèn thể lực
+- みんなで【大会に*出場*する】ことにした。 — Cả nhóm quyết định tham gia giải đấu. — tham gia giải đấu
+- みんなで【選手を*応援*する】ことにした。 — Cả nhóm quyết định cổ vũ vận động viên. — cổ vũ vận động viên
+- みんなで【大きな*拍手*を送る】ことにした。 — Cả nhóm quyết định vỗ tay thật lớn. — vỗ tay thật lớn
+- みんなで【*情報*を*交換*する】ことにした。 — Cả nhóm quyết định trao đổi thông tin. — trao đổi thông tin
+- みんなで【*新製品*を*宣伝*する】ことにした。 — Cả nhóm quyết định quảng bá sản phẩm mới. — quảng bá sản phẩm mới
+- みんなで【*新聞*に*広告*を出す】ことにした。 — Cả nhóm quyết định đăng quảng cáo trên báo. — đăng quảng cáo trên báo
+- みんなで【実態を*調査*する】ことにした。 — Cả nhóm quyết định khảo sát thực trạng. — khảo sát thực trạng
+- みんなで【*解決**方法*を*探す*】ことにした。 — Cả nhóm quyết định tìm cách giải quyết. — tìm cách giải quyết
+- みんなで【*団体*で*参加*する】ことにした。 — Cả nhóm quyết định tham gia theo đoàn. — tham gia theo đoàn
+- みんなで【*選挙*に行く】ことにした。 — Cả nhóm quyết định đi bầu cử. — đi bầu cử
+- みんなで【*近道*を*通る*】ことにした。 — Cả nhóm quyết định đi đường tắt. — đi đường tắt
+- 【人に*いじわる*をする】のはよくない。 — Không nên bắt nạt người khác. — bắt nạt người khác
+- 【授業中に*いたずら*をする】のはよくない。 — Không nên nghịch phá trong giờ học. — nghịch phá trong giờ học
+- 【弱い者を*いじめる*】のはよくない。 — Không nên bắt nạt kẻ yếu. — bắt nạt kẻ yếu
+- 【人を*だます*】のはよくない。 — Không nên lừa người khác. — lừa người khác
+- 【財布を*盗む*】のはよくない。 — Không nên trộm ví. — trộm ví
+- 【*約束*を*破る*】のはよくない。 — Không nên thất hứa. — thất hứa
+- 【服を*汚す*】のはよくない。 — Không nên làm bẩn quần áo. — làm bẩn quần áo
+- 【体を*壊す*】のはよくない。 — Không nên làm hại sức khỏe. — làm hại sức khỏe
+- 【窓から物を*投げる*】のはよくない。 — Không nên ném đồ qua cửa sổ. — ném đồ qua cửa sổ
+- 私はよく【深く*おじぎ*をする】。 — Tôi thường cúi chào thật sâu. — cúi chào thật sâu
+- 私はよく【*相手*と*握手*する】。 — Tôi thường bắt tay đối phương. — bắt tay đối phương
+- 私はよく【*友人*と*競争*する】。 — Tôi thường thi đua với bạn. — thi đua với bạn
+- 私はよく【*流行*に*注目*する】。 — Tôi thường chú ý xu hướng thịnh hành. — chú ý xu hướng thịnh hành
+- 私はよく【*通訳*を頼む】。 — Tôi thường nhờ phiên dịch. — nhờ phiên dịch
+- 私はよく【小説を*翻訳*する】。 — Tôi thường dịch tiểu thuyết. — dịch tiểu thuyết
+- 私はよく【*伝言*を*残す*】。 — Tôi thường để lại lời nhắn. — để lại lời nhắn
+- 私はよく【*上司*に*報告*する】。 — Tôi thường báo cáo cấp trên. — báo cáo cấp trên
+- 私はよく【*番組*を*録画*する】。 — Tôi thường ghi hình chương trình. — ghi hình chương trình
+- 私はよく【図書館を*利用*する】。 — Tôi thường sử dụng thư viện. — sử dụng thư viện
+- 私はよく【家族の*自慢*をする】。 — Tôi thường khoe về gia đình. — khoe về gia đình
+- 私はよく【映画に*感動*する】。 — Tôi thường xúc động vì phim. — xúc động vì phim
+- 私はよく【試合に*興奮*する】。 — Tôi thường hào hứng vì trận đấu. — hào hứng vì trận đấu
+- 私はよく【*感想*を述べる】。 — Tôi thường nêu cảm tưởng. — nêu cảm tưởng
+- 私はよく【*くじ*を引く】。 — Tôi thường bốc thăm. — bốc thăm
+- 私はよく【*友人*の*活躍*に*感心*する】。 — Tôi thường khâm phục thành tích của bạn. — khâm phục thành tích của bạn
+- 友達と【社会の*変化*】について話した。 — Tôi đã nói chuyện với bạn về sự thay đổi xã hội. — sự thay đổi xã hội
+- 友達と【子供の*発達*】について話した。 — Tôi đã nói chuyện với bạn về sự phát triển của trẻ. — sự phát triển của trẻ
+- 友達と【車の*衝突*】について話した。 — Tôi đã nói chuyện với bạn về vụ va chạm xe. — vụ va chạm xe
+- 友達と【*事件*の*原因*】について話した。 — Tôi đã nói chuyện với bạn về nguyên nhân vụ việc. — nguyên nhân vụ việc
+- 友達と【機械の*故障*】について話した。 — Tôi đã nói chuyện với bạn về sự cố máy móc. — sự cố máy móc
+- 友達と【自転車の*修理*】について話した。 — Tôi đã nói chuyện với bạn về việc sửa xe đạp. — việc sửa xe đạp
+- 友達と【*停電*の*原因*】について話した。 — Tôi đã nói chuyện với bạn về nguyên nhân mất điện. — nguyên nhân mất điện
+- 友達と【体の*調子*】について話した。 — Tôi đã nói chuyện với bạn về tình trạng sức khỏe. — tình trạng sức khỏe
+- 友達と【*面接*の*緊張*】について話した。 — Tôi đã nói chuyện với bạn về sự căng thẳng khi phỏng vấn. — sự căng thẳng khi phỏng vấn
+- 友達と【天気の*予想*】について話した。 — Tôi đã nói chuyện với bạn về dự đoán thời tiết. — dự đoán thời tiết
+- 友達と【*専門*分野】について話した。 — Tôi đã nói chuyện với bạn về lĩnh vực chuyên môn. — lĩnh vực chuyên môn
+- 友達と【*世紀*の*発明*】について話した。 — Tôi đã nói chuyện với bạn về phát minh của thế kỷ. — phát minh của thế kỷ
+- 友達と【*親子*の*関係*】について話した。 — Tôi đã nói chuyện với bạn về quan hệ cha mẹ và con cái. — quan hệ cha mẹ và con cái
+- 友達と【*税金*の使い道】について話した。 — Tôi đã nói chuyện với bạn về cách sử dụng tiền thuế. — cách sử dụng tiền thuế
+- 友達と【親の*責任*】について話した。 — Tôi đã nói chuyện với bạn về trách nhiệm của cha mẹ. — trách nhiệm của cha mẹ
+- 友達と【映画の*題名*】について話した。 — Tôi đã nói chuyện với bạn về tên phim. — tên phim
+- 友達と【*契約*の*条件*】について話した。 — Tôi đã nói chuyện với bạn về điều kiện hợp đồng. — điều kiện hợp đồng
+- 友達と【留学の*期間*】について話した。 — Tôi đã nói chuyện với bạn về thời gian du học. — thời gian du học
+- 友達と【町の*中心*】について話した。 — Tôi đã nói chuyện với bạn về trung tâm thị trấn. — trung tâm thị trấn
+- 友達と【駅の*辺り*】について話した。 — Tôi đã nói chuyện với bạn về khu vực quanh ga. — khu vực quanh ga
+- 友達と【道路の*幅*】について話した。 — Tôi đã nói chuyện với bạn về chiều rộng đường. — chiều rộng đường
+- 友達と【*試験*の*範囲*】について話した。 — Tôi đã nói chuyện với bạn về phạm vi thi. — phạm vi thi
+- 友達と【授業の*内容*】について話した。 — Tôi đã nói chuyện với bạn về nội dung buổi học. — nội dung buổi học
+- 友達と【箱の*中身*】について話した。 — Tôi đã nói chuyện với bạn về những thứ trong hộp. — những thứ trong hộp
+- 友達と【*地方*の*特徴*】について話した。 — Tôi đã nói chuyện với bạn về đặc trưng vùng miền. — đặc trưng vùng miền
+- 友達と【*普通*の*生活*】について話した。 — Tôi đã nói chuyện với bạn về cuộc sống bình thường. — cuộc sống bình thường
+- 友達と【*当たり前*のこと】について話した。 — Tôi đã nói chuyện với bạn về chuyện đương nhiên. — chuyện đương nhiên
+- 友達と【*偽*の情報】について話した。 — Tôi đã nói chuyện với bạn về thông tin giả. — thông tin giả
+- 友達と【*別*の方法】について話した。 — Tôi đã nói chuyện với bạn về cách khác. — cách khác
+- 友達と【*国籍*の*変更*】について話した。 — Tôi đã nói chuyện với bạn về việc thay đổi quốc tịch. — việc thay đổi quốc tịch
+- 友達と【*東洋*の思想】について話した。 — Tôi đã nói chuyện với bạn về tư tưởng phương Đông. — tư tưởng phương Đông
+- 友達と【*西洋*の*芸術*】について話した。 — Tôi đã nói chuyện với bạn về nghệ thuật phương Tây. — nghệ thuật phương Tây
+- 友達と【*国際**関係*】について話した。 — Tôi đã nói chuyện với bạn về quan hệ quốc tế. — quan hệ quốc tế
+- 友達と【*自然*の*保護*】について話した。 — Tôi đã nói chuyện với bạn về việc bảo vệ thiên nhiên. — việc bảo vệ thiên nhiên
+- 友達と【*宗教*の*違い*】について話した。 — Tôi đã nói chuyện với bạn về khác biệt tôn giáo. — khác biệt tôn giáo
+- 友達と【家族の*愛*】について話した。 — Tôi đã nói chuyện với bạn về tình yêu gia đình. — tình yêu gia đình
+- 時々、【値段が二*倍*になる】ことがある。 — Thỉnh thoảng giá tăng gấp đôi. — giá tăng gấp đôi
+- 時々、【手紙が*届く*】ことがある。 — Thỉnh thoảng thư đến. — thư đến
+- 時々、【汗を*かく*】ことがある。 — Thỉnh thoảng đổ mồ hôi. — đổ mồ hôi
+- 時々、【時間が*合う*】ことがある。 — Thỉnh thoảng thời gian trùng khớp. — thời gian trùng khớp
+- 時々、【*くじ*に*当たる*】ことがある。 — Thỉnh thoảng trúng thưởng. — trúng thưởng
+- 時々、【意見が*分かれる*】ことがある。 — Thỉnh thoảng ý kiến chia rẽ. — ý kiến chia rẽ
+- 時々、【予定が*変わる*】ことがある。 — Thỉnh thoảng kế hoạch thay đổi. — kế hoạch thay đổi
+- 時々、【*担当*者が*代わる*】ことがある。 — Thỉnh thoảng người phụ trách thay đổi. — người phụ trách thay đổi
+- 時々、【命が*助かる*】ことがある。 — Thỉnh thoảng thoát chết. — thoát chết
+- 時々、【道が*詰まる*】ことがある。 — Thỉnh thoảng đường tắc nghẽn. — đường tắc nghẽn
+- 時々、【道を*間違う*】ことがある。 — Thỉnh thoảng đi nhầm đường. — đi nhầm đường
+- 時々、【駅前にビルが*建つ*】ことがある。 — Thỉnh thoảng tòa nhà mọc lên trước ga. — tòa nhà mọc lên trước ga
+- 時々、【手が*汚れる*】ことがある。 — Thỉnh thoảng tay bị bẩn. — tay bị bẩn
+- 時々、【機械が*壊れる*】ことがある。 — Thỉnh thoảng máy bị hỏng. — máy bị hỏng
+- 時々、【枝が*折れる*】ことがある。 — Thỉnh thoảng cành cây gãy. — cành cây gãy
+- 時々、【紙が*破れる*】ことがある。 — Thỉnh thoảng giấy rách. — giấy rách
+- 時々、【ボタンが*外れる*】ことがある。 — Thỉnh thoảng cúc áo tuột ra. — cúc áo tuột ra
+- 時々、【地面が*揺れる*】ことがある。 — Thỉnh thoảng mặt đất rung chuyển. — mặt đất rung chuyển
+- 時々、【音楽が*流れる*】ことがある。 — Thỉnh thoảng nhạc vang lên. — nhạc vang lên
+- 時々、【雨に*濡れる*】ことがある。 — Thỉnh thoảng bị ướt mưa. — bị ướt mưa
+- 時々、【夜中に目が*覚める*】ことがある。 — Thỉnh thoảng tỉnh giấc giữa đêm. — tỉnh giấc giữa đêm
+- 私は【庭に*穴*を掘る】。 — Tôi đào hố trong vườn. — đào hố trong vườn
+- 私は【*列*に並ぶ】。 — Tôi xếp hàng. — xếp hàng
+- 私は【*荷物*を*届ける*】。 — Tôi giao hành lý. — giao hành lý
+- 私は【チャンスを*つかむ*】。 — Tôi nắm lấy cơ hội. — nắm lấy cơ hội
+- 私は【手を*握る*】。 — Tôi nắm tay. — nắm tay
+- 私は【*怒り*を*抑える*】。 — Tôi kìm nén cơn giận. — kìm nén cơn giận
+- 私は【駅に*近づく*】。 — Tôi đến gần ga. — đến gần ga
+- 私は【顔を*近づける*】。 — Tôi ghé mặt lại gần. — ghé mặt lại gần
+- 私は【*時計*を*合わせる*】。 — Tôi chỉnh đồng hồ. — chỉnh đồng hồ
+- 私は【光を*当てる*】。 — Tôi chiếu ánh sáng vào. — chiếu ánh sáng vào
+- 私は【値段を*比べる*】。 — Tôi so sánh giá. — so sánh giá
+- 私は【人数で*分ける*】。 — Tôi chia theo số người. — chia theo số người
+- 私は【水を*足す*】。 — Tôi thêm nước. — thêm nước
+- 私は【人数を*増やす*】。 — Tôi tăng số người. — tăng số người
+- 私は【ごみを*減らす*】。 — Tôi giảm rác. — giảm rác
+- 私は【予定を*変える*】。 — Tôi thay đổi kế hoạch. — thay đổi kế hoạch
+- 私は【本を*返す*】。 — Tôi trả sách. — trả sách
+- 私は【お年寄りに席を*譲る*】。 — Tôi nhường ghế cho người cao tuổi. — nhường ghế cho người cao tuổi
+- 私は【*友達*を*助ける*】。 — Tôi giúp bạn. — giúp bạn
+- 私は【布に針を*刺す*】。 — Tôi đâm kim qua vải. — đâm kim qua vải
+- 私は【木の陰に*隠れる*】。 — Tôi nấp sau cây. — nấp sau cây
+- 私は【*本音*を*隠す*】。 — Tôi giấu suy nghĩ thật. — giấu suy nghĩ thật
+- 私は【*穴*を埋める】。 — Tôi lấp hố. — lấp hố
+- 私は【家族で食卓を*囲む*】。 — Tôi quây quần bên bàn ăn cùng gia đình. — quây quần bên bàn ăn cùng gia đình
+- 私は【箱に*詰める*】。 — Tôi xếp vào hộp. — xếp vào hộp
+- 私は【本を*閉じる*】。 — Tôi đóng sách. — đóng sách
+- 私は【紙*飛行機*を*飛ばす*】。 — Tôi phóng máy bay giấy. — phóng máy bay giấy
+- 私は【手を*振る*】。 — Tôi vẫy tay. — vẫy tay
+- 私は【ページを*めくる*】。 — Tôi lật trang. — lật trang
+- 私は【駅でよく*見かける*】。 — Tôi thường bắt gặp ở ga. — thường bắt gặp ở ga
+- 私は【*安全*を*確かめる*】。 — Tôi kiểm tra độ an toàn. — kiểm tra độ an toàn
+- 私は【*新しい**方法*を*試す*】。 — Tôi thử phương pháp mới. — thử phương pháp mới
+- 私は【練習を*繰り返す*】。 — Tôi lặp lại bài tập. — lặp lại bài tập
+- 私は【日本語に*訳す*】。 — Tôi dịch sang tiếng Nhật. — dịch sang tiếng Nhật
+- 私は【*調査*を*行う*】。 — Tôi tiến hành khảo sát. — tiến hành khảo sát
+- 私は【名前を*間違える*】。 — Tôi nhầm tên. — nhầm tên
+- 私は【*失敗*を*許す*】。 — Tôi bỏ qua sai sót. — bỏ qua sai sót
+- 私は【*仕事に**慣れる*】。 — Tôi quen việc. — quen việc
+- 私は【耳を*慣らす*】。 — Tôi luyện cho tai nghe quen. — luyện cho tai nghe quen
+- 私は【先頭に*立つ*】。 — Tôi đứng đầu hàng. — đứng đầu hàng
+- 私は【計画を*立てる*】。 — Tôi lập kế hoạch. — lập kế hoạch
+- 私は【家を*建てる*】。 — Tôi xây nhà. — xây nhà
+- 私は【野菜を*育てる*】。 — Tôi trồng rau. — trồng rau
+- 私は【ひげを*生やす*】。 — Tôi để râu. — để râu
+- 私は【紙を*折る*】。 — Tôi gấp giấy. — gấp giấy
+- 私は【*角*を曲がる】。 — Tôi rẽ ở góc phố. — rẽ ở góc phố
+- 私は【眼鏡を*外す*】。 — Tôi tháo kính. — tháo kính
+- 私は【水を*流す*】。 — Tôi xả nước. — xả nước
+- 私は【タオルを*濡らす*】。 — Tôi làm ướt khăn. — làm ướt khăn
+- 私は【道に*迷う*】。 — Tôi lạc đường. — lạc đường
+- 私は【*進路*に*悩む*】。 — Tôi trăn trở về hướng đi tương lai. — trăn trở về hướng đi tương lai
+- 私は【*急な**知らせ*に*慌てる*】。 — Tôi cuống lên vì tin bất ngờ. — cuống lên vì tin bất ngờ
+- 私は【朝早く目を*覚ます*】。 — Tôi thức dậy sớm. — thức dậy sớm
+- 私は【*ぐっすり**眠る*】。 — Tôi ngủ say. — ngủ say
+- 私は【*平和*を*祈る*】。 — Tôi cầu hòa bình. — cầu hòa bình
+- 私は【*合格*を*祝う*】。 — Tôi ăn mừng thi đỗ. — ăn mừng thi đỗ
+- 私は【*幸せ*を*感じる*】。 — Tôi cảm thấy hạnh phúc. — cảm thấy hạnh phúc
+- 友達と【*近所*の*公園*】について話した。 — Tôi đã nói chuyện với bạn về công viên gần nhà. — công viên gần nhà
+- 友達と【*地下*の駐車場】について話した。 — Tôi đã nói chuyện với bạn về bãi đỗ xe ngầm. — bãi đỗ xe ngầm
+- 友達と【*自動*運転】について話した。 — Tôi đã nói chuyện với bạn về việc lái xe tự động. — việc lái xe tự động
+- 友達と【彼からの*借り*】について話した。 — Tôi đã nói chuyện với bạn về món nợ với anh ấy. — món nợ với anh ấy
+- 友達と【*プロフェッショナル*の仕事】について話した。 — Tôi đã nói chuyện với bạn về công việc của người chuyên nghiệp. — công việc của người chuyên nghiệp
+- 友達と【*アマチュア*の*演奏*】について話した。 — Tôi đã nói chuyện với bạn về phần biểu diễn nghiệp dư. — phần biểu diễn nghiệp dư
+- 友達と【*チーム*の*リーダー*】について話した。 — Tôi đã nói chuyện với bạn về đội trưởng. — đội trưởng
+- 友達と【朝の*ラッシュ*】について話した。 — Tôi đã nói chuyện với bạn về giờ cao điểm buổi sáng. — giờ cao điểm buổi sáng
+- 友達と【*ペット*の*世話*】について話した。 — Tôi đã nói chuyện với bạn về việc chăm sóc thú cưng. — việc chăm sóc thú cưng
+- 友達と【*新しい**デザイン*】について話した。 — Tôi đã nói chuyện với bạn về thiết kế mới. — thiết kế mới
+- 友達と【夏の*バーゲンセール*】について話した。 — Tôi đã nói chuyện với bạn về đợt giảm giá mùa hè. — đợt giảm giá mùa hè
+- 友達と【*アンケート*の*データ*】について話した。 — Tôi đã nói chuyện với bạn về dữ liệu khảo sát. — dữ liệu khảo sát
+- 友達と【*血液*の*検査*】について話した。 — Tôi đã nói chuyện với bạn về xét nghiệm máu. — xét nghiệm máu
+- 友達と【*治療*の*効果*】について話した。 — Tôi đã nói chuyện với bạn về hiệu quả điều trị. — hiệu quả điều trị
+- 友達と【病気の*症状*】について話した。 — Tôi đã nói chuyện với bạn về triệu chứng bệnh. — triệu chứng bệnh
+- 友達と【風邪の*予防*】について話した。 — Tôi đã nói chuyện với bạn về phòng ngừa cảm cúm. — phòng ngừa cảm cúm
+- 友達と【*栄養*の*バランス*】について話した。 — Tôi đã nói chuyện với bạn về cân bằng dinh dưỡng. — cân bằng dinh dưỡng
+- 友達と【*手術*の*成功*】について話した。 — Tôi đã nói chuyện với bạn về ca phẫu thuật thành công. — ca phẫu thuật thành công
+- 友達と【*命*の大切さ】について話した。 — Tôi đã nói chuyện với bạn về tầm quan trọng của sinh mạng. — tầm quan trọng của sinh mạng
+- 友達と【*一生*の思い出】について話した。 — Tôi đã nói chuyện với bạn về kỷ niệm cả đời. — kỷ niệm cả đời
+- 友達と【*禁煙*の*方法*】について話した。 — Tôi đã nói chuyện với bạn về cách cai thuốc lá. — cách cai thuốc lá
+- 友達と【撮影*禁止*の場所】について話した。 — Tôi đã nói chuyện với bạn về nơi cấm chụp ảnh. — nơi cấm chụp ảnh
+- 友達と【*作品*の*完成*】について話した。 — Tôi đã nói chuyện với bạn về việc hoàn thành tác phẩm. — việc hoàn thành tác phẩm
+- 友達と【*今後*の*課題*】について話した。 — Tôi đã nói chuyện với bạn về vấn đề cần giải quyết sắp tới. — vấn đề cần giải quyết sắp tới
+- 友達と【*基本*と*例外*】について話した。 — Tôi đã nói chuyện với bạn về nguyên tắc cơ bản và ngoại lệ. — nguyên tắc cơ bản và ngoại lệ
+- 友達と【世界*記録*】について話した。 — Tôi đã nói chuyện với bạn về kỷ lục thế giới. — kỷ lục thế giới
+- 友達と【*健康**状態*】について話した。 — Tôi đã nói chuyện với bạn về tình trạng sức khỏe. — tình trạng sức khỏe
+- 友達と【最近の*出来事*】について話した。 — Tôi đã nói chuyện với bạn về sự việc gần đây. — sự việc gần đây
+- 友達と【メールの*やり取り*】について話した。 — Tôi đã nói chuyện với bạn về việc trao đổi email. — việc trao đổi email
+- 友達と【*交通**手段*】について話した。 — Tôi đã nói chuyện với bạn về phương tiện giao thông. — phương tiện giao thông
+- 友達と【日本*代表*】について話した。 — Tôi đã nói chuyện với bạn về đại diện Nhật Bản. — đại diện Nhật Bản
+- 友達と【*第一**印象*】について話した。 — Tôi đã nói chuyện với bạn về ấn tượng đầu tiên. — ấn tượng đầu tiên
+- 友達と【*共通*の*趣味*】について話した。 — Tôi đã nói chuyện với bạn về sở thích chung. — sở thích chung
+- 友達と【*資格*の*証明*】について話した。 — Tôi đã nói chuyện với bạn về việc chứng minh tư cách. — việc chứng minh tư cách
+- 友達と【*申請*の*期限*】について話した。 — Tôi đã nói chuyện với bạn về hạn nộp đơn. — hạn nộp đơn
+- 友達と【*環境*と*資源*】について話した。 — Tôi đã nói chuyện với bạn về môi trường và tài nguyên. — môi trường và tài nguyên
+- 友達と【*睡眠**不足*】について話した。 — Tôi đã nói chuyện với bạn về thiếu ngủ. — thiếu ngủ
+- 友達と【*平均*の点数】について話した。 — Tôi đã nói chuyện với bạn về điểm trung bình. — điểm trung bình
+- 友達と【*商売*の*基本*】について話した。 — Tôi đã nói chuyện với bạn về nguyên tắc kinh doanh. — nguyên tắc kinh doanh
+- 友達と【*商品*政策】について話した。 — Tôi đã nói chuyện với bạn về chính sách sản phẩm. — chính sách sản phẩm
+- 友達と【生活の*質*】について話した。 — Tôi đã nói chuyện với bạn về chất lượng cuộc sống. — chất lượng cuộc sống
+- 友達と【新しい*型*】について話した。 — Tôi đã nói chuyện với bạn về mẫu mới. — mẫu mới
+- 友達と【*生産*と*消費*】について話した。 — Tôi đã nói chuyện với bạn về sản xuất và tiêu dùng. — sản xuất và tiêu dùng
+- 友達と【*物価*の上昇】について話した。 — Tôi đã nói chuyện với bạn về việc giá cả tăng lên. — việc giá cả tăng lên
+- 友達と【会社の*倒産*】について話した。 — Tôi đã nói chuyện với bạn về việc công ty phá sản. — việc công ty phá sản
+- 友達と【*現代*の*都市*】について話した。 — Tôi đã nói chuyện với bạn về thành phố hiện đại. — thành phố hiện đại
+- 友達と【*パートナー*との*関係*】について話した。 — Tôi đã nói chuyện với bạn về quan hệ với bạn đồng hành. — quan hệ với bạn đồng hành
+- 友達と【*ボランティア**活動*】について話した。 — Tôi đã nói chuyện với bạn về hoạt động tình nguyện. — hoạt động tình nguyện
+- 友達と【*コミュニケーション**能力*】について話した。 — Tôi đã nói chuyện với bạn về kỹ năng giao tiếp. — kỹ năng giao tiếp
+- 友達と【*ストレス*の*解消*】について話した。 — Tôi đã nói chuyện với bạn về giải tỏa căng thẳng. — giải tỏa căng thẳng
+- 友達と【*レベル**アップ*の*方法*】について話した。 — Tôi đã nói chuyện với bạn về cách nâng cao trình độ. — cách nâng cao trình độ
+- 友達と【売り上げの*ダウン*】について話した。 — Tôi đã nói chuyện với bạn về sự sụt giảm doanh số. — sự sụt giảm doanh số
+- 友達と【*プラス*と*マイナス*】について話した。 — Tôi đã nói chuyện với bạn về điểm cộng và điểm trừ. — điểm cộng và điểm trừ
+- 友達と【*ブランド*の*イメージ*】について話した。 — Tôi đã nói chuyện với bạn về hình ảnh thương hiệu. — hình ảnh thương hiệu
+- 友達と【*マスコミ*の*影響*】について話した。 — Tôi đã nói chuyện với bạn về ảnh hưởng của truyền thông. — ảnh hưởng của truyền thông
+- 友達と【*オフィス*の*ルール*】について話した。 — Tôi đã nói chuyện với bạn về nội quy văn phòng. — nội quy văn phòng
+- 友達と【食事の*マナー*】について話した。 — Tôi đã nói chuyện với bạn về phép lịch sự khi ăn. — phép lịch sự khi ăn
+- 友達と【来週の*スケジュール*】について話した。 — Tôi đã nói chuyện với bạn về lịch tuần sau. — lịch tuần sau
+- 友達と【本の*タイトル*】について話した。 — Tôi đã nói chuyện với bạn về tên sách. — tên sách
+- 友達と【*研究*の*テーマ*】について話した。 — Tôi đã nói chuyện với bạn về đề tài nghiên cứu. — đề tài nghiên cứu
+- 友達と【映画の*ストーリー*】について話した。 — Tôi đã nói chuyện với bạn về cốt truyện phim. — cốt truyện phim
+- 友達と【*リサイクル*の*方法*】について話した。 — Tôi đã nói chuyện với bạn về cách tái chế. — cách tái chế
+- 友達と【*ウイルス*の*予防*】について話した。 — Tôi đã nói chuyện với bạn về phòng tránh vi rút. — phòng tránh vi rút
+- 友達と【*エネルギー*の問題】について話した。 — Tôi đã nói chuyện với bạn về vấn đề năng lượng. — vấn đề năng lượng
+- これは【*多く*の人の*希望*】です。 — Đây là mong muốn của nhiều người. — mong muốn của nhiều người
+- これは【*バイク*の*ヘルメット*】です。 — Đây là mũ bảo hiểm xe máy. — mũ bảo hiểm xe máy
+- これは【*ガラス*のコップ】です。 — Đây là cốc thủy tinh. — cốc thủy tinh
+- これは【*プラスチック*の容器】です。 — Đây là hộp nhựa. — hộp nhựa
+- これは【*公園*の*ベンチ*】です。 — Đây là ghế dài trong công viên. — ghế dài trong công viên
+- これは【*インスタント**食品*】です。 — Đây là thực phẩm ăn liền. — thực phẩm ăn liền
+- これは【*フルーツ*の*デザート*】です。 — Đây là món tráng miệng từ trái cây. — món tráng miệng từ trái cây
+- これは【駅の*アナウンス*】です。 — Đây là thông báo ở nhà ga. — thông báo ở nhà ga
+- これは【母からの*メッセージ*】です。 — Đây là lời nhắn của mẹ. — lời nhắn của mẹ
+- これは【*観光**パンフレット*】です。 — Đây là tờ giới thiệu du lịch. — tờ giới thiệu du lịch
+- これは【選手への*インタビュー*】です。 — Đây là cuộc phỏng vấn vận động viên. — cuộc phỏng vấn vận động viên
+- これは【十*パーセント*の*割引*】です。 — Đây là mức giảm mười phần trăm. — mức giảm mười phần trăm
+- これは【*蒸し暑い**季節*】です。 — Đây là mùa oi bức. — mùa oi bức
+- これは【*清潔な**台所*】です。 — Đây là nhà bếp sạch sẽ. — nhà bếp sạch sẽ
+- これは【*立派な*建物】です。 — Đây là tòa nhà bề thế. — tòa nhà bề thế
+- これは【*正確な**情報*】です。 — Đây là thông tin chính xác. — thông tin chính xác
+- これは【*確かな*証拠】です。 — Đây là bằng chứng chắc chắn. — bằng chứng chắc chắn
+- これは【*重要な**書類*】です。 — Đây là giấy tờ quan trọng. — giấy tờ quan trọng
+- これは【*必要な*道具】です。 — Đây là dụng cụ cần thiết. — dụng cụ cần thiết
+- これは【*もったいない*使い方】です。 — Đây là cách dùng lãng phí. — cách dùng lãng phí
+- これは【*すごい**記録*】です。 — Đây là kỷ lục đáng nể. — kỷ lục đáng nể
+- これは【*そっくりな**姉妹*】です。 — Đây là hai chị em giống hệt nhau. — hai chị em giống hệt nhau
+- これは【*適当な*例】です。 — Đây là ví dụ phù hợp. — ví dụ phù hợp
+- これは【*特別な*日】です。 — Đây là ngày đặc biệt. — ngày đặc biệt
+- これは【*完全な**失敗*】です。 — Đây là thất bại hoàn toàn. — thất bại hoàn toàn
+- これは【*農業*が*盛んな**地域*】です。 — Đây là vùng nông nghiệp phát triển. — vùng nông nghiệp phát triển
+- これは【*様々な*意見】です。 — Đây là nhiều ý kiến khác nhau. — nhiều ý kiến khác nhau
+- これは【実現*可能な**計画*】です。 — Đây là kế hoạch khả thi. — kế hoạch khả thi
+- これは【*不可能な*要求】です。 — Đây là yêu cầu bất khả thi. — yêu cầu bất khả thi
+- これは【*基本的な**ルール*】です。 — Đây là quy tắc cơ bản. — quy tắc cơ bản
+- これは【*国際的な*問題】です。 — Đây là vấn đề quốc tế. — vấn đề quốc tế
+- これは【*新しい**タイプ*】です。 — Đây là loại mới. — loại mới
+- これは【*デジタル**時計*】です。 — Đây là đồng hồ kỹ thuật số. — đồng hồ kỹ thuật số
+- これは【*ロボット*の模型】です。 — Đây là mô hình rô-bốt. — mô hình rô-bốt
+- これは【*レンタル*の*水着*】です。 — Đây là đồ bơi cho thuê. — đồ bơi cho thuê
+- これは【*ヒット*曲】です。 — Đây là bài hát ăn khách. — bài hát ăn khách
+- 私は【*濃い**お茶*】が好きだ。 — Tôi thích trà đậm. — trà đậm
+- 私は【*薄い*味】が好きだ。 — Tôi thích vị nhạt. — vị nhạt
+- 私は【*酸っぱい*果物】が好きだ。 — Tôi thích trái cây chua. — trái cây chua
+- 私は【*かっこいい**スタイル*】が好きだ。 — Tôi thích phong cách sành điệu. — phong cách sành điệu
+- 私は【歌が*うまい*人】が好きだ。 — Tôi thích người hát hay. — người hát hay
+- 私は【*親しい**仲間*】が好きだ。 — Tôi thích bạn bè thân thiết. — bạn bè thân thiết
+- 私は【*詳しい*説明】が好きだ。 — Tôi thích lời giải thích chi tiết. — lời giải thích chi tiết
+- 私は【*細かい**模様*】が好きだ。 — Tôi thích họa tiết nhỏ. — họa tiết nhỏ
+- 私は【*浅い*海】が好きだ。 — Tôi thích vùng biển nông. — vùng biển nông
+- 私は【*硬い*パン】が好きだ。 — Tôi thích bánh mì cứng. — bánh mì cứng
+- 私は【*ぬるい*お湯】が好きだ。 — Tôi thích nước ấm nhẹ. — nước ấm nhẹ
+- 私は【*新鮮な*魚】が好きだ。 — Tôi thích cá tươi. — cá tươi
+- 私は【*豊かな**自然*】が好きだ。 — Tôi thích thiên nhiên trù phú. — thiên nhiên trù phú
+- 私は【*ユーモア*のある人】が好きだ。 — Tôi thích người có khiếu hài hước. — người có khiếu hài hước
+- 時々、【*煙*が出る】ことがある。 — Thỉnh thoảng khói bốc lên. — khói bốc lên
+- 時々、【千円で*足りる*】ことがある。 — Thỉnh thoảng chỉ cần một nghìn yên là đủ. — chỉ cần một nghìn yên là đủ
+- 時々、【*人気*が*高まる*】ことがある。 — Thỉnh thoảng mức độ yêu thích tăng lên. — mức độ yêu thích tăng lên
+- 時々、【雨が*強まる*】ことがある。 — Thỉnh thoảng mưa nặng hạt hơn. — mưa nặng hạt hơn
+- 時々、【*うわさ*が*広まる*】ことがある。 — Thỉnh thoảng tin đồn lan rộng. — tin đồn lan rộng
+- 時々、【*理解*が*深まる*】ことがある。 — Thỉnh thoảng sự hiểu biết sâu sắc hơn. — sự hiểu biết sâu sắc hơn
+- 時々、【意見が*合う*】ことがある。 — Thỉnh thoảng ý kiến trùng khớp. — ý kiến trùng khớp
+- 時々、【窓が*開く*】ことがある。 — Thỉnh thoảng cửa sổ mở ra. — cửa sổ mở ra
+- 時々、【野菜がよく*育つ*】ことがある。 — Thỉnh thoảng rau phát triển tốt. — rau phát triển tốt
+- 時々、【足が*臭い*】ことがある。 — Thỉnh thoảng chân có mùi hôi. — chân có mùi hôi
+- 時々、【*様子*が*おかしい*】ことがある。 — Thỉnh thoảng có dấu hiệu lạ. — có dấu hiệu lạ
+- 時々、【*激しい*雨が降る】ことがある。 — Thỉnh thoảng mưa lớn. — mưa lớn
+- 時々、【時間が*過ぎる*のが早い】ことがある。 — Thỉnh thoảng thời gian trôi nhanh. — thời gian trôi nhanh
+- 時々、【風向きが*変わる*】ことがある。 — Thỉnh thoảng hướng gió thay đổi. — hướng gió thay đổi
+- 時々、【*気持ち*が*伝わる*】ことがある。 — Thỉnh thoảng tâm tư được truyền đạt. — tâm tư được truyền đạt
+- 時々、【*費用*が安く*済む*】ことがある。 — Thỉnh thoảng chi phí thấp hơn dự tính. — chi phí thấp hơn dự tính
+- 時々、【用事が*出来る*】ことがある。 — Thỉnh thoảng có việc phát sinh. — có việc phát sinh
+- 時々、【電池が*切れる*】ことがある。 — Thỉnh thoảng pin cạn. — pin cạn
+- 時々、【*努力*が*成功*に*つながる*】ことがある。 — Thỉnh thoảng nỗ lực dẫn đến thành công. — nỗ lực dẫn đến thành công
+- 時々、【予定が*重なる*】ことがある。 — Thỉnh thoảng lịch bị trùng. — lịch bị trùng
+- 時々、【*記事*が*新聞*に*載る*】ことがある。 — Thỉnh thoảng bài viết được đăng báo. — bài viết được đăng báo
+- 時々、【意見が*まとまる*】ことがある。 — Thỉnh thoảng mọi người thống nhất ý kiến. — mọi người thống nhất ý kiến
+- 時々、【服に*汚れ*が*付く*】ことがある。 — Thỉnh thoảng quần áo bị dính bẩn. — quần áo bị dính bẩn
+- 時々、【*疲れ*が*たまる*】ことがある。 — Thỉnh thoảng mệt mỏi tích tụ. — mệt mỏi tích tụ
+- 時々、【雨に雪が*混じる*】ことがある。 — Thỉnh thoảng trong mưa có lẫn tuyết. — trong mưa có lẫn tuyết
+- 時々、【謎が*解ける*】ことがある。 — Thỉnh thoảng bí ẩn được giải đáp. — bí ẩn được giải đáp
+- 時々、【髪が*抜ける*】ことがある。 — Thỉnh thoảng tóc rụng. — tóc rụng
+- 時々、【虹が*現れる*】ことがある。 — Thỉnh thoảng cầu vồng xuất hiện. — cầu vồng xuất hiện
+- 時々、【顔に*表れる*】ことがある。 — Thỉnh thoảng cảm xúc lộ trên mặt. — cảm xúc lộ trên mặt
+- 時々、【花が*散る*】ことがある。 — Thỉnh thoảng hoa rụng. — hoa rụng
+- 時々、【光が*差す*】ことがある。 — Thỉnh thoảng ánh sáng chiếu vào. — ánh sáng chiếu vào
+- 私はよく【*坂*を*上る*】。 — Tôi thường lên dốc. — lên dốc
+- 私はよく【階段を*下る*】。 — Tôi thường xuống cầu thang. — xuống cầu thang
+- 私はよく【りんごの皮を*むく*】。 — Tôi thường gọt táo. — gọt táo
+- 私はよく【*穴*を*埋める*】。 — Tôi thường lấp hố. — lấp hố
+- 私はよく【右に*曲がる*】。 — Tôi thường rẽ phải. — rẽ phải
+- 私はよく【*クラスメート*と話す】。 — Tôi thường nói chuyện với bạn cùng lớp. — nói chuyện với bạn cùng lớp
+- 私はよく【*グループ*で練習する】。 — Tôi thường luyện tập theo nhóm. — luyện tập theo nhóm
+- 私はよく【*トレーニング*をする】。 — Tôi thường tập luyện. — tập luyện
+- 私はよく【*マッサージ*を受ける】。 — Tôi thường đi mát-xa. — đi mát-xa
+- 私はよく【*アドバイス*を*求める*】。 — Tôi thường xin lời khuyên. — xin lời khuyên
+- 私はよく【*アイディア*を*思いつく*】。 — Tôi thường nảy ra ý tưởng. — nảy ra ý tưởng
+- 私はよく【*スピード*を*落とす*】。 — Tôi thường giảm tốc độ. — giảm tốc độ
+- 私はよく【*ベランダ*で*過ごす*】。 — Tôi thường dành thời gian ở ban công. — dành thời gian ở ban công
+- 私はよく【*コンビニエンスストア*に*寄る*】。 — Tôi thường ghé cửa hàng tiện lợi. — ghé cửa hàng tiện lợi
+- 私はよく【*レシート*を*受け取る*】。 — Tôi thường nhận hóa đơn. — nhận hóa đơn
+- 私はよく【*ファストフード*を食べる】。 — Tôi thường ăn đồ ăn nhanh. — ăn đồ ăn nhanh
+- 私はよく【*インターネット*で*調べる*】。 — Tôi thường tra cứu trên mạng. — tra cứu trên mạng
+- 私はよく【*カード*で払う】。 — Tôi thường trả bằng thẻ. — trả bằng thẻ
+- 私はよく【*文句*を言う】。 — Tôi thường than phiền. — than phiền
+- 私はよく【*携帯*を*使う*】。 — Tôi thường dùng điện thoại di động. — dùng điện thoại di động
+- 私はよく【車で*距離*を*測る*】。 — Tôi thường đo khoảng cách bằng ô tô. — đo khoảng cách bằng ô tô
+- 私はよく【*マイク*を*使う*】。 — Tôi thường dùng micro. — dùng micro
+- 私はよく【*ブレーキ*をかける】。 — Tôi thường đạp phanh. — đạp phanh
+- 私はよく【野菜を*煮る*】。 — Tôi thường nấu rau củ. — nấu rau củ
+- 私はよく【肉を*炒める*】。 — Tôi thường xào thịt. — xào thịt
+- 私はよく【魚を*焼く*】。 — Tôi thường nướng cá. — nướng cá
+- 私はよく【卵を*ゆでる*】。 — Tôi thường luộc trứng. — luộc trứng
+- 私はよく【天ぷらを*揚げる*】。 — Tôi thường chiên tempura. — chiên tempura
+- 私はよく【*冷凍**食品*を*温める*】。 — Tôi thường hâm nóng thực phẩm đông lạnh. — hâm nóng thực phẩm đông lạnh
+- 私は【業界の*トップ*を*目指す*】。 — Tôi nhắm tới vị trí dẫn đầu ngành. — nhắm tới vị trí dẫn đầu ngành
+- 私は【*コンタクトレンズ*を*付ける*】。 — Tôi đeo kính áp tròng. — đeo kính áp tròng
+- 私は【お金を*ためる*】。 — Tôi dành dụm tiền. — dành dụm tiền
+- 私は【*ご飯*を*炊く*】。 — Tôi nấu cơm. — nấu cơm
+- 私は【彼の*成功*を*望む*】。 — Tôi mong anh ấy thành công. — mong anh ấy thành công
+- 私は【自分を*信じる*】。 — Tôi tin vào chính mình. — tin vào chính mình
+- 私は【仕事を*任せる*】。 — Tôi giao việc. — giao việc
+- 私は【先生に本を*勧める*】。 — Tôi giới thiệu sách với thầy. — giới thiệu sách với thầy
+- 私は【子供に注意を*向ける*】。 — Tôi hướng sự chú ý đến trẻ. — hướng sự chú ý đến trẻ
+- 私は【壁に*向く*】。 — Tôi quay về phía tường. — quay về phía tường
+- 私は【許可を*得る*】。 — Tôi được cho phép. — được cho phép
+- 私は【大きな*ショック*を受けた】。 — Tôi bị sốc nặng. — bị sốc nặng
+- 私は【子供に夢を*与える*】。 — Tôi mang lại ước mơ cho trẻ. — mang lại ước mơ cho trẻ
+- 私は【椅子を*寄せる*】。 — Tôi kéo ghế lại gần. — kéo ghế lại gần
+- 私は【机を窓際に*移す*】。 — Tôi chuyển bàn đến cạnh cửa sổ. — chuyển bàn đến cạnh cửa sổ
+- 私は【別の部屋に*移る*】。 — Tôi chuyển sang phòng khác. — chuyển sang phòng khác
+- 私は【百人を*超える*人数に驚いた】。 — Tôi ngạc nhiên vì số người vượt quá một trăm. — ngạc nhiên vì số người vượt quá một trăm
+- 私は【糸を*通す*】。 — Tôi luồn chỉ. — luồn chỉ
+- 私は【仕事を*進める*】。 — Tôi xúc tiến công việc. — xúc tiến công việc
+- 私は【前に*進む*】。 — Tôi tiến về phía trước. — tiến về phía trước
+- 私は【*後悔*した】。 — Tôi hối hận. — hối hận
+- 私は【*礼儀*を重んじる】。 — Tôi coi trọng lễ nghĩa. — coi trọng lễ nghĩa
+- 私は【*機会*を*待つ*】。 — Tôi chờ cơ hội. — chờ cơ hội
+- 私は【*合図*を送る】。 — Tôi ra hiệu. — ra hiệu
+- 私は【*大切*な点を*強調*する】。 — Tôi nhấn mạnh điểm quan trọng. — nhấn mạnh điểm quan trọng
+- 私は【説明を*省略*する】。 — Tôi lược bớt lời giải thích. — lược bớt lời giải thích
+- 私は【*新しい*ことに*挑戦*する】。 — Tôi thử sức với điều mới. — thử sức với điều mới
+- 私は【*やる気*を出す】。 — Tôi lên tinh thần. — lên tinh thần
+- 私は【*勇気*を出す】。 — Tôi lấy hết can đảm. — lấy hết can đảm
+- 私は【*本人*に*確認*する】。 — Tôi xác nhận với chính người đó. — xác nhận với chính người đó
+- 私は【*データ*を*保存*する】。 — Tôi lưu dữ liệu. — lưu dữ liệu
+- 私は【*ペンキ*を*塗る*】。 — Tôi quét sơn. — quét sơn
+- 私は【結婚しても仕事を*続ける*】。 — Tôi tiếp tục làm việc sau khi kết hôn. — tiếp tục làm việc sau khi kết hôn
+- 私は【町で*暮らす*】。 — Tôi sống ở thị trấn. — sống ở thị trấn
+- 私は【首に*マフラー*を*巻く*】。 — Tôi quấn khăn quanh cổ. — quấn khăn quanh cổ
+- 私は【ひもを*結ぶ*】。 — Tôi buộc dây. — buộc dây
+- 私は【用事を*済ませる*】。 — Tôi giải quyết xong công việc. — giải quyết xong công việc
+- 私は【手を*つなぐ*】。 — Tôi nắm tay nhau. — nắm tay nhau
+- 私は【腕を*伸ばす*】。 — Tôi duỗi tay. — duỗi tay
+- 私は【*期間*を*延ばす*】。 — Tôi kéo dài thời hạn. — kéo dài thời hạn
+- 私は【経験を*重ねる*】。 — Tôi tích lũy kinh nghiệm. — tích lũy kinh nghiệm
+- 私は【地図を*広げる*】。 — Tôi trải bản đồ ra. — trải bản đồ ra
+- 私は【写真を*載せる*】。 — Tôi đăng ảnh. — đăng ảnh
+- 私は【靴を*そろえる*】。 — Tôi xếp giày ngay ngắn. — xếp giày ngay ngắn
+- 私は【意見を*まとめる*】。 — Tôi tổng hợp ý kiến. — tổng hợp ý kiến
+- 私は【問題を*解く*】。 — Tôi giải bài tập. — giải bài tập
+- 私は【歯を*抜く*】。 — Tôi nhổ răng. — nhổ răng
+- 私は【*感謝*を*表す*】。 — Tôi bày tỏ lòng biết ơn. — bày tỏ lòng biết ơn
+- 私は【気を*散らす*】。 — Tôi mất tập trung. — mất tập trung
+- 私は【*コンテスト*に*応募*する】。 — Tôi đăng ký dự thi. — đăng ký dự thi
+- 私は【*プライバシー*を*守る*】。 — Tôi bảo vệ sự riêng tư. — bảo vệ sự riêng tư
+- 私は【*ラベル*をはがす】。 — Tôi bóc nhãn. — bóc nhãn
+- 私は【目覚ましを*セット*する】。 — Tôi đặt báo thức. — đặt báo thức
+- 【*梅雨*が*明ける*】のが楽しみだ。 — Tôi mong đến lúc mùa mưa kết thúc. — mùa mưa kết thúc
+- 【野菜が*煮える*】のが楽しみだ。 — Tôi mong đến lúc rau củ chín. — rau củ chín
+- 【パンが*焼ける*】のが楽しみだ。 — Tôi mong đến lúc bánh mì nướng chín. — bánh mì nướng chín
+- 【彼が姿を*現す*】のが楽しみだ。 — Tôi mong đến lúc anh ấy xuất hiện. — anh ấy xuất hiện
+- 彼はいつも【一位を*争う*】。 — Anh ấy luôn tranh vị trí thứ nhất. — tranh vị trí thứ nhất
+- 彼はいつも【ゲームに*熱中する*】。 — Anh ấy luôn say mê trò chơi. — say mê trò chơi
+- 彼はいつも【*すぐに**飽きる*】。 — Anh ấy luôn nhanh chóng chán. — nhanh chóng chán
+- 彼はいつも【部屋に物を*散らす*】。 — Anh ấy luôn bày đồ khắp phòng. — bày đồ khắp phòng
+- 彼はいつも【*きちんと**片付ける*】。 — Anh ấy luôn dọn dẹp gọn gàng. — dọn dẹp gọn gàng
+- 彼はいつも【*しっかり*食べる】。 — Anh ấy luôn ăn uống đầy đủ. — ăn uống đầy đủ
+- 彼はいつも【*はっきり*話す】。 — Anh ấy luôn nói rõ ràng. — nói rõ ràng
+- 彼はいつも【*じっと**待つ*】。 — Anh ấy luôn kiên nhẫn chờ đợi. — kiên nhẫn chờ đợi
+- 彼はいつも【*そっと*ドアを閉める】。 — Anh ấy luôn khẽ đóng cửa. — khẽ đóng cửa
+- 彼はいつも【*本人*に*直接*聞く】。 — Anh ấy luôn hỏi trực tiếp đương sự. — hỏi trực tiếp đương sự
+- 彼はいつも【*なるべく*早く*帰る*】。 — Anh ấy luôn về sớm nhất có thể. — về sớm nhất có thể
+- 【この服が*似合う*】と言われた。 — Tôi được bảo rằng bộ quần áo này hợp với tôi. — bộ quần áo này hợp với tôi
+- 【英語が*通じる*】と言われた。 — Tôi được bảo rằng nói tiếng Anh thì người ta hiểu. — nói tiếng Anh thì người ta hiểu
+- 【砂糖を*含む*】と言われた。 — Tôi được bảo rằng có chứa đường. — có chứa đường
+- 【*非常に**危険*だ】と言われた。 — Tôi được bảo rằng rất nguy hiểm. — rất nguy hiểm
+- 【*大変に**忙しい*】と言われた。 — Tôi được bảo rằng rất bận. — rất bận
+- 【*ほとんど*終わった】と言われた。 — Tôi được bảo rằng gần xong rồi. — gần xong rồi
+- 【*大体*わかった】と言われた。 — Tôi được bảo rằng đã hiểu đại khái. — đã hiểu đại khái
+- 【*かなり*遠い】と言われた。 — Tôi được bảo rằng khá xa. — khá xa
+- 【*ずいぶん**安い*】と言われた。 — Tôi được bảo rằng rẻ hơn hẳn. — rẻ hơn hẳn
+- 【*けっこう**難しい*】と言われた。 — Tôi được bảo rằng khá khó. — khá khó
+- 【*大分*よくなった】と言われた。 — Tôi được bảo rằng đã khá hơn nhiều. — đã khá hơn nhiều
+- 【*もうすぐ*着く】と言われた。 — Tôi được bảo rằng sắp đến. — sắp đến
+- 【*きっと**成功*する】と言われた。 — Tôi được bảo rằng chắc chắn sẽ thành công. — chắc chắn sẽ thành công
+- 【*案外**簡単*だ】と言われた。 — Tôi được bảo rằng dễ hơn tưởng tượng. — dễ hơn tưởng tượng
+- 【*もしかしたら**遅れる*かもしれない】と言われた。 — Tôi được bảo rằng có thể sẽ đến muộn. — có thể sẽ đến muộn
+- 【*本当に**必要*だ】と言われた。 — Tôi được bảo rằng thật sự cần thiết. — thật sự cần thiết
+- 【*必ず**連絡*する】と言われた。 — Tôi được bảo rằng nhất định sẽ liên lạc. — nhất định sẽ liên lạc
+- 【*絶対に*忘れない】と言われた。 — Tôi được bảo rằng tuyệt đối không quên. — tuyệt đối không quên
+- 【*少なくとも*三日*かかる*】と言われた。 — Tôi được bảo rằng mất ít nhất ba ngày. — mất ít nhất ba ngày
+- 【*決して*諦めない】と言われた。 — Tôi được bảo rằng nhất quyết không bỏ cuộc. — nhất quyết không bỏ cuộc
+- 【*少しも*怖くない】と言われた。 — Tôi được bảo rằng chẳng sợ chút nào. — chẳng sợ chút nào
+- 【*ちっとも*変わらない】と言われた。 — Tôi được bảo rằng chẳng thay đổi chút nào. — chẳng thay đổi chút nào
+- 【*全く*知らない】と言われた。 — Tôi được bảo rằng hoàn toàn không biết. — hoàn toàn không biết
+- 【*とても**嬉しい*】と言われた。 — Tôi được bảo rằng rất vui. — rất vui
+- 【*まるで*夢のようだ】と言われた。 — Tôi được bảo rằng cứ như một giấc mơ. — cứ như một giấc mơ
+- 【*たった*一人だ】と言われた。 — Tôi được bảo rằng chỉ có một người. — chỉ có một người
+- 【*ほんの*少しだ】と言われた。 — Tôi được bảo rằng chỉ một chút thôi. — chỉ một chút thôi
+- 【*やっと*終わった】。今日は休もう。 — Cuối cùng cũng xong rồi. Hôm nay nghỉ thôi. — cuối cùng cũng xong
+- 【もうお腹が*いっぱい*だ】。今日は休もう。 — Đã no bụng rồi. Hôm nay nghỉ thôi. — đã no bụng
+- 【*すっかり**疲れ*た】。今日は休もう。 — Mệt rã rời rồi. Hôm nay nghỉ thôi. — mệt rã rời
+- 一人っ子に見えるが、【*実は*兄がいる】。 — Trông tôi có vẻ là con một nhưng thật ra tôi có anh trai. — thật ra tôi có anh trai
+- 日本で歴史を【*もっと*勉強したい】。 — Tôi muốn học thêm về lịch sử ở Nhật. — tôi muốn học thêm
+- 走ったので、電車に【*ぎりぎり*間に合った】。 — Nhờ chạy mà tôi vừa kịp chuyến tàu. — vừa kịp sát giờ
+- この靴は【*サイズ*が*ぴったり*だ】。 — Đôi giày này vừa chân tôi như in. — kích cỡ vừa khít
+- 日曜日は【*たいてい*家にいる】。 — Chủ nhật tôi thường ở nhà. — thường ở nhà
+- 二台のバスが【*同時に*出発した】。 — Hai chiếc xe buýt khởi hành cùng lúc. — cùng khởi hành một lúc
+- 人気の店なので、席を【*前もって**予約*した】。 — Vì quán đông khách nên tôi đã đặt chỗ trước. — đã đặt trước
+- 楽しい夏休みは【*あっという間に*終わった】。 — Kỳ nghỉ hè vui vẻ kết thúc trong chớp mắt. — kết thúc trong nháy mắt
+- 本を読みながら【*いつの間にか*眠っていた】。 — Đang đọc sách, tôi ngủ thiếp đi lúc nào không hay. — ngủ thiếp đi lúc nào không hay
+- あの木の下で【*しばらく*休もう】。 — Mình nghỉ một lát dưới gốc cây kia nhé. — hãy nghỉ một lát
+- この日を【*ずっと*待っていた】。 — Tôi đã chờ ngày này từ lâu. — đã chờ suốt
+- 祖母は九十歳になっても【*相変わらず**元気*だ】。 — Đã chín mươi tuổi mà bà vẫn khỏe như xưa. — vẫn khỏe như trước
+- お祝いのメールが【*次々に*届いた】。 — Thư chúc mừng liên tiếp gửi đến. — lần lượt được gửi đến
+- 日が暮れる前に【*どんどん*進もう】。 — Hãy nhanh chân đi tiếp trước khi trời tối. — cứ tiến lên nào
+- これから【*ますます*寒くなる】。 — Từ giờ trời sẽ ngày càng lạnh. — trời ngày càng lạnh
+- 何度やってもできず、【*とうとう*諦めた】。 — Thử mãi vẫn không được nên cuối cùng tôi đành bỏ cuộc. — cuối cùng đã bỏ cuộc
+- 十年かけて橋が【*ついに**完成*した】。 — Sau mười năm, cây cầu cuối cùng cũng hoàn thành. — cuối cùng cũng hoàn thành
+- 今度の大会にも【*もちろん**参加*する】。 — Tất nhiên tôi cũng sẽ tham gia giải lần tới. — tất nhiên sẽ tham gia
+- 雨だと思ったら、【*やはり*そうだった】。 — Tôi đoán trời mưa, quả nhiên đúng vậy. — quả nhiên là vậy
+- 今度うちに【*ぜひ*来てください】。 — Lần tới nhất định hãy ghé nhà tôi nhé. — nhất định hãy đến nhé
+- 【*まさか*彼が来るとは】思わなかった。 — Tôi không ngờ anh ấy lại đến. — không ngờ anh ấy lại đến
+- 妹の誕生日を【*うっかり**忘れた*】。 — Tôi lỡ quên sinh nhật em gái. — vô tình quên mất
+- おいしくて【*つい*食べすぎた】。 — Vì ngon quá nên tôi lỡ ăn quá nhiều. — lỡ ăn quá nhiều
+- 母の声を聞いて【*ほっと*した】。 — Nghe thấy giọng mẹ, tôi thở phào nhẹ nhõm. — thở phào nhẹ nhõm
+- 連休は海辺で【*のんびり*過ごした】。 — Tôi thư thả tận hưởng kỳ nghỉ dài bên bờ biển. — đã thong thả nghỉ ngơi
+- 会計は【*別々に*払います】。 — Chúng tôi sẽ trả tiền riêng từng người. — chúng tôi trả tiền riêng
+- 三人の答えは【*それぞれ*違う】。 — Ba người mỗi người trả lời một kiểu. — mỗi thứ một khác
+- 検査の結果は【*特に*問題はない】。 — Kết quả kiểm tra không có vấn đề gì đáng ngại. — không có vấn đề gì đặc biệt
+- 準備は済んだ。あとは【*ただ**待つ*だけだ】。 — Đã chuẩn bị xong. Giờ chỉ còn chờ thôi. — chỉ còn biết chờ
+- 合格を知って、母は【*どんなに*嬉しかっ*ただ*ろう】。 — Biết tin tôi thi đỗ, hẳn mẹ đã vui biết bao. — hẳn đã vui biết bao
+- 今年は京都へ【*どうしても*行きたい】。 — Năm nay tôi nhất định muốn đi Kyoto. — muốn đi bằng mọi giá
+- そんなに慌てて、【*一体*どうしたの】？ — Có chuyện gì mà bạn cuống lên thế? — rốt cuộc có chuyện gì vậy
+- 少し遅れても【*別に*構わない】。 — Đến muộn một chút cũng không sao. — tôi không bận tâm đâu
+- 来年ここで【*また*会いましょう】。 — Năm sau mình gặp lại nhau ở đây nhé. — hẹn gặp lại nhé
+- 【*それで*いいですか】。理由を教えてください。 — Như vậy có được không. Xin hãy cho tôi biết lý do. — như vậy có được không
+- 【*そこで*止まる】。理由を教えてください。 — Dừng ở đó. Xin hãy cho tôi biết lý do. — dừng ở đó
+- 時間がない。【*そのうえ*お金もない】。 — Không có thời gian. hơn nữa còn không có tiền. — hơn nữa còn không có tiền
+- 時間がない。【*つまり*無理だ】。 — Không có thời gian. tóm lại là không được. — tóm lại là không được
+- 行きますか。【*それとも*残りますか】。 — Bạn đi không? hay là bạn ở lại. — hay là bạn ở lại
+- 友達と【その*訳*】について話した。 — Tôi đã nói chuyện với bạn về lý do đó. — lý do đó
+- 友達と【悪い*癖*】について話した。 — Tôi đã nói chuyện với bạn về thói quen xấu. — thói quen xấu
+- 友達と【*地球*の*表面*】について話した。 — Tôi đã nói chuyện với bạn về bề mặt Trái Đất. — bề mặt Trái Đất
+- 友達と【地図の*印*】について話した。 — Tôi đã nói chuyện với bạn về dấu trên bản đồ. — dấu trên bản đồ
+- 友達と【*三女*の*誕生日*】について話した。 — Tôi đã nói chuyện với bạn về sinh nhật con gái thứ ba. — sinh nhật con gái thứ ba
+- 友達と【*三男*の結婚】について話した。 — Tôi đã nói chuyện với bạn về đám cưới con trai thứ ba. — đám cưới con trai thứ ba
+- 友達と【*末っ子*の*性格*】について話した。 — Tôi đã nói chuyện với bạn về tính cách của con út. — tính cách của con út
+- 友達と【*一人っ子*の*悩み*】について話した。 — Tôi đã nói chuyện với bạn về nỗi băn khoăn của con một. — nỗi băn khoăn của con một
+- 友達と【*一人娘*の将来】について話した。 — Tôi đã nói chuyện với bạn về tương lai của cô con gái duy nhất. — tương lai của cô con gái duy nhất
+- 友達と【*ご夫妻*の*出会い*】について話した。 — Tôi đã nói chuyện với bạn về cuộc gặp gỡ của hai vợ chồng. — cuộc gặp gỡ của hai vợ chồng
+- 友達と【*先祖*の墓】について話した。 — Tôi đã nói chuyện với bạn về mộ tổ tiên. — mộ tổ tiên
+- 友達と【*おじ*と*おば*】について話した。 — Tôi đã nói chuyện với bạn về cô chú. — cô chú
+- 友達と【*いとこ*の子】について話した。 — Tôi đã nói chuyện với bạn về con của anh chị em họ. — con của anh chị em họ
+- 友達と【*おい*と*めい*】について話した。 — Tôi đã nói chuyện với bạn về cháu trai và cháu gái. — cháu trai và cháu gái
+- 友達と【*親友*との*友情*】について話した。 — Tôi đã nói chuyện với bạn về tình bạn với bạn thân. — tình bạn với bạn thân
+- 友達と【*幼なじみ*の結婚式】について話した。 — Tôi đã nói chuyện với bạn về đám cưới bạn thuở nhỏ. — đám cưới bạn thuở nhỏ
+- 友達と【*当時*の*メンバー*】について話した。 — Tôi đã nói chuyện với bạn về các thành viên khi ấy. — các thành viên khi ấy
+- 友達と【*彼女*の*愛情*】について話した。 — Tôi đã nói chuyện với bạn về tình yêu của cô ấy. — tình yêu của cô ấy
+- 友達と【*彼*の秘密】について話した。 — Tôi đã nói chuyện với bạn về bí mật của anh ấy. — bí mật của anh ấy
+- 友達と【*恋愛*と結婚】について話した。 — Tôi đã nói chuyện với bạn về tình yêu và hôn nhân. — tình yêu và hôn nhân
+- 友達と【家族の*存在*】について話した。 — Tôi đã nói chuyện với bạn về sự hiện diện của gia đình. — sự hiện diện của gia đình
+- 友達と【*我々*の*未来*】について話した。 — Tôi đã nói chuyện với bạn về tương lai của chúng ta. — tương lai của chúng ta
+- 友達と【*名字*と名前】について話した。 — Tôi đã nói chuyện với bạn về họ và tên. — họ và tên
+- 友達と【*性別*と*年齢*】について話した。 — Tôi đã nói chuyện với bạn về giới tính và tuổi tác. — giới tính và tuổi tác
+- 友達と【*老人*と*幼児*】について話した。 — Tôi đã nói chuyện với bạn về người già và trẻ nhỏ. — người già và trẻ nhỏ
+- 友達と【*生まれ*と*育ち*】について話した。 — Tôi đã nói chuyện với bạn về nơi sinh và môi trường lớn lên. — nơi sinh và môi trường lớn lên
+- 友達と【*個人*の自由】について話した。 — Tôi đã nói chuyện với bạn về tự do cá nhân. — tự do cá nhân
+- 友達と【*独身*時代】について話した。 — Tôi đã nói chuyện với bạn về thời độc thân. — thời độc thân
+- 友達と【*主婦*の仕事】について話した。 — Tôi đã nói chuyện với bạn về công việc của người nội trợ. — công việc của người nội trợ
+- 友達と【*フリーター*の*生活*】について話した。 — Tôi đã nói chuyện với bạn về cuộc sống của người làm việc bán thời gian. — cuộc sống của người làm việc bán thời gian
+- 友達と【*無職*の*期間*】について話した。 — Tôi đã nói chuyện với bạn về thời gian thất nghiệp. — thời gian thất nghiệp
+- 私はよく【*知人*に相談する】。 — Tôi thường hỏi ý kiến người quen. — hỏi ý kiến người quen
+- 私はよく【*記念*に写真を撮る】。 — Tôi thường chụp ảnh kỷ niệm. — chụp ảnh kỷ niệm
+- 私はよく【子供を*連れて行く*】。 — Tôi thường dẫn trẻ đi cùng. — dẫn trẻ đi cùng
+- 私はよく【*友達*を*連れて来る*】。 — Tôi thường dẫn bạn đến. — dẫn bạn đến
+- 私はよく【駅で*待ち合わせる*】。 — Tôi thường hẹn gặp ở ga. — hẹn gặp ở ga
+- 私はよく【猫を*かわいがる*】。 — Tôi thường cưng mèo. — cưng mèo
+- 私はよく【子供に*話しかける*】。 — Tôi thường bắt chuyện với trẻ. — bắt chuyện với trẻ
+- 私はよく【後ろを*振り向く*】。 — Tôi thường ngoảnh nhìn phía sau. — ngoảnh nhìn phía sau
+- 私はよく【贈り物を*いただく*】。 — Tôi thường nhận quà. — nhận quà
+- 私はよく【花に水を*やる*】。 — Tôi thường tưới nước cho hoa. — tưới nước cho hoa
+- 私はよく【弟の*味方*をする】。 — Tôi thường bênh em trai. — bênh em trai
+- 私はよく【先生の*まね*をする】。 — Tôi thường bắt chước thầy. — bắt chước thầy
+- 私はよく【*しょっちゅう*出かける】。 — Tôi thường đi ra ngoài luôn. — đi ra ngoài luôn
+- 私はよく【*たびたび*訪れる】。 — Tôi thường nhiều lần ghé thăm. — nhiều lần ghé thăm
+- 「【父を*尊敬*している】」と彼は言った。 — Anh ấy nói “Tôi kính trọng bố”. — tôi kính trọng bố
+- 「【二人は*仲良し*だ】」と彼は言った。 — Anh ấy nói “Hai người chơi thân với nhau”. — hai người chơi thân với nhau
+- 「【*たまに**外食*する】」と彼は言った。 — Anh ấy nói “Thỉnh thoảng đi ăn ngoài”. — thỉnh thoảng đi ăn ngoài
+- 「【*たまたま*会った】」と彼は言った。 — Anh ấy nói “Tình cờ gặp nhau”. — tình cờ gặp nhau
+- 「【*めったに*会わない】」と彼は言った。 — Anh ấy nói “Hiếm khi gặp nhau”. — hiếm khi gặp nhau
+- 「【*別々*の道を歩む】」と彼は言った。 — Anh ấy nói “Đi hai con đường riêng”. — đi hai con đường riêng
+- 「【*交際*を始めた】」と彼は言った。 — Anh ấy nói “Đã bắt đầu hẹn hò”. — đã bắt đầu hẹn hò
+- 「【結婚*記念日*を*祝う*】」と彼は言った。 — Anh ấy nói “Kỷ niệm ngày cưới”. — kỷ niệm ngày cưới
+- 「【兄と*けんか*する】」と彼は言った。 — Anh ấy nói “Cãi nhau với anh trai”. — cãi nhau với anh trai
+- 「【素直に*謝る*】」と彼は言った。 — Anh ấy nói “Thành thật xin lỗi”. — thành thật xin lỗi
+- 「【*友達*と*仲直り*する】」と彼は言った。 — Anh ấy nói “Làm hòa với bạn”. — làm hòa với bạn
+- 「【親に*内緒*にする】」と彼は言った。 — Anh ấy nói “Giấu bố mẹ”. — giấu bố mẹ
+- 「【子供に*好かれる*】」と彼は言った。 — Anh ấy nói “Được trẻ con yêu mến”. — được trẻ con yêu mến
+- 「【異性に*もてる*】」と彼は言った。 — Anh ấy nói “Được người khác giới mến mộ”. — được người khác giới mến mộ
+- 「【恋人を*ふる*】」と彼は言った。 — Anh ấy nói “Bỏ người yêu”. — bỏ người yêu
+- 「【*お見合い*をする】」と彼は言った。 — Anh ấy nói “Đi xem mắt”. — đi xem mắt
+- 「【家族を*支える*】」と彼は言った。 — Anh ấy nói “Gánh vác gia đình”. — gánh vác gia đình
+- 「【犬が*ついて来る*】」と彼は言った。 — Anh ấy nói “Con chó đi theo”. — con chó đi theo
+- 「【先生が本を*くださる*】」と彼は言った。 — Anh ấy nói “Thầy cho tôi sách”. — thầy cho tôi sách
+- 「【先生に花を*差し上げる*】」と彼は言った。 — Anh ấy nói “Tặng hoa cho thầy”. — tặng hoa cho thầy
+- 「【*行儀*がいい】」と彼は言った。 — Anh ấy nói “Có nề nếp”. — có nề nếp
+- 「【メール*アドレス*を*教え*る】」と彼は言った。 — Anh ấy nói “Cho biết địa chỉ email”. — cho biết địa chỉ email
+- 【すぐ*言い返す*】のはやめよう。 — Đừng lập tức cãi lại nữa nhé. — lập tức cãi lại
+- 【子供を*甘やかす*】のはやめよう。 — Đừng nuông chiều trẻ nữa nhé. — nuông chiều trẻ
+- 【注意を*無視*する】のはやめよう。 — Đừng phớt lờ lời nhắc nữa nhé. — phớt lờ lời nhắc
+- 【人の*悪口*を言う】のはやめよう。 — Đừng nói xấu người khác nữa nhé. — nói xấu người khác
+- 【*本日*の予定】を確認した。 — Tôi đã kiểm tra kế hoạch hôm nay. — kế hoạch hôm nay
+- 【*明日*の*天気予報*】を確認した。 — Tôi đã kiểm tra dự báo thời tiết ngày mai. — dự báo thời tiết ngày mai
+- 【*試験**前日*の予定】を確認した。 — Tôi đã kiểm tra kế hoạch hôm trước kỳ thi. — kế hoạch hôm trước kỳ thi
+- 【*翌日*の*朝食*】を確認した。 — Tôi đã kiểm tra bữa sáng hôm sau. — bữa sáng hôm sau
+- 【*しあさって*の*予約*】を確認した。 — Tôi đã kiểm tra đơn đặt chỗ ba ngày nữa. — đơn đặt chỗ ba ngày nữa
+- 【*先おととい*の*記録*】を確認した。 — Tôi đã kiểm tra ghi chép ba ngày trước. — ghi chép ba ngày trước
+- 【*昨年*の売り上げ】を確認した。 — Tôi đã kiểm tra doanh thu năm ngoái. — doanh thu năm ngoái
+- 【*先日*の*請求書*】を確認した。 — Tôi đã kiểm tra hóa đơn hôm trước. — hóa đơn hôm trước
+- 【*再来週*の予定】を確認した。 — Tôi đã kiểm tra lịch tuần sau nữa. — lịch tuần sau nữa
+- 【*先々週*の*成績*】を確認した。 — Tôi đã kiểm tra kết quả hai tuần trước. — kết quả hai tuần trước
+- 【五月*上旬*の気温】を確認した。 — Tôi đã kiểm tra nhiệt độ đầu tháng năm. — nhiệt độ đầu tháng năm
+- 【来月*中旬*の予定】を確認した。 — Tôi đã kiểm tra kế hoạch giữa tháng sau. — kế hoạch giữa tháng sau
+- 【今月*下旬*の予定】を確認した。 — Tôi đã kiểm tra kế hoạch cuối tháng này. — kế hoạch cuối tháng này
+- 【*深夜*の*時刻*表】を確認した。 — Tôi đã kiểm tra lịch tàu đêm khuya. — lịch tàu đêm khuya
+- 【ここ*数日*の天気】を確認した。 — Tôi đã kiểm tra thời tiết vài ngày nay. — thời tiết vài ngày nay
+- 【午後三時*以降*の便】を確認した。 — Tôi đã kiểm tra chuyến sau ba giờ chiều. — chuyến sau ba giờ chiều
+- 【*昼食*の時間】を確認した。 — Tôi đã kiểm tra giờ ăn trưa. — giờ ăn trưa
+- 【*夕食*のメニュー】を確認した。 — Tôi đã kiểm tra thực đơn bữa tối. — thực đơn bữa tối
+- 【*食欲*の*変化*】を確認した。 — Tôi đã kiểm tra thay đổi khẩu vị. — thay đổi khẩu vị
+- 【水の*量*】を確認した。 — Tôi đã kiểm tra lượng nước. — lượng nước
+- 私は【喫茶店の*モーニング*】が好きだ。 — Tôi thích suất ăn sáng ở quán cà phê. — suất ăn sáng ở quán cà phê
+- 私は【*日替わり**ランチ*】が好きだ。 — Tôi thích bữa trưa thay đổi hằng ngày. — bữa trưa thay đổi hằng ngày
+- 私は【ホテルの*ディナー*】が好きだ。 — Tôi thích bữa tối tại khách sạn. — bữa tối tại khách sạn
+- 私は【三時の*おやつ*】が好きだ。 — Tôi thích bữa phụ lúc ba giờ. — bữa phụ lúc ba giờ
+- 私は【*お弁当*の*おかず*】が好きだ。 — Tôi thích món ăn kèm trong cơm hộp. — món ăn kèm trong cơm hộp
+- 私は【地元の*グルメ*】が好きだ。 — Tôi thích đặc sản địa phương. — đặc sản địa phương
+- 私は【*塩辛い*料理】が好きだ。 — Tôi thích món ăn mặn. — món ăn mặn
+- 私は【*すっぱい*梅干し】が好きだ。 — Tôi thích mơ muối chua. — mơ muối chua
+- 昨日、【大きな*なべ*】を買った。 — Hôm qua tôi mua nồi lớn. — nồi lớn
+- 昨日、【鉄の*フライパン*】を買った。 — Hôm qua tôi mua chảo sắt. — chảo sắt
+- 昨日、【*新しい**包丁*】を買った。 — Hôm qua tôi mua dao bếp mới. — dao bếp mới
+- 昨日、【木の*まな板*】を買った。 — Hôm qua tôi mua thớt gỗ. — thớt gỗ
+- 昨日、【小さな*おたま*】を買った。 — Hôm qua tôi mua muôi nhỏ. — muôi nhỏ
+- 昨日、【木の*しゃもじ*】を買った。 — Hôm qua tôi mua muôi xới cơm bằng gỗ. — muôi xới cơm bằng gỗ
+- 昨日、【電気*炊飯器*】を買った。 — Hôm qua tôi mua nồi cơm điện. — nồi cơm điện
+- 昨日、【中古の*電子レンジ*】を買った。 — Hôm qua tôi mua lò vi sóng cũ. — lò vi sóng cũ
+- 昨日、【二口の*ガスレンジ*】を買った。 — Hôm qua tôi mua bếp ga đôi. — bếp ga đôi
+- 昨日、【日本の*調味料*】を買った。 — Hôm qua tôi mua gia vị Nhật. — gia vị Nhật
+- 昨日、【*サラダ油*を一本】を買った。 — Hôm qua tôi mua một chai dầu ăn. — một chai dầu ăn
+- 昨日、【*アルミホイル*を一箱】を買った。 — Hôm qua tôi mua một hộp giấy bạc. — một hộp giấy bạc
+- 昨日、【*食品*用*ラップ*】を買った。 — Hôm qua tôi mua màng bọc thực phẩm. — màng bọc thực phẩm
+- 昨日、【使い捨ての*おしぼり*】を買った。 — Hôm qua tôi mua khăn ướt dùng một lần. — khăn ướt dùng một lần
+- 昨日、【*ほうき*と*ちりとり*】を買った。 — Hôm qua tôi mua chổi và hót rác. — chổi và hót rác
+- 昨日、【小型の*掃除機*】を買った。 — Hôm qua tôi mua máy hút bụi cỡ nhỏ. — máy hút bụi cỡ nhỏ
+- 昨日、【*ぞうきん*と*バケツ*】を買った。 — Hôm qua tôi mua giẻ lau và xô. — giẻ lau và xô
+- 昨日、【靴用の*ブラシ*】を買った。 — Hôm qua tôi mua bàn chải giày. — bàn chải giày
+- 昨日、【軽い*アイロン*】を買った。 — Hôm qua tôi mua bàn là nhẹ. — bàn là nhẹ
+- 昨日、【*針*と*糸*】を買った。 — Hôm qua tôi mua kim và chỉ. — kim và chỉ
+- 昨日、【*新しい**家電*】を買った。 — Hôm qua tôi mua đồ điện gia dụng mới. — đồ điện gia dụng mới
+- 昨日、【*居間*の*エアコン*】を買った。 — Hôm qua tôi mua máy điều hòa cho phòng khách. — máy điều hòa cho phòng khách
+- 昨日、【*リビング*の*カーペット*】を買った。 — Hôm qua tôi mua thảm phòng khách. — thảm phòng khách
+- 昨日、【丸い*ざぶとん*】を買った。 — Hôm qua tôi mua đệm ngồi tròn. — đệm ngồi tròn
+- 昨日、【*ソファー*の*クッション*】を買った。 — Hôm qua tôi mua gối tựa ghế sofa. — gối tựa ghế sofa
+- 私は【毎日*自炊*する】。 — Tôi tự nấu ăn mỗi ngày. — tự nấu ăn mỗi ngày
+- 私は【ビールで*乾杯*する】。 — Tôi nâng cốc chúc mừng bằng bia. — nâng cốc chúc mừng bằng bia
+- 私は【よく*かむ*】。 — Tôi nhai kỹ. — nhai kỹ
+- 私は【*季節*の味を*味わう*】。 — Tôi thưởng thức hương vị theo mùa. — thưởng thức hương vị theo mùa
+- 私は【*ご飯*を*お代わり*する】。 — Tôi xin thêm cơm. — xin thêm cơm
+- 私は【*残り物*を*温める*】。 — Tôi hâm nóng thức ăn thừa. — hâm nóng thức ăn thừa
+- 私は【*流し台*を*みがく*】。 — Tôi cọ bồn rửa. — cọ bồn rửa
+- 私は【砂糖を*大さじ*一杯*加える*】。 — Tôi cho thêm một thìa canh đường. — cho thêm một thìa canh đường
+- 私は【野菜を細*かく**刻む*】。 — Tôi thái nhỏ rau. — thái nhỏ rau
+- 私は【*塩*を*少々*加える】。 — Tôi thêm chút muối. — thêm chút muối
+- 私は【毛布で*くるむ*】。 — Tôi quấn bằng chăn. — quấn bằng chăn
+- 私は【おにぎりを*にぎる*】。 — Tôi nắm cơm. — nắm cơm
+- 私は【油を*熱する*】。 — Tôi đun nóng dầu. — đun nóng dầu
+- 私は【冷蔵庫から*取り出す*】。 — Tôi lấy ra từ tủ lạnh. — lấy ra từ tủ lạnh
+- 私は【*水分*を*取る*】。 — Tôi bổ sung nước. — bổ sung nước
+- 私は【*お茶*を*注ぐ*】。 — Tôi rót trà. — rót trà
+- 私は【スープの*味見*をする】。 — Tôi nếm thử súp. — nếm thử súp
+- 私は【*手間*を省く】。 — Tôi giảm bớt công sức. — giảm bớt công sức
+- 私は【お菓子を*つまむ*】。 — Tôi ăn chút bánh kẹo. — ăn chút bánh kẹo
+- 私は【*庭*を*掃く*】。 — Tôi quét sân. — quét sân
+- 私は【*ぞうきん*を*しぼる*】。 — Tôi vắt giẻ lau. — vắt giẻ lau
+- 私は【*ほこり*を*取る*】。 — Tôi phủi bụi. — phủi bụi
+- 私は【*洗濯物*を*干す*】。 — Tôi phơi quần áo. — phơi quần áo
+- 私は【服を*たたむ*】。 — Tôi gấp quần áo. — gấp quần áo
+- 私は【布団を*敷く*】。 — Tôi trải chăn đệm. — trải chăn đệm
+- 私は【*育児*を手伝う】。 — Tôi phụ chăm con. — phụ chăm con
+- 私は【生ごみを*出す*】。 — Tôi đem rác hữu cơ đi đổ. — đem rác hữu cơ đi đổ
+- 私は【*空き缶*を集める】。 — Tôi thu gom lon rỗng. — thu gom lon rỗng
+- 私は【部屋を*暖める*】。 — Tôi sưởi ấm phòng. — sưởi ấm phòng
+- 私は【*荷物*を*どかす*】。 — Tôi dời hành lý. — dời hành lý
+- 私は【*コンセント*を*探す*】。 — Tôi tìm ổ điện. — tìm ổ điện
+- 私は【*スイッチ*を*押す*】。 — Tôi nhấn công tắc. — nhấn công tắc
+- 私は【*蛇口*を*ひねる*】。 — Tôi vặn vòi nước. — vặn vòi nước
+- 私は【*実家*に*帰る*】。 — Tôi về nhà bố mẹ. — về nhà bố mẹ
+- 時々、【魚が*くさる*】ことがある。 — Thỉnh thoảng cá bị ươn. — cá bị ươn
+- 時々、【パンが*こげる*】ことがある。 — Thỉnh thoảng bánh mì bị cháy. — bánh mì bị cháy
+- 時々、【部屋が*ちらかる*】ことがある。 — Thỉnh thoảng phòng bừa bộn. — phòng bừa bộn
+- 時々、【*生ごみ*が*臭う*】ことがある。 — Thỉnh thoảng rác hữu cơ bốc mùi. — rác hữu cơ bốc mùi
+- 時々、【肌が*乾燥*する】ことがある。 — Thỉnh thoảng da bị khô. — da bị khô
+- 時々、【*クーラー*が効かない】ことがある。 — Thỉnh thoảng máy lạnh không mát. — máy lạnh không mát
+- 時々、【*天井*から水が落ちる】ことがある。 — Thỉnh thoảng nước nhỏ từ trần nhà. — nước nhỏ từ trần nhà
+- これは【*手軽な*料理】です。 — Đây là món ăn đơn giản dễ làm. — món ăn đơn giản dễ làm
+- これは【ケーキの*でき上がり*】です。 — Đây là thành phẩm bánh ngọt. — thành phẩm bánh ngọt
+- これは【*せっけん*の*あわ*】です。 — Đây là bọt xà phòng. — bọt xà phòng
+- これは【*新しい**住まい*】です。 — Đây là chỗ ở mới. — chỗ ở mới
+- これは【木の*床*】です。 — Đây là sàn gỗ. — sàn gỗ
+- これは【*家賃*の*支払い*】です。 — Đây là khoản thanh toán tiền thuê nhà. — khoản thanh toán tiền thuê nhà
+- これは【*物置*の鍵】です。 — Đây là chìa khóa nhà kho. — chìa khóa nhà kho
+- これは【*日当たり*のいい部屋】です。 — Đây là phòng nhiều nắng. — phòng nhiều nắng
+- これは【*ポケット*の*内側*】です。 — Đây là mặt trong túi áo. — mặt trong túi áo
+- これは【千円の*お札*】です。 — Đây là tờ một nghìn yên. — tờ một nghìn yên
+- これは【*記念**コイン*】です。 — Đây là đồng xu kỷ niệm. — đồng xu kỷ niệm
+- これは【今月の*食費*】です。 — Đây là tiền ăn tháng này. — tiền ăn tháng này
+- これは【冬の*光熱費*】です。 — Đây là chi phí điện và sưởi mùa đông. — chi phí điện và sưởi mùa đông
+- これは【会社の*交際費*】です。 — Đây là chi phí tiếp khách của công ty. — chi phí tiếp khách của công ty
+- これは【*公共料金*の*領収書*】です。 — Đây là biên lai tiền dịch vụ công. — biên lai tiền dịch vụ công
+- これは【一か月の*おこづかい*】です。 — Đây là tiền tiêu vặt một tháng. — tiền tiêu vặt một tháng
+- これは【*ぜいたく*な暮らし】です。 — Đây là cuộc sống xa hoa. — cuộc sống xa hoa
+- これは【銀行の*口座*】です。 — Đây là tài khoản ngân hàng. — tài khoản ngân hàng
+- これは【銀行の*キャッシュカード*】です。 — Đây là thẻ rút tiền ngân hàng. — thẻ rút tiền ngân hàng
+- これは【四桁の*暗証番号*】です。 — Đây là mã PIN bốn chữ số. — mã PIN bốn chữ số
+- これは【定期*預金*】です。 — Đây là tiền gửi có kỳ hạn. — tiền gửi có kỳ hạn
+- これは【*大切*な*品物*】です。 — Đây là món đồ quan trọng. — món đồ quan trọng
+- これは【*クレジットカード*の*一回払い*】です。 — Đây là thanh toán một lần bằng thẻ tín dụng. — thanh toán một lần bằng thẻ tín dụng
+- これは【*税込*価格】です。 — Đây là giá đã bao gồm thuế. — giá đã bao gồm thuế
+- これは【*半額*セール】です。 — Đây là đợt giảm giá một nửa. — đợt giảm giá một nửa
+- これは【週末の*特売日*】です。 — Đây là ngày bán giá đặc biệt cuối tuần. — ngày bán giá đặc biệt cuối tuần
+- これは【お*得*なセット】です。 — Đây là bộ sản phẩm giá hời. — bộ sản phẩm giá hời
+- これは【*損*な取引】です。 — Đây là giao dịch bất lợi. — giao dịch bất lợi
+- これは【*おまけ*のシール】です。 — Đây là nhãn dán tặng kèm. — nhãn dán tặng kèm
+- これは【時間の*むだ*】です。 — Đây là sự lãng phí thời gian. — sự lãng phí thời gian
+- これは【お金の*むだづかい*】です。 — Đây là việc tiêu tiền hoang phí. — việc tiêu tiền hoang phí
+- 私はよく【*割り勘*にする】。 — Tôi thường chia đều tiền. — chia đều tiền
+- 私はよく【*勘定*を*済ませる*】。 — Tôi thường thanh toán xong. — thanh toán xong
+- 私はよく【*現金*を*引き出す*】。 — Tôi thường rút tiền mặt. — rút tiền mặt
+- 私はよく【*代金*を*振り込む*】。 — Tôi thường chuyển khoản thanh toán. — chuyển khoản thanh toán
+- 私はよく【家族に*送金*する】。 — Tôi thường gửi tiền cho gia đình. — gửi tiền cho gia đình
+- 私はよく【*通帳記入*をする】。 — Tôi thường cập nhật sổ ngân hàng. — cập nhật sổ ngân hàng
+- 私はよく【買い物の*ついでに**寄る*】。 — Tôi thường tiện đường mua sắm ghé qua. — tiện đường mua sắm ghé qua
+- 私はよく【*レジ袋*を*断る*】。 — Tôi thường từ chối túi đựng hàng. — từ chối túi đựng hàng
+- 私はよく【出かける*支度*をする】。 — Tôi thường chuẩn bị ra ngoài. — chuẩn bị ra ngoài
+- 私はよく【服を*しまう*】。 — Tôi thường cất quần áo. — cất quần áo
+- 私はよく【ひげを*そる*】。 — Tôi thường cạo râu. — cạo râu
+- 私はよく【髪を*とかす*】。 — Tôi thường chải tóc. — chải tóc
+- 私はよく【少し*昼寝*する】。 — Tôi thường ngủ trưa một lát. — ngủ trưa một lát
+- 私はよく【*ベンチ*に*腰かける*】。 — Tôi thường ngồi trên ghế dài. — ngồi trên ghế dài
+- 私はよく【家で*リラックス*する】。 — Tôi thường thư giãn ở nhà. — thư giãn ở nhà
+- 私はよく【*つい**夜ふかし*する】。 — Tôi thường lỡ thức khuya. — lỡ thức khuya
+- 私はよく【*電源*を*切る*】。 — Tôi thường tắt nguồn. — tắt nguồn
+- 私はよく【*携帯*を*充電*する】。 — Tôi thường sạc điện thoại. — sạc điện thoại
+- 私はよく【猫の頭を*なでる*】。 — Tôi thường vuốt đầu mèo. — vuốt đầu mèo
+- 私はよく【駅で客を*出迎える*】。 — Tôi thường đón khách ở ga. — đón khách ở ga
+- 私はよく【駅で*友達*を*見送る*】。 — Tôi thường tiễn bạn ở ga. — tiễn bạn ở ga
+- 私はよく【*小包*を*郵送*する】。 — Tôi thường gửi bưu kiện qua bưu điện. — gửi bưu kiện qua bưu điện
+- 私はよく【*出前*を頼む】。 — Tôi thường gọi đồ ăn giao tận nơi. — gọi đồ ăn giao tận nơi
+- 私はよく【ひもを*ほどく*】。 — Tôi thường tháo dây. — tháo dây
+- 私はよく【*留守番電話*に*伝言*を*残す*】。 — Tôi thường để lại lời nhắn trong hộp thư thoại. — để lại lời nhắn trong hộp thư thoại
+- 「【すでに*売り切れ*だ】」と彼は言った。 — Anh ấy nói “Đã bán hết”. — đã bán hết
+- 「【*ただ*いま*品切れ*です】」と彼は言った。 — Anh ấy nói “Hiện đang hết hàng”. — hiện đang hết hàng
+- 「【今日は*定休日*だ】」と彼は言った。 — Anh ấy nói “Hôm nay là ngày nghỉ định kỳ”. — hôm nay là ngày nghỉ định kỳ
+- 「【日が*暮れる*】」と彼は言った。 — Anh ấy nói “Trời tối dần”. — trời tối dần
+- 「【*ふだん着*に着*替える*】」と彼は言った。 — Anh ấy nói “Thay sang quần áo thường ngày”. — thay sang quần áo thường ngày
+- 「【*運*がいい】」と彼は言った。 — Anh ấy nói “Gặp may”. — gặp may
+- 「【*日常*の*生活*に戻る】」と彼は言った。 — Anh ấy nói “Trở lại cuộc sống thường ngày”. — trở lại cuộc sống thường ngày
+- 「【*常に**努力*する】」と彼は言った。 — Anh ấy nói “Luôn nỗ lực”. — luôn nỗ lực
+- 「【*出迎え*に行く】」と彼は言った。 — Anh ấy nói “Đi đón”. — đi đón
+- 「【*見送り*に行く】」と彼は言った。 — Anh ấy nói “Đi tiễn”. — đi tiễn
+- 「【*送料*は*無料*だ】」と彼は言った。 — Anh ấy nói “Miễn phí vận chuyển”. — miễn phí vận chuyển
+- 「【*あて先*を*確認*する】」と彼は言った。 — Anh ấy nói “Xác nhận địa chỉ người nhận”. — xác nhận địa chỉ người nhận
+- 「【*あて名*を書く】」と彼は言った。 — Anh ấy nói “Viết tên người nhận”. — viết tên người nhận
+- 「【*差出人*は不明だ】」と彼は言った。 — Anh ấy nói “Không rõ người gửi”. — không rõ người gửi
+- 「【*とりあえず*休もう】」と彼は言った。 — Anh ấy nói “Trước mắt cứ nghỉ đã”. — trước mắt cứ nghỉ đã
+- 駅で【*よく*会う】人がいる。 — Có người tôi thường gặp ở ga. — thường gặp nhau
+- 「【*早めに*出発する】」と彼は言った。 — Anh ấy nói “Khởi hành sớm”. — khởi hành sớm
+- 「【椅子を*どける*】」と彼は言った。 — Anh ấy nói “Dời ghế”. — dời ghế
+- 昨日、【*にぎやかな**商店街*】を見た。 — Hôm qua tôi thấy phố mua sắm nhộn nhịp. — phố mua sắm nhộn nhịp
+- 昨日、【駅前の*高層ビル*】を見た。 — Hôm qua tôi thấy tòa nhà cao tầng trước ga. — tòa nhà cao tầng trước ga
+- 昨日、【*水族館*の*行列*】を見た。 — Hôm qua tôi thấy hàng người chờ ở thủy cung. — hàng người chờ ở thủy cung
+- 昨日、【*博物館*の*出入り口*】を見た。 — Hôm qua tôi thấy lối ra vào bảo tàng. — lối ra vào bảo tàng
+- 昨日、【*ホール*の*正面*】を見た。 — Hôm qua tôi thấy mặt trước hội trường. — mặt trước hội trường
+- 昨日、【*老人ホーム*の建物】を見た。 — Hôm qua tôi thấy tòa nhà viện dưỡng lão. — tòa nhà viện dưỡng lão
+- 昨日、【*目印*の*タワー*】を見た。 — Hôm qua tôi thấy tòa tháp làm mốc. — tòa tháp làm mốc
+- 昨日、【*歩道橋*の*ライト*】を見た。 — Hôm qua tôi thấy đèn trên cầu vượt bộ hành. — đèn trên cầu vượt bộ hành
+- 昨日、【*居酒屋*の看板】を見た。 — Hôm qua tôi thấy biển hiệu quán nhậu. — biển hiệu quán nhậu
+- 昨日、【駅の*そば*の八百屋】を見た。 — Hôm qua tôi thấy tiệm rau quả cạnh ga. — tiệm rau quả cạnh ga
+- 昨日、【*コンクリート*の*橋*】を見た。 — Hôm qua tôi thấy cầu bê tông. — cầu bê tông
+- 昨日、【*郊外*の*空き地*】を見た。 — Hôm qua tôi thấy bãi đất trống ngoại ô. — bãi đất trống ngoại ô
+- 昨日、【駅の*人ごみ*】を見た。 — Hôm qua tôi thấy đám đông ở ga. — đám đông ở ga
+- 昨日、【*都会*の夜景】を見た。 — Hôm qua tôi thấy cảnh đêm thành phố. — cảnh đêm thành phố
+- 昨日、【*踏切*の信号】を見た。 — Hôm qua tôi thấy đèn tín hiệu chỗ đường ngang. — đèn tín hiệu chỗ đường ngang
+- 昨日、【*線路*の*脇*の花】を見た。 — Hôm qua tôi thấy hoa bên cạnh đường ray. — hoa bên cạnh đường ray
+- 昨日、【*満員*のバス】を見た。 — Hôm qua tôi thấy xe buýt chật kín người. — xe buýt chật kín người
+- 昨日、【*急な**カーブ*】を見た。 — Hôm qua tôi thấy khúc cua gấp. — khúc cua gấp
+- 昨日、【大きな*トラック*】を見た。 — Hôm qua tôi thấy xe tải lớn. — xe tải lớn
+- 【*入館料*と*休館日*】を調べた。 — Tôi đã tra giá vé vào cửa và ngày đóng cửa. — giá vé vào cửa và ngày đóng cửa
+- 【*ホール*の*使用料*】を調べた。 — Tôi đã tra phí sử dụng hội trường. — phí sử dụng hội trường
+- 【*移転*先の住所】を調べた。 — Tôi đã tra địa chỉ nơi chuyển đến. — địa chỉ nơi chuyển đến
+- 【*目的*地の*方向*】を調べた。 — Tôi đã tra hướng đến đích. — hướng đến đích
+- 【バスの*行き先*】を調べた。 — Tôi đã tra điểm đến của xe buýt. — điểm đến của xe buýt
+- 【*往復*の*交通費*】を調べた。 — Tôi đã tra chi phí đi lại khứ hồi. — chi phí đi lại khứ hồi
+- 【*片道*の*バス代*】を調べた。 — Tôi đã tra tiền xe buýt một chiều. — tiền xe buýt một chiều
+- 【*各駅停車*の*時刻*】を調べた。 — Tôi đã tra giờ tàu dừng mọi ga. — giờ tàu dừng mọi ga
+- 【*急行*の*停車*駅】を調べた。 — Tôi đã tra các ga tàu tốc hành dừng. — các ga tàu tốc hành dừng
+- 【*始発*と*終電*】を調べた。 — Tôi đã tra chuyến đầu và chuyến cuối. — chuyến đầu và chuyến cuối
+- 【*終点*の駅】を調べた。 — Tôi đã tra ga cuối. — ga cuối
+- 【*上り*と*下り*】を調べた。 — Tôi đã tra chiều đi về trung tâm và chiều ngược lại. — chiều đi về trung tâm và chiều ngược lại
+- 【*ＪＲ*と*私鉄*の*違い*】を調べた。 — Tôi đã tra khác biệt giữa JR và đường sắt tư nhân. — khác biệt giữa JR và đường sắt tư nhân
+- 【*定期券*の*有効期限*】を調べた。 — Tôi đã tra thời hạn của vé tháng. — thời hạn của vé tháng
+- 【*販売**窓口*】を調べた。 — Tôi đã tra quầy bán vé. — quầy bán vé
+- 【*改札*の*位置*】を調べた。 — Tôi đã tra vị trí cổng soát vé. — vị trí cổng soát vé
+- 【*指定席*の料金】を調べた。 — Tôi đã tra giá ghế đặt trước. — giá ghế đặt trước
+- 【*乗車口*の*位置*】を調べた。 — Tôi đã tra vị trí cửa lên xe. — vị trí cửa lên xe
+- 【*電車*の*発車**時刻*】を調べた。 — Tôi đã tra giờ tàu khởi hành. — giờ tàu khởi hành
+- 【バスの*定員*】を調べた。 — Tôi đã tra sức chứa của xe buýt. — sức chứa của xe buýt
+- 【*高速道路*の制限*速度*】を調べた。 — Tôi đã tra tốc độ giới hạn trên cao tốc. — tốc độ giới hạn trên cao tốc
+- 【*駐車違反*の罰金】を調べた。 — Tôi đã tra tiền phạt đỗ xe sai quy định. — tiền phạt đỗ xe sai quy định
+- 【*運転免許証*の*期限*】を調べた。 — Tôi đã tra thời hạn bằng lái xe. — thời hạn bằng lái xe
+- 【*中古車*の価格】を調べた。 — Tôi đã tra giá xe cũ. — giá xe cũ
+- 私はよく【町を*ぶらぶら*歩く】。 — Tôi thường đi dạo loanh quanh phố. — đi dạo loanh quanh phố
+- 私はよく【駅前を*うろうろ*する】。 — Tôi thường đi loanh quanh trước ga. — đi loanh quanh trước ga
+- 私はよく【店の前を*通りかかる*】。 — Tôi thường tình cờ đi ngang qua cửa hàng. — tình cờ đi ngang qua cửa hàng
+- 私はよく【駅前を*通り過ぎる*】。 — Tôi thường đi qua trước ga. — đi qua trước ga
+- 私はよく【*徒歩*で*通勤*する】。 — Tôi thường đi bộ đi làm. — đi bộ đi làm
+- 私はよく【*遠回り*して*帰る*】。 — Tôi thường đi vòng về nhà. — đi vòng về nhà
+- 私はよく【犬を*追いかける*】。 — Tôi thường đuổi theo chó. — đuổi theo chó
+- 私はよく【先頭に*追いつく*】。 — Tôi thường bắt kịp người dẫn đầu. — bắt kịp người dẫn đầu
+- 私はよく【前の車を*追い越す*】。 — Tôi thường vượt xe phía trước. — vượt xe phía trước
+- 私はよく【*急に**立ち止まる*】。 — Tôi thường đột ngột dừng lại. — đột ngột dừng lại
+- 私はよく【*道路*を*横切る*】。 — Tôi thường băng qua đường. — băng qua đường
+- 私はよく【大阪を*経由*する】。 — Tôi thường đi qua Osaka. — đi qua Osaka
+- 私はよく【通路側の*席*を*選ぶ*】。 — Tôi thường chọn chỗ ngồi bên lối đi. — chọn chỗ ngồi bên lối đi
+- 私はよく【*車内アナウンス*を聞く】。 — Tôi thường nghe thông báo trên tàu. — nghe thông báo trên tàu
+- 私はよく【*車掌*に*尋ねる*】。 — Tôi thường hỏi nhân viên trên tàu. — hỏi nhân viên trên tàu
+- 私はよく【*ホーム*で*待つ*】。 — Tôi thường chờ trên sân ga. — chờ trên sân ga
+- 私はよく【バスに*乗り遅れる*】。 — Tôi thường lỡ xe buýt. — lỡ xe buýt
+- 私はよく【*電車*を*乗り換える*】。 — Tôi thường đổi tàu. — đổi tàu
+- 私はよく【*目的*地を*乗り越す*】。 — Tôi thường đi quá điểm đến. — đi quá điểm đến
+- 私はよく【駅を*乗り過ごす*】。 — Tôi thường đi lỡ ga. — đi lỡ ga
+- 私はよく【*バス停*で*下車*する】。 — Tôi thường xuống xe tại trạm xe buýt. — xuống xe tại trạm xe buýt
+- 私はよく【先頭車両に*乗車*する】。 — Tôi thường lên toa đầu. — lên toa đầu
+- 私はよく【海まで*ドライブ*する】。 — Tôi thường lái xe ra biển. — lái xe ra biển
+- 私はよく【*カーナビ*を*使う*】。 — Tôi thường dùng thiết bị dẫn đường. — dùng thiết bị dẫn đường
+- 私はよく【*急に**ハンドル*を*切る*】。 — Tôi thường đánh lái đột ngột. — đánh lái đột ngột
+- 私はよく【*荷物*を*トランク*に入れる】。 — Tôi thường cho hành lý vào cốp xe. — cho hành lý vào cốp xe
+- 私はよく【*エンジン*をかける】。 — Tôi thường khởi động động cơ. — khởi động động cơ
+- 「【*突き当たり*を右に*曲がる*】」と彼は言った。 — Anh ấy nói “Rẽ phải ở cuối đường”. — rẽ phải ở cuối đường
+- 「【*乗客*が*立ち上がる*】」と彼は言った。 — Anh ấy nói “Hành khách đứng dậy”. — hành khách đứng dậy
+- 「【駅を*通過*する】」と彼は言った。 — Anh ấy nói “Đi qua ga không dừng”. — đi qua ga không dừng
+- 「【*代金*を*払い戻す*】」と彼は言った。 — Anh ấy nói “Hoàn tiền”. — hoàn tiền
+- 「【間を*つめる*】」と彼は言った。 — Anh ấy nói “Thu hẹp khoảng cách”. — thu hẹp khoảng cách
+- 「【*がらがらな**電車*に*乗る*】」と彼は言った。 — Anh ấy nói “Lên chuyến tàu vắng tanh”. — lên chuyến tàu vắng tanh
+- 「【道が*すく*】」と彼は言った。 — Anh ấy nói “Đường vắng xe”. — đường vắng xe
+- 「【*荷物*を*ぎっしり**詰める*】」と彼は言った。 — Anh ấy nói “Xếp hành lý chật kín”. — xếp hành lý chật kín
+- 「【*優先席*を*ゆずる*】」と彼は言った。 — Anh ấy nói “Nhường ghế ưu tiên”. — nhường ghế ưu tiên
+- 「【時間が*かかる*】」と彼は言った。 — Anh ấy nói “Mất thời gian”. — mất thời gian
+- 「【*シートベルト*を締める】」と彼は言った。 — Anh ấy nói “Thắt dây an toàn”. — thắt dây an toàn
+- 「【列に*割り込む*】」と彼は言った。 — Anh ấy nói “Chen vào hàng”. — chen vào hàng
+- 「【*スピード違反*で*捕まる*】」と彼は言った。 — Anh ấy nói “Bị bắt vì chạy quá tốc độ”. — bị bắt vì chạy quá tốc độ
+- 「【*飲酒運転*を*防ぐ*】」と彼は言った。 — Anh ấy nói “Ngăn lái xe sau khi uống rượu”. — ngăn lái xe sau khi uống rượu
+- 「【*アクセル*を*踏む*】」と彼は言った。 — Anh ấy nói “Đạp chân ga”. — đạp chân ga
+- 「【*ゆるい*坂を*上る*】」と彼は言った。 — Anh ấy nói “Lên dốc thoai thoải”. — lên dốc thoai thoải
+- 「【タイヤが*パンク*する】」と彼は言った。 — Anh ấy nói “Lốp xe bị thủng”. — lốp xe bị thủng
+- 「【*一方通行*の道だ】」と彼は言った。 — Anh ấy nói “Đây là đường một chiều”. — đây là đường một chiều
+- 「【*工事*で*通行止め*だ】」と彼は言った。 — Anh ấy nói “Đường bị chặn do thi công”. — đường bị chặn do thi công
+- 「【車で人を*ひく*事故だ】」と彼は言った。 — Anh ấy nói “Đây là tai nạn xe đâm phải người”. — đây là tai nạn xe đâm phải người
+- 友達と【*入学式*と*卒業式*】について話した。 — Tôi đã nói chuyện với bạn về lễ nhập học và lễ tốt nghiệp. — lễ nhập học và lễ tốt nghiệp
+- 友達と【*通学*の時間】について話した。 — Tôi đã nói chuyện với bạn về thời gian đi học. — thời gian đi học
+- 友達と【*新しい**学年*】について話した。 — Tôi đã nói chuyện với bạn về năm học mới. — năm học mới
+- 友達と【授業中の*居眠り*】について話した。 — Tôi đã nói chuyện với bạn về việc ngủ gật trong giờ. — việc ngủ gật trong giờ
+- 友達と【*寝不足*の*原因*】について話した。 — Tôi đã nói chuyện với bạn về nguyên nhân thiếu ngủ. — nguyên nhân thiếu ngủ
+- 友達と【*時間割*の*変更*】について話した。 — Tôi đã nói chuyện với bạn về thay đổi thời khóa biểu. — thay đổi thời khóa biểu
+- 友達と【*最後*の*項目*】について話した。 — Tôi đã nói chuyện với bạn về mục cuối cùng. — mục cuối cùng
+- 友達と【教室の*座席*】について話した。 — Tôi đã nói chuyện với bạn về chỗ ngồi trong lớp. — chỗ ngồi trong lớp
+- 友達と【勉強の*きっかけ*】について話した。 — Tôi đã nói chuyện với bạn về cơ duyên bắt đầu học. — cơ duyên bắt đầu học
+- 友達と【本の*貸し出し*】について話した。 — Tôi đã nói chuyện với bạn về việc cho mượn sách. — việc cho mượn sách
+- 友達と【図書の*返却**期限*】について話した。 — Tôi đã nói chuyện với bạn về hạn trả sách thư viện. — hạn trả sách thư viện
+- 友達と【*給食*の時間】について話した。 — Tôi đã nói chuyện với bạn về giờ ăn ở trường. — giờ ăn ở trường
+- 友達と【*体育*の授業】について話した。 — Tôi đã nói chuyện với bạn về giờ thể dục. — giờ thể dục
+- 友達と【*単語*の*アクセント*】について話した。 — Tôi đã nói chuyện với bạn về trọng âm từ. — trọng âm từ
+- 友達と【日本語*入門*】について話した。 — Tôi đã nói chuyện với bạn về nhập môn tiếng Nhật. — nhập môn tiếng Nhật
+- 友達と【好きな*教科*】について話した。 — Tôi đã nói chuyện với bạn về môn học yêu thích. — môn học yêu thích
+- 友達と【*苦手な**科目*】について話した。 — Tôi đã nói chuyện với bạn về môn học không giỏi. — môn học không giỏi
+- 友達と【*足し算*の*方法*】について話した。 — Tôi đã nói chuyện với bạn về cách làm phép cộng. — cách làm phép cộng
+- 友達と【*三角形*の面積】について話した。 — Tôi đã nói chuyện với bạn về diện tích tam giác. — diện tích tam giác
+- 友達と【英語の*補講*】について話した。 — Tôi đã nói chuyện với bạn về buổi học bù tiếng Anh. — buổi học bù tiếng Anh
+- 友達と【大学の*学部*】について話した。 — Tôi đã nói chuyện với bạn về các khoa của đại học. — các khoa của đại học
+- 友達と【*文系*と*理系*】について話した。 — Tôi đã nói chuyện với bạn về khối xã hội và khối tự nhiên. — khối xã hội và khối tự nhiên
+- 友達と【*学科*の選択】について話した。 — Tôi đã nói chuyện với bạn về việc chọn ngành. — việc chọn ngành
+- 友達と【*前期*の*学費*】について話した。 — Tôi đã nói chuyện với bạn về học phí học kỳ đầu. — học phí học kỳ đầu
+- 友達と【*奨学金*の*申請*】について話した。 — Tôi đã nói chuyện với bạn về việc xin học bổng. — việc xin học bổng
+- 友達と【*公立*と*私立*】について話した。 — Tôi đã nói chuyện với bạn về trường công và trường tư. — trường công và trường tư
+- 友達と【*ゼミ*の発表】について話した。 — Tôi đã nói chuyện với bạn về bài thuyết trình ở lớp chuyên đề. — bài thuyết trình ở lớp chuyên đề
+- 友達と【*筆者*の意見】について話した。 — Tôi đã nói chuyện với bạn về ý kiến tác giả. — ý kiến tác giả
+- 友達と【*一人暮らし*の*費用*】について話した。 — Tôi đã nói chuyện với bạn về chi phí sống một mình. — chi phí sống một mình
+- 友達と【*アルバイト*の*時給*】について話した。 — Tôi đã nói chuyện với bạn về tiền công theo giờ của việc làm thêm. — tiền công theo giờ của việc làm thêm
+- 友達と【*寮*の規則】について話した。 — Tôi đã nói chuyện với bạn về nội quy ký túc xá. — nội quy ký túc xá
+- 友達と【*休学*の理由】について話した。 — Tôi đã nói chuyện với bạn về lý do bảo lưu việc học. — lý do bảo lưu việc học
+- 友達と【*受験生*の*不安*】について話した。 — Tôi đã nói chuyện với bạn về nỗi lo của thí sinh. — nỗi lo của thí sinh
+- 友達と【*就職*の*可能性*】について話した。 — Tôi đã nói chuyện với bạn về khả năng tìm việc. — khả năng tìm việc
+- 私は【授業を*サボる*】。 — Tôi trốn tiết. — trốn tiết
+- 私は【勉強に*集中*する】。 — Tôi tập trung học tập. — tập trung học tập
+- 私は【授業中に*うとうと*する】。 — Tôi ngủ gật trong giờ học. — ngủ gật trong giờ học
+- 私は【*一応**確認*する】。 — Tôi kiểm tra cho chắc. — kiểm tra cho chắc
+- 私は【*名札*を*付ける*】。 — Tôi đeo bảng tên. — đeo bảng tên
+- 私は【*単語*を*暗記*する】。 — Tôi học thuộc từ mới. — học thuộc từ mới
+- 私は【何度も*くり返す*】。 — Tôi lặp lại nhiều lần. — lặp lại nhiều lần
+- 私は【会話を*聞き取る*】。 — Tôi nghe hiểu hội thoại. — nghe hiểu hội thoại
+- 私は【*相手*に*聞き返す*】。 — Tôi hỏi lại đối phương. — hỏi lại đối phương
+- 私は【録音を*聞き直す*】。 — Tôi nghe lại bản ghi âm. — nghe lại bản ghi âm
+- 私は【正しく*言い直す*】。 — Tôi nói lại cho đúng. — nói lại cho đúng
+- 私は【*作文*の*下書き*をする】。 — Tôi viết nháp bài văn. — viết nháp bài văn
+- 私は【手紙を*清書*する】。 — Tôi chép sạch lá thư. — chép sạch lá thư
+- 私は【*グラフ*を作る】。 — Tôi lập biểu đồ. — lập biểu đồ
+- 私は【*定規*で*測る*】。 — Tôi đo bằng thước. — đo bằng thước
+- 私は【図書館で*自習*する】。 — Tôi tự học ở thư viện. — tự học ở thư viện
+- 私は【*ローマ字*で書く】。 — Tôi viết bằng chữ Latinh. — viết bằng chữ Latinh
+- 私は【鉛筆を*けずる*】。 — Tôi gọt bút chì. — gọt bút chì
+- 私は【経済学を*専攻*する】。 — Tôi học chuyên ngành kinh tế. — học chuyên ngành kinh tế
+- 私は【*日付*を書く】。 — Tôi viết ngày tháng. — viết ngày tháng
+- 私は【仕事を*仕上げる*】。 — Tôi hoàn thành công việc. — hoàn thành công việc
+- 私は【*課題*を*提出*する】。 — Tôi nộp bài tập. — nộp bài tập
+- 私は【大学を*受験*する】。 — Tôi thi vào đại học. — thi vào đại học
+- 私は【資料を*配る*】。 — Tôi phát tài liệu. — phát tài liệu
+- 私は【*氏名*を*記入*する】。 — Tôi điền họ tên. — điền họ tên
+- 私は【紙を*裏返す*】。 — Tôi lật tờ giấy lại. — lật tờ giấy lại
+- 私は【*問い*に*正解*する】。 — Tôi trả lời đúng câu hỏi. — trả lời đúng câu hỏi
+- 私は【*すらすらと*読める】。 — Tôi có thể đọc trôi chảy. — có thể đọc trôi chảy
+- 私は【*掲示板*を*見る*】。 — Tôi xem bảng thông báo. — xem bảng thông báo
+- 私は【*さっそく**試す*】。 — Tôi thử ngay. — thử ngay
+- 私は【*ざっと*目を*通す*】。 — Tôi đọc lướt qua. — đọc lướt qua
+- 私は【*しっかりと**覚える*】。 — Tôi ghi nhớ thật kỹ. — ghi nhớ thật kỹ
+- 私は【*じっくりと**考える*】。 — Tôi suy nghĩ kỹ lưỡng. — suy nghĩ kỹ lưỡng
+- 私は【英語を*マスター*する】。 — Tôi thành thạo tiếng Anh. — thành thạo tiếng Anh
+- 私は【学校に*問い合わせる*】。 — Tôi liên hệ hỏi nhà trường. — liên hệ hỏi nhà trường
+- これは【*かしこい*犬】です。 — Đây là chú chó thông minh. — chú chó thông minh
+- これは【*イコール*の記号】です。 — Đây là dấu bằng. — dấu bằng
+- これは【十*センチ*の線】です。 — Đây là đoạn thẳng dài mười xăng-ti-mét. — đoạn thẳng dài mười xăng-ti-mét
+- これは【*えらい*先生】です。 — Đây là vị thầy đáng kính. — vị thầy đáng kính
+- これは【*でたらめ*な答え】です。 — Đây là câu trả lời bừa. — câu trả lời bừa
+- これは【*少数*の意見】です。 — Đây là ý kiến thiểu số. — ý kiến thiểu số
+- これは【*くやしい**結果*】です。 — Đây là kết quả đáng tiếc. — kết quả đáng tiếc
+- これは【*利口*な子】です。 — Đây là đứa trẻ thông minh. — đứa trẻ thông minh
+- これは【*相当*な金額】です。 — Đây là khoản tiền đáng kể. — khoản tiền đáng kể
+- これは【*まあまあ*の*成績*】です。 — Đây là kết quả tạm được. — kết quả tạm được
+- 「【*カンニング*は*禁止*だ】」と彼は言った。 — Anh ấy nói “Cấm quay cóp”. — cấm quay cóp
+- 「【時間が*余る*】」と彼は言った。 — Anh ấy nói “Còn thừa thời gian”. — còn thừa thời gian
+- 「【*特に*性能が*優れる*】」と彼は言った。 — Anh ấy nói “Tính năng đặc biệt vượt trội”. — tính năng đặc biệt vượt trội
+- 「【夢を*あきらめる*】」と彼は言った。 — Anh ấy nói “Từ bỏ ước mơ”. — từ bỏ ước mơ
+- 「【勉強を*なまける*】」と彼は言った。 — Anh ấy nói “Lười học”. — lười học
+- 「【*たとえ**失敗*してもいい】」と彼は言った。 — Anh ấy nói “Dù thất bại cũng không sao”. — dù thất bại cũng không sao
+- 「【*ぜひとも**参加*したい】」と彼は言った。 — Anh ấy nói “Rất muốn tham gia”. — rất muốn tham gia
+- 「【*商売*で*もうかる*】」と彼は言った。 — Anh ấy nói “Kiếm lời nhờ buôn bán”. — kiếm lời nhờ buôn bán
+- 「【会社を*早退*する】」と彼は言った。 — Anh ấy nói “Rời công ty sớm”. — rời công ty sớm
+- 「【*確かに*受け取った】」と彼は言った。 — Anh ấy nói “Đã nhận được rồi”. — đã nhận được rồi
+- 「【*とっくに*終わった】」と彼は言った。 — Anh ấy nói “Xong từ lâu rồi”. — xong từ lâu rồi
+- 「【*ひとこと*言いたい】」と彼は言った。 — Anh ấy nói “Muốn nói đôi lời”. — muốn nói đôi lời
+- 「【仕事で*苦労*する】」と彼は言った。 — Anh ấy nói “Vất vả vì công việc”. — vất vả vì công việc
+- 友達と【大*企業*の*採用*】について話した。 — Tôi đã nói chuyện với bạn về việc tuyển dụng của doanh nghiệp lớn. — việc tuyển dụng của doanh nghiệp lớn
+- 友達と【*ホームページ*の更新】について話した。 — Tôi đã nói chuyện với bạn về việc cập nhật trang chủ. — việc cập nhật trang chủ
+- 友達と【会員の*募集*】について話した。 — Tôi đã nói chuyện với bạn về việc tuyển thành viên. — việc tuyển thành viên
+- 友達と【*登録*の*方法*】について話した。 — Tôi đã nói chuyện với bạn về cách đăng ký. — cách đăng ký
+- 友達と【*履歴書*の書き方】について話した。 — Tôi đã nói chuyện với bạn về cách viết sơ yếu lý lịch. — cách viết sơ yếu lý lịch
+- 友達と【*面接*の*服装*】について話した。 — Tôi đã nói chuyện với bạn về trang phục phỏng vấn. — trang phục phỏng vấn
+- 友達と【*長所*と*短所*】について話した。 — Tôi đã nói chuyện với bạn về ưu điểm và nhược điểm. — ưu điểm và nhược điểm
+- 友達と【*全て*の*条件*】について話した。 — Tôi đã nói chuyện với bạn về tất cả điều kiện. — tất cả điều kiện
+- 友達と【*正社員*の*給料*】について話した。 — Tôi đã nói chuyện với bạn về lương nhân viên chính thức. — lương nhân viên chính thức
+- 友達と【*サラリーマン*の*生活*】について話した。 — Tôi đã nói chuyện với bạn về cuộc sống nhân viên công ty. — cuộc sống nhân viên công ty
+- 友達と【新人*研修*】について話した。 — Tôi đã nói chuyện với bạn về đào tạo nhân viên mới. — đào tạo nhân viên mới
+- 友達と【教育*実習*】について話した。 — Tôi đã nói chuyện với bạn về thực tập sư phạm. — thực tập sư phạm
+- 友達と【*インターン*の経験】について話した。 — Tôi đã nói chuyện với bạn về kinh nghiệm thực tập. — kinh nghiệm thực tập
+- 友達と【*職場*の*雰囲気*】について話した。 — Tôi đã nói chuyện với bạn về bầu không khí nơi làm việc. — bầu không khí nơi làm việc
+- 友達と【*受付*の仕事】について話した。 — Tôi đã nói chuyện với bạn về công việc lễ tân. — công việc lễ tân
+- 友達と【*ミーティング*の*内容*】について話した。 — Tôi đã nói chuyện với bạn về nội dung cuộc họp. — nội dung cuộc họp
+- 友達と【*一人ひとり*の*役割*】について話した。 — Tôi đã nói chuyện với bạn về vai trò của từng người. — vai trò của từng người
+- 友達と【*無断*欠勤】について話した。 — Tôi đã nói chuyện với bạn về việc nghỉ không phép. — việc nghỉ không phép
+- 友達と【*社会人*の*マナー*】について話した。 — Tôi đã nói chuyện với bạn về phép ứng xử của người đi làm. — phép ứng xử của người đi làm
+- 友達と【*月末*の予定】について話した。 — Tôi đã nói chuyện với bạn về lịch cuối tháng. — lịch cuối tháng
+- 友達と【*部下*の*指導*】について話した。 — Tôi đã nói chuyện với bạn về hướng dẫn cấp dưới. — hướng dẫn cấp dưới
+- 友達と【*名刺*の*肩書き*】について話した。 — Tôi đã nói chuyện với bạn về chức danh trên danh thiếp. — chức danh trên danh thiếp
+- 友達と【*同期*の*同僚*】について話した。 — Tôi đã nói chuyện với bạn về đồng nghiệp vào làm cùng đợt. — đồng nghiệp vào làm cùng đợt
+- 友達と【夏の*休暇*】について話した。 — Tôi đã nói chuyện với bạn về kỳ nghỉ hè. — kỳ nghỉ hè
+- 友達と【仕事の*プレッシャー*】について話した。 — Tôi đã nói chuyện với bạn về áp lực công việc. — áp lực công việc
+- 友達と【*給料*への*不満*】について話した。 — Tôi đã nói chuyện với bạn về sự bất mãn về lương. — sự bất mãn về lương
+- 友達と【*上司*の*命令*】について話した。 — Tôi đã nói chuyện với bạn về mệnh lệnh cấp trên. — mệnh lệnh cấp trên
+- 友達と【医師の*指示*】について話した。 — Tôi đã nói chuyện với bạn về chỉ dẫn của bác sĩ. — chỉ dẫn của bác sĩ
+- 友達と【今夜の*飲み会*】について話した。 — Tôi đã nói chuyện với bạn về buổi nhậu tối nay. — buổi nhậu tối nay
+- 友達と【新人の*歓迎会*】について話した。 — Tôi đã nói chuyện với bạn về tiệc chào đón nhân viên mới. — tiệc chào đón nhân viên mới
+- 友達と【二時間の*飲み放題*】について話した。 — Tôi đã nói chuyện với bạn về gói uống không giới hạn trong hai giờ. — gói uống không giới hạn trong hai giờ
+- 友達と【*勤務*時間】について話した。 — Tôi đã nói chuyện với bạn về thời gian làm việc. — thời gian làm việc
+- 友達と【*事務*の仕事】について話した。 — Tôi đã nói chuyện với bạn về công việc văn phòng. — công việc văn phòng
+- 友達と【*営業**部長*】について話した。 — Tôi đã nói chuyện với bạn về trưởng phòng kinh doanh. — trưởng phòng kinh doanh
+- 友達と【本の*出版*】について話した。 — Tôi đã nói chuyện với bạn về việc xuất bản sách. — việc xuất bản sách
+- 友達と【映画の*制作*】について話した。 — Tôi đã nói chuyện với bạn về việc sản xuất phim. — việc sản xuất phim
+- 友達と【*長期*の出張】について話した。 — Tôi đã nói chuyện với bạn về chuyến công tác dài ngày. — chuyến công tác dài ngày
+- 友達と【試合の*延期*】について話した。 — Tôi đã nói chuyện với bạn về việc hoãn trận đấu. — việc hoãn trận đấu
+- 明日は【店員を*やとう*】つもりだ。 — Ngày mai tôi định thuê nhân viên bán hàng. — thuê nhân viên bán hàng
+- 明日は【*今後*のことを*話し合う*】つもりだ。 — Ngày mai tôi định bàn bạc chuyện sắp tới. — bàn bạc chuyện sắp tới
+- 明日は【*日程*を*調整*する】つもりだ。 — Ngày mai tôi định điều chỉnh lịch trình. — điều chỉnh lịch trình
+- 明日は【*印鑑*を*押す*】つもりだ。 — Ngày mai tôi định đóng dấu. — đóng dấu
+- 明日は【質問に*回答*する】つもりだ。 — Ngày mai tôi định trả lời câu hỏi. — trả lời câu hỏi
+- 明日は【*交通費*を*精算*する】つもりだ。 — Ngày mai tôi định quyết toán chi phí đi lại. — quyết toán chi phí đi lại
+- 明日は【メールの*件名*を*変える*】つもりだ。 — Ngày mai tôi định đổi tiêu đề email. — đổi tiêu đề email
+- 明日は【メールを*受信*する】つもりだ。 — Ngày mai tôi định nhận email. — nhận email
+- 明日は【資料を*送信*する】つもりだ。 — Ngày mai tôi định gửi tài liệu. — gửi tài liệu
+- 明日は【すぐ*返信*する】つもりだ。 — Ngày mai tôi định trả lời ngay. — trả lời ngay
+- 明日は【名前を*入力*する】つもりだ。 — Ngày mai tôi định nhập tên. — nhập tên
+- 明日は【漢字に*変換*する】つもりだ。 — Ngày mai tôi định chuyển sang chữ Hán. — chuyển sang chữ Hán
+- 明日は【ここで*改行*する】つもりだ。 — Ngày mai tôi định xuống dòng ở đây. — xuống dòng ở đây
+- 明日は【*計画*を*見直す*】つもりだ。 — Ngày mai tôi định xem lại kế hoạch. — xem lại kế hoạch
+- 明日は【*画像*を*挿入*する】つもりだ。 — Ngày mai tôi định chèn hình ảnh. — chèn hình ảnh
+- 明日は【ファイルを*添付*する】つもりだ。 — Ngày mai tôi định đính kèm tệp. — đính kèm tệp
+- 明日は【写真を*削除*する】つもりだ。 — Ngày mai tôi định xóa ảnh. — xóa ảnh
+- 明日は【文書を*新規作成*する】つもりだ。 — Ngày mai tôi định tạo tài liệu mới. — tạo tài liệu mới
+- 明日は【*手続き*を*完了*する】つもりだ。 — Ngày mai tôi định hoàn tất thủ tục. — hoàn tất thủ tục
+- 明日は【*ブログ*を書く】つもりだ。 — Ngày mai tôi định viết blog. — viết blog
+- 明日は【*マウス*を*取り替える*】つもりだ。 — Ngày mai tôi định thay chuột máy tính. — thay chuột máy tính
+- 明日は【リンクを*クリック*する】つもりだ。 — Ngày mai tôi định nhấp vào liên kết. — nhấp vào liên kết
+- 明日は【*プロバイダー*を*変える*】つもりだ。 — Ngày mai tôi định đổi nhà cung cấp internet. — đổi nhà cung cấp internet
+- 明日は【資料を*ダウンロード*する】つもりだ。 — Ngày mai tôi định tải tài liệu xuống. — tải tài liệu xuống
+- 明日は【*ノートパソコン*を買う】つもりだ。 — Ngày mai tôi định mua máy tính xách tay. — mua máy tính xách tay
+- 彼はいつも【ドアを*ノック*する】。 — Anh ấy luôn gõ cửa. — gõ cửa
+- 彼はいつも【ビールを*つぐ*】。 — Anh ấy luôn rót bia. — rót bia
+- 彼はいつも【お金を*かせぐ*】。 — Anh ấy luôn kiếm tiền. — kiếm tiền
+- 友達と【*秘密*の話】について話した。 — Tôi đã nói chuyện với bạn về chuyện bí mật. — chuyện bí mật
+- 友達と【*ふだん*の*生活*】について話した。 — Tôi đã nói chuyện với bạn về sinh hoạt thường ngày. — sinh hoạt thường ngày
+- 友達と【*早め*の*準備*】について話した。 — Tôi đã nói chuyện với bạn về việc chuẩn bị sớm. — việc chuẩn bị sớm
+- 友達と【*正確な*発音】について話した。 — Tôi đã nói chuyện với bạn về cách phát âm chuẩn. — cách phát âm chuẩn
+- 友達と【*オフ*の日】について話した。 — Tôi đã nói chuyện với bạn về ngày nghỉ. — ngày nghỉ
+- 友達と【*旅行*の*日にち*】について話した。 — Tôi đã nói chuyện với bạn về ngày đi du lịch. — ngày đi du lịch
+- 友達と【*日帰り**旅行*】について話した。 — Tôi đã nói chuyện với bạn về chuyến đi trong ngày. — chuyến đi trong ngày
+- 友達と【*旅館*の*宿泊*費】について話した。 — Tôi đã nói chuyện với bạn về tiền trọ tại nhà nghỉ kiểu Nhật. — tiền trọ tại nhà nghỉ kiểu Nhật
+- 友達と【*滞在*の*目的*】について話した。 — Tôi đã nói chuyện với bạn về mục đích lưu trú. — mục đích lưu trú
+- 友達と【*船旅*の*予算*】について話した。 — Tôi đã nói chuyện với bạn về ngân sách chuyến đi bằng tàu thủy. — ngân sách chuyến đi bằng tàu thủy
+- 友達と【*集合*場所】について話した。 — Tôi đã nói chuyện với bạn về nơi tập trung. — nơi tập trung
+- 友達と【*解散*の時間】について話した。 — Tôi đã nói chuyện với bạn về giờ giải tán. — giờ giải tán
+- 友達と【ホテルの*チェックイン*】について話した。 — Tôi đã nói chuyện với bạn về thủ tục nhận phòng khách sạn. — thủ tục nhận phòng khách sạn
+- 友達と【*旅行*の*持ち物*】について話した。 — Tôi đã nói chuyện với bạn về đồ mang đi du lịch. — đồ mang đi du lịch
+- 友達と【日本との*時差*】について話した。 — Tôi đã nói chuyện với bạn về chênh lệch múi giờ với Nhật. — chênh lệch múi giờ với Nhật
+- 友達と【初めての*来日*】について話した。 — Tôi đã nói chuyện với bạn về lần đầu đến Nhật. — lần đầu đến Nhật
+- 友達と【試合の*ポイント*】について話した。 — Tôi đã nói chuyện với bạn về điểm mấu chốt của trận đấu. — điểm mấu chốt của trận đấu
+- 友達と【*運動会*の*準備*】について話した。 — Tôi đã nói chuyện với bạn về việc chuẩn bị hội thao. — việc chuẩn bị hội thao
+- 友達と【練習の*ペース*】について話した。 — Tôi đã nói chuyện với bạn về nhịp độ luyện tập. — nhịp độ luyện tập
+- 友達と【*ライバル*の弱点】について話した。 — Tôi đã nói chuyện với bạn về điểm yếu của đối thủ. — điểm yếu của đối thủ
+- 友達と【毎日の*日課*】について話した。 — Tôi đã nói chuyện với bạn về công việc thường nhật. — công việc thường nhật
+- 友達と【*チーム*の*キャプテン*】について話した。 — Tôi đã nói chuyện với bạn về đội trưởng. — đội trưởng
+- 友達と【*プロ*の*プレー*】について話した。 — Tôi đã nói chuyện với bạn về lối chơi chuyên nghiệp. — lối chơi chuyên nghiệp
+- 友達と【選手の*引退*】について話した。 — Tôi đã nói chuyện với bạn về việc vận động viên giải nghệ. — việc vận động viên giải nghệ
+- 友達と【服の*好み*】について話した。 — Tôi đã nói chuyện với bạn về sở thích ăn mặc. — sở thích ăn mặc
+- 友達と【*商品*の*カタログ*】について話した。 — Tôi đã nói chuyện với bạn về danh mục sản phẩm. — danh mục sản phẩm
+- 友達と【品質の*保証*】について話した。 — Tôi đã nói chuyện với bạn về việc bảo đảm chất lượng. — việc bảo đảm chất lượng
+- 友達と【*絵画*の*才能*】について話した。 — Tôi đã nói chuyện với bạn về tài năng hội họa. — tài năng hội họa
+- 友達と【*アニメ*の*シリーズ*】について話した。 — Tôi đã nói chuyện với bạn về loạt phim hoạt hình. — loạt phim hoạt hình
+- 友達と【小説の*登場*人物】について話した。 — Tôi đã nói chuyện với bạn về nhân vật trong tiểu thuyết. — nhân vật trong tiểu thuyết
+- 友達と【子供の*好奇心*】について話した。 — Tôi đã nói chuyện với bạn về tính tò mò của trẻ. — tính tò mò của trẻ
+- 友達と【音楽*コンクール*】について話した。 — Tôi đã nói chuyện với bạn về cuộc thi âm nhạc. — cuộc thi âm nhạc
+- 友達と【*講演会*の*案内*】について話した。 — Tôi đã nói chuyện với bạn về thông tin buổi diễn thuyết. — thông tin buổi diễn thuyết
+- 友達と【大学の*サークル*】について話した。 — Tôi đã nói chuyện với bạn về câu lạc bộ ở trường đại học. — câu lạc bộ ở trường đại học
+- 次は【*友達*の家に*泊まる*】予定です。 — Lần tới tôi dự định ngủ lại nhà bạn. — ngủ lại nhà bạn
+- 次は【*泊まり*で出かける】予定です。 — Lần tới tôi dự định đi chơi qua đêm. — đi chơi qua đêm
+- 次は【町の*あちこち*を歩く】予定です。 — Lần tới tôi dự định đi bộ khắp nơi trong thành phố. — đi bộ khắp nơi trong thành phố
+- 次は【*五つ星ホテル*を*予約*する】予定です。 — Lần tới tôi dự định đặt khách sạn năm sao. — đặt khách sạn năm sao
+- 次は【*予約*を*取り消す*】予定です。 — Lần tới tôi dự định hủy đặt chỗ. — hủy đặt chỗ
+- 次は【*注文*を*追加*する】予定です。 — Lần tới tôi dự định gọi thêm món. — gọi thêm món
+- 次は【*新しい*カメラを*使用*する】予定です。 — Lần tới tôi dự định sử dụng máy ảnh mới. — sử dụng máy ảnh mới
+- 次は【*ドル*を円に*両替*する】予定です。 — Lần tới tôi dự định đổi đô la sang yên. — đổi đô la sang yên
+- 次は【*ホームラン*を*打つ*】予定です。 — Lần tới tôi dự định đánh bóng ghi home run. — đánh bóng ghi home run
+- 次は【*思い切り*走る】予定です。 — Lần tới tôi dự định chạy hết sức. — chạy hết sức
+- 次は【一位で*ゴール*する】予定です。 — Lần tới tôi dự định về đích đầu tiên. — về đích đầu tiên
+- 次は【朝の*体操*をする】予定です。 — Lần tới tôi dự định tập thể dục buổi sáng. — tập thể dục buổi sáng
+- 次は【髪を*カット*する】予定です。 — Lần tới tôi dự định cắt tóc. — cắt tóc
+- 次は【*パーマ*をかける】予定です。 — Lần tới tôi dự định uốn tóc. — uốn tóc
+- 次は【髪を*染める*】予定です。 — Lần tới tôi dự định nhuộm tóc. — nhuộm tóc
+- 次は【ピアノの*けいこ*をする】予定です。 — Lần tới tôi dự định tập đàn piano. — tập đàn piano
+- 次は【*作品*を*出品*する】予定です。 — Lần tới tôi dự định gửi tác phẩm dự triển lãm. — gửi tác phẩm dự triển lãm
+- 昨日、【白い*ワイシャツ*】を買った。 — Hôm qua tôi mua áo sơ mi trắng. — áo sơ mi trắng
+- 昨日、【*大型*の*スーツケース*】を買った。 — Hôm qua tôi mua va li cỡ lớn. — va li cỡ lớn
+- 昨日、【スポーツ*ウェア*】を買った。 — Hôm qua tôi mua quần áo thể thao. — quần áo thể thao
+- 昨日、【*はやり*の*パンツ*】を買った。 — Hôm qua tôi mua quần hợp thời trang. — quần hợp thời trang
+- 昨日、【*高級*な*香水*】を買った。 — Hôm qua tôi mua nước hoa cao cấp. — nước hoa cao cấp
+- 昨日、【*夏物*の*婦人服*】を買った。 — Hôm qua tôi mua quần áo nữ mùa hè. — quần áo nữ mùa hè
+- 昨日、【*冬物*の*紳士服*】を買った。 — Hôm qua tôi mua quần áo nam mùa đông. — quần áo nam mùa đông
+- 昨日、【*革*の上着】を買った。 — Hôm qua tôi mua áo khoác da. — áo khoác da
+- 昨日、【*大きめ*の*ジーンズ*】を買った。 — Hôm qua tôi mua quần bò cỡ hơi rộng. — quần bò cỡ hơi rộng
+- 昨日、【*水玉*の*スカーフ*】を買った。 — Hôm qua tôi mua khăn lụa chấm bi. — khăn lụa chấm bi
+- 昨日、【*真っ赤な**手袋*】を買った。 — Hôm qua tôi mua găng tay đỏ tươi. — găng tay đỏ tươi
+- 昨日、【*花柄*のシャツ】を買った。 — Hôm qua tôi mua áo sơ mi họa tiết hoa. — áo sơ mi họa tiết hoa
+- 昨日、【金の*イヤリング*】を買った。 — Hôm qua tôi mua khuyên tai vàng. — khuyên tai vàng
+- 昨日、【*宝石*の*ネックレス*】を買った。 — Hôm qua tôi mua vòng cổ đính đá quý. — vòng cổ đính đá quý
+- 昨日、【*新しい**口紅*】を買った。 — Hôm qua tôi mua son môi mới. — son môi mới
+- 昨日、【*古着*のコート】を買った。 — Hôm qua tôi mua áo khoác đã qua sử dụng. — áo khoác đã qua sử dụng
+- 昨日、【*太め*の*ベルト*】を買った。 — Hôm qua tôi mua thắt lưng bản hơi to. — thắt lưng bản hơi to
+- 昨日、【*おすすめ*の*名作*】を買った。 — Hôm qua tôi mua kiệt tác được giới thiệu. — kiệt tác được giới thiệu
+- 昨日、【*新しい**イヤホン*】を買った。 — Hôm qua tôi mua tai nghe mới. — tai nghe mới
+- 昨日、【*体重計*を一台】を買った。 — Hôm qua tôi mua một chiếc cân sức khỏe. — một chiếc cân sức khỏe
+- 昨日、【*折りたたみ傘*を一本】を買った。 — Hôm qua tôi mua một chiếc ô gấp. — một chiếc ô gấp
+- これは【*おしゃれな**ショップ*】です。 — Đây là cửa hàng thời trang sành điệu. — cửa hàng thời trang sành điệu
+- これは【*お気に入り*の服】です。 — Đây là bộ đồ yêu thích. — bộ đồ yêu thích
+- これは【*無料**サンプル*】です。 — Đây là mẫu thử miễn phí. — mẫu thử miễn phí
+- これは【*本物*のダイヤ】です。 — Đây là kim cương thật. — kim cương thật
+- これは【*にせ物*の*時計*】です。 — Đây là đồng hồ giả. — đồng hồ giả
+- これは【大の*ファン*】です。 — Đây là người hâm mộ cuồng nhiệt. — người hâm mộ cuồng nhiệt
+- これは【*惜しい*試合】です。 — Đây là trận đấu đáng tiếc. — trận đấu đáng tiếc
+- これは【*すばやい*動き】です。 — Đây là động tác nhanh nhẹn. — động tác nhanh nhẹn
+- これは【*丈夫な*歯】です。 — Đây là răng chắc khỏe. — răng chắc khỏe
+- これは【日焼けの*跡*】です。 — Đây là vết rám nắng. — vết rám nắng
+- これは【小さな*傷*】です。 — Đây là vết thương nhỏ. — vết thương nhỏ
+- これは【*アレルギー*の*症状*】です。 — Đây là triệu chứng dị ứng. — triệu chứng dị ứng
+- これは【*花粉症*の薬】です。 — Đây là thuốc trị dị ứng phấn hoa. — thuốc trị dị ứng phấn hoa
+- これは【*異常*な暑さ】です。 — Đây là cái nóng bất thường. — cái nóng bất thường
+- これは【*はげしい**痛み*】です。 — Đây là cơn đau dữ dội. — cơn đau dữ dội
+- これは【体の一*部分*】です。 — Đây là một bộ phận cơ thể. — một bộ phận cơ thể
+- これは【*健康診断*の*結果*】です。 — Đây là kết quả khám sức khỏe. — kết quả khám sức khỏe
+- これは【*内科*の医師】です。 — Đây là bác sĩ nội khoa. — bác sĩ nội khoa
+- これは【*外科*の*患者*】です。 — Đây là bệnh nhân khoa ngoại. — bệnh nhân khoa ngoại
+- これは【*小児科*の*診察*券】です。 — Đây là thẻ khám nhi. — thẻ khám nhi
+- これは【*健康**保険*の制度】です。 — Đây là chế độ bảo hiểm y tế. — chế độ bảo hiểm y tế
+- 時々、【ホテルが*満室*になる】ことがある。 — Thỉnh thoảng khách sạn hết phòng. — khách sạn hết phòng
+- 時々、【試合が*引き分け*になる】ことがある。 — Thỉnh thoảng trận đấu kết thúc với tỷ số hòa. — trận đấu kết thúc với tỷ số hòa
+- 時々、【*顔色*が悪くなる】ことがある。 — Thỉnh thoảng sắc mặt xấu đi. — sắc mặt xấu đi
+- 時々、【*まぶた*が重くなる】ことがある。 — Thỉnh thoảng mí mắt nặng trĩu. — mí mắt nặng trĩu
+- 時々、【*しゃっくり*が出る】ことがある。 — Thỉnh thoảng bị nấc. — bị nấc
+- 時々、【*よだれ*が出る】ことがある。 — Thỉnh thoảng chảy nước dãi. — chảy nước dãi
+- 時々、【*にきび*ができる】ことがある。 — Thỉnh thoảng nổi mụn trứng cá. — nổi mụn trứng cá
+- 時々、【*白髪*が*増える*】ことがある。 — Thỉnh thoảng tóc bạc nhiều hơn. — tóc bạc nhiều hơn
+- 時々、【顔に*しみ*ができる】ことがある。 — Thỉnh thoảng mặt xuất hiện nám. — mặt xuất hiện nám
+- 時々、【*額*にしわが寄る】ことがある。 — Thỉnh thoảng trán nhăn lại. — trán nhăn lại
+- 時々、【すぐ*酔っぱらう*】ことがある。 — Thỉnh thoảng say rất nhanh. — say rất nhanh
+- 時々、【*くしゃみ*が出る】ことがある。 — Thỉnh thoảng hắt hơi. — hắt hơi
+- 時々、【*鼻水*が出る】ことがある。 — Thỉnh thoảng chảy nước mũi. — chảy nước mũi
+- 時々、【*かゆみ*が出る】ことがある。 — Thỉnh thoảng bị ngứa. — bị ngứa
+- 時々、【肩が*こる*】ことがある。 — Thỉnh thoảng bị mỏi vai. — bị mỏi vai
+- 時々、【体が*だるい*】ことがある。 — Thỉnh thoảng người uể oải. — người uể oải
+- 時々、【*だるさ*が*残る*】ことがある。 — Thỉnh thoảng cảm giác mệt mỏi kéo dài. — cảm giác mệt mỏi kéo dài
+- 時々、【*頭痛*がする】ことがある。 — Thỉnh thoảng đau đầu. — đau đầu
+- 時々、【*腹痛*が*起きる*】ことがある。 — Thỉnh thoảng bị đau bụng. — bị đau bụng
+- 時々、【*めまい*がする】ことがある。 — Thỉnh thoảng chóng mặt. — chóng mặt
+- 時々、【*やけど*をする】ことがある。 — Thỉnh thoảng bị bỏng. — bị bỏng
+- 時々、【*吐き気*がする】ことがある。 — Thỉnh thoảng cảm thấy buồn nôn. — cảm thấy buồn nôn
+- 時々、【痛みが*とれる*】ことがある。 — Thỉnh thoảng cơn đau biến mất. — cơn đau biến mất
+- 時々、【足が*しびれる*】ことがある。 — Thỉnh thoảng tê chân. — tê chân
+- 時々、【腕を*骨折*する】ことがある。 — Thỉnh thoảng gãy xương cánh tay. — gãy xương cánh tay
+- 時々、【病気から*回復*する】ことがある。 — Thỉnh thoảng bình phục sau khi ốm. — bình phục sau khi ốm
+- 私はよく【指輪を*はめる*】。 — Tôi thường đeo nhẫn. — đeo nhẫn
+- 私はよく【*そで*をまくる】。 — Tôi thường xắn tay áo. — xắn tay áo
+- 私はよく【*お化粧*をする】。 — Tôi thường trang điểm. — trang điểm
+- 私はよく【*体温*を*測る*】。 — Tôi thường đo thân nhiệt. — đo thân nhiệt
+- 私はよく【*汗*を拭く】。 — Tôi thường lau mồ hôi. — lau mồ hôi
+- 私はよく【大きく*息*を*吸う*】。 — Tôi thường hít một hơi sâu. — hít một hơi sâu
+- 私はよく【*ため息*をつく】。 — Tôi thường thở dài. — thở dài
+- 私はよく【*皮ふ*を*守る*ようにしている】。 — Tôi thường chú ý bảo vệ da. — chú ý bảo vệ da
+- 私はよく【*歯科医*に相談する】。 — Tôi thường hỏi ý kiến nha sĩ. — hỏi ý kiến nha sĩ
+- 私はよく【大きな*あくび*をする】。 — Tôi thường ngáp dài. — ngáp dài
+- 私はよく【人の目を*気にする*】。 — Tôi thường để ý cách người khác nhìn mình. — để ý cách người khác nhìn mình
+- 私はよく【*カロリー*を*気にする*】。 — Tôi thường để ý đến lượng calo. — để ý đến lượng calo
+- 私はよく【甘い物を*控える*】。 — Tôi thường hạn chế đồ ngọt. — hạn chế đồ ngọt
+- 私はよく【*うがい*をする】。 — Tôi thường súc miệng. — súc miệng
+- 私はよく【*マスク*をする】。 — Tôi thường đeo khẩu trang. — đeo khẩu trang
+- 私はよく【目を*こする*】。 — Tôi thường dụi mắt. — dụi mắt
+- 私はよく【*肩こり*に*苦しむ*】。 — Tôi thường khổ sở vì cứng vai. — khổ sở vì cứng vai
+- 私はよく【子供を*おんぶ*する】。 — Tôi thường cõng con. — cõng con
+- 私はよく【赤ちゃんを*だっこ*する】。 — Tôi thường bế em bé. — bế em bé
+- 「【*くたくたな*体を休める】」と彼は言った。 — Anh ấy nói “Cho cơ thể mệt rã rời nghỉ ngơi”. — cho cơ thể mệt rã rời nghỉ ngơi
+- 「【静かな場所を*好む*】」と彼は言った。 — Anh ấy nói “Thích nơi yên tĩnh”. — thích nơi yên tĩnh
+- 「【この色が*気に入る*だろう】」と彼は言った。 — Anh ấy nói “Có lẽ sẽ thích màu này”. — có lẽ sẽ thích màu này
+- 「【*まつ毛*が長い】」と彼は言った。 — Anh ấy nói “Lông mi dài”. — lông mi dài
+- 「【*ほほ*が赤い】」と彼は言った。 — Anh ấy nói “Má đỏ”. — má đỏ
+- 「【*つめ*を*切る*】」と彼は言った。 — Anh ấy nói “Cắt móng tay”. — cắt móng tay
+- 「【*血液型*を*調べる*】」と彼は言った。 — Anh ấy nói “Kiểm tra nhóm máu”. — kiểm tra nhóm máu
+- 「【*虫歯*を*治す*】」と彼は言った。 — Anh ấy nói “Chữa sâu răng”. — chữa sâu răng
+- 「【*裸*で泳ぐ】」と彼は言った。 — Anh ấy nói “Bơi không mặc đồ”. — bơi không mặc đồ
+- 「【*裸足*で歩く】」と彼は言った。 — Anh ấy nói “Đi chân trần”. — đi chân trần
+- 「【*結果*が*気になる*】」と彼は言った。 — Anh ấy nói “Bận tâm về kết quả”. — bận tâm về kết quả
+- 「【*酔っぱらい*が*騒ぐ*】」と彼は言った。 — Anh ấy nói “Người say làm ồn”. — người say làm ồn
+- 「【お腹が*ぺこぺこな*時に食べる】」と彼は言った。 — Anh ấy nói “Ăn khi đói cồn cào”. — ăn khi đói cồn cào
+- 「【のどが*からからな*時に飲む】」と彼は言った。 — Anh ấy nói “Uống khi khát khô cổ”. — uống khi khát khô cổ
+- 「【*ダイエット*を始める】」と彼は言った。 — Anh ấy nói “Bắt đầu ăn kiêng”. — bắt đầu ăn kiêng
+- 「【*手洗い*を忘れない】」と彼は言った。 — Anh ấy nói “Không quên rửa tay”. — không quên rửa tay
+- 「【*つらい*時期を乗り*越える*】」と彼は言った。 — Anh ấy nói “Vượt qua thời kỳ khó khăn”. — vượt qua thời kỳ khó khăn
+- 「【息を*吐く*】」と彼は言った。 — Anh ấy nói “Thở ra”. — thở ra
+- 「【*インフルエンザ*にかかる】」と彼は言った。 — Anh ấy nói “Mắc cúm”. — mắc cúm
+- 「【*痛み*で*うなる*】」と彼は言った。 — Anh ấy nói “Rên vì đau”. — rên vì đau
+- 「【手で*さわる*】」と彼は言った。 — Anh ấy nói “Chạm bằng tay”. — chạm bằng tay
+- 「【*保険証*を見せる】」と彼は言った。 — Anh ấy nói “Xuất trình thẻ bảo hiểm”. — xuất trình thẻ bảo hiểm
+- 「【*注射*を受ける】」と彼は言った。 — Anh ấy nói “Được tiêm”. — được tiêm
+- 「【*包帯*を*巻く*】」と彼は言った。 — Anh ấy nói “Quấn băng”. — quấn băng
+- 「【*長生き*したい】」と彼は言った。 — Anh ấy nói “Muốn sống lâu”. — muốn sống lâu
+- 時々、【花が*枯れる*】ことがある。 — Thỉnh thoảng hoa héo. — hoa héo
+- 時々、【雲が*浮かぶ*】ことがある。 — Thỉnh thoảng mây lơ lửng. — mây lơ lửng
+- 時々、【船が*沈む*】ことがある。 — Thỉnh thoảng tàu chìm. — tàu chìm
+- 時々、【犬が*ほえる*】ことがある。 — Thỉnh thoảng chó sủa. — chó sủa
+- 時々、【鉄が*さびる*】ことがある。 — Thỉnh thoảng sắt bị gỉ. — sắt bị gỉ
+- 時々、【空が*くもる*】ことがある。 — Thỉnh thoảng trời nhiều mây. — trời nhiều mây
+- 時々、【*嵐*が来る】ことがある。 — Thỉnh thoảng bão đến. — bão đến
+- 時々、【*強風*が吹く】ことがある。 — Thỉnh thoảng gió mạnh thổi. — gió mạnh thổi
+- 時々、【*大雨*が降る】ことがある。 — Thỉnh thoảng mưa to. — mưa to
+- 時々、【*にわか雨*にあう】ことがある。 — Thỉnh thoảng gặp mưa rào. — gặp mưa rào
+- 時々、【雨に*ぬれる*】ことがある。 — Thỉnh thoảng bị ướt mưa. — bị ướt mưa
+- 時々、【雨が*止む*】ことがある。 — Thỉnh thoảng mưa tạnh. — mưa tạnh
+- 時々、【水が*凍る*】ことがある。 — Thỉnh thoảng nước đóng băng. — nước đóng băng
+- 時々、【*氷*が溶ける】ことがある。 — Thỉnh thoảng băng tan. — băng tan
+- 時々、【*非常な*暑さになる】ことがある。 — Thỉnh thoảng trời nóng khủng khiếp. — trời nóng khủng khiếp
+- 私は【*草*の*種*をまく】。 — Tôi gieo hạt cỏ. — gieo hạt cỏ
+- 私は【穴を*ほる*】。 — Tôi đào hố. — đào hố
+- 私は【*土*にうめる】。 — Tôi chôn dưới đất. — chôn dưới đất
+- 私は【*岩*に登る】。 — Tôi trèo lên tảng đá. — trèo lên tảng đá
+- 私は【*丘*に登る】。 — Tôi leo lên đồi. — leo lên đồi
+- 私は【*火山*を見上げる】。 — Tôi ngước nhìn núi lửa. — ngước nhìn núi lửa
+- 私は【町を*見下ろす*】。 — Tôi nhìn xuống phố. — nhìn xuống phố
+- 私は【傘を*さす*】。 — Tôi che ô. — che ô
+- 私は【*ふるさと*を*思い出す*】。 — Tôi nhớ về quê hương. — nhớ về quê hương
+- 私は【*温度計*で*測る*】。 — Tôi đo bằng nhiệt kế. — đo bằng nhiệt kế
+- 私は【鳥を*観察*する】。 — Tôi quan sát chim. — quan sát chim
+- 私は【新年を*迎える*】。 — Tôi đón năm mới. — đón năm mới
+- 私は【*年賀状*を送る】。 — Tôi gửi thiệp năm mới. — gửi thiệp năm mới
+- 私は【*お年玉*を渡す】。 — Tôi tặng tiền mừng tuổi. — tặng tiền mừng tuổi
+- 友達と【*薄暗い*部屋】について話した。 — Tôi đã nói chuyện với bạn về căn phòng tối lờ mờ. — căn phòng tối lờ mờ
+- 友達と【猫の*しっぽ*】について話した。 — Tôi đã nói chuyện với bạn về đuôi mèo. — đuôi mèo
+- 友達と【天気の*予報*】について話した。 — Tôi đã nói chuyện với bạn về dự báo thời tiết. — dự báo thời tiết
+- 友達と【*あっという間*の一年】について話した。 — Tôi đã nói chuyện với bạn về một năm trôi qua trong chớp mắt. — một năm trôi qua trong chớp mắt
+- 友達と【今年初の*夏日*】について話した。 — Tôi đã nói chuyện với bạn về ngày đầu năm nay có nhiệt độ cao nhất từ 25 độ. — ngày đầu năm nay có nhiệt độ cao nhất từ 25 độ
+- 友達と【*真夏日*の*記録*】について話した。 — Tôi đã nói chuyện với bạn về kỷ lục ngày có nhiệt độ cao nhất từ 30 độ. — kỷ lục ngày có nhiệt độ cao nhất từ 30 độ
+- 友達と【*猛暑日*の対策】について話した。 — Tôi đã nói chuyện với bạn về biện pháp ứng phó ngày nắng nóng cực độ. — biện pháp ứng phó ngày nắng nóng cực độ
+- 友達と【*冬日*の朝】について話した。 — Tôi đã nói chuyện với bạn về buổi sáng ngày có nhiệt độ thấp nhất dưới 0 độ. — buổi sáng ngày có nhiệt độ thấp nhất dưới 0 độ
+- 友達と【*真冬日*の寒さ】について話した。 — Tôi đã nói chuyện với bạn về cái lạnh ngày có nhiệt độ cao nhất dưới 0 độ. — cái lạnh ngày có nhiệt độ cao nhất dưới 0 độ
+- 友達と【*暖冬*と*冷夏*】について話した。 — Tôi đã nói chuyện với bạn về mùa đông ấm và mùa hè mát. — mùa đông ấm và mùa hè mát
+- 友達と【来月の*祝日*】について話した。 — Tôi đã nói chuyện với bạn về ngày lễ tháng sau. — ngày lễ tháng sau
+- 友達と【*年末年始*の*休み*】について話した。 — Tôi đã nói chuyện với bạn về kỳ nghỉ cuối năm và đầu năm. — kỳ nghỉ cuối năm và đầu năm
+- 友達と【*元日*の朝】について話した。 — Tôi đã nói chuyện với bạn về sáng mùng một Tết dương lịch. — sáng mùng một Tết dương lịch
+- 友達と【*成人の日*の式典】について話した。 — Tôi đã nói chuyện với bạn về buổi lễ ngày thành nhân. — buổi lễ ngày thành nhân
+- 友達と【*ひな祭り*の人形】について話した。 — Tôi đã nói chuyện với bạn về búp bê lễ hội bé gái. — búp bê lễ hội bé gái
+- 友達と【*ゴールデンウィーク*の*旅行*】について話した。 — Tôi đã nói chuyện với bạn về chuyến đi Tuần lễ Vàng. — chuyến đi Tuần lễ Vàng
+- 友達と【*子どもの日*の行事】について話した。 — Tôi đã nói chuyện với bạn về hoạt động ngày trẻ em. — hoạt động ngày trẻ em
+- 友達と【*母の日*のプレゼント】について話した。 — Tôi đã nói chuyện với bạn về quà ngày của mẹ. — quà ngày của mẹ
+- 友達と【*父の日*の贈り物】について話した。 — Tôi đã nói chuyện với bạn về quà ngày của bố. — quà ngày của bố
+- 友達と【*海の日*のイベント】について話した。 — Tôi đã nói chuyện với bạn về sự kiện ngày của biển. — sự kiện ngày của biển
+- 友達と【*敬老の日*のお祝い】について話した。 — Tôi đã nói chuyện với bạn về lễ mừng ngày kính lão. — lễ mừng ngày kính lão
+- 友達と【*体育の日*の由来】について話した。 — Tôi đã nói chuyện với bạn về nguồn gốc ngày thể thao. — nguồn gốc ngày thể thao
+- 友達と【*七五三*の写真】について話した。 — Tôi đã nói chuyện với bạn về ảnh lễ mừng trẻ ba, năm và bảy tuổi. — ảnh lễ mừng trẻ ba, năm và bảy tuổi
+- 友達と【*大みそか*の夜】について話した。 — Tôi đã nói chuyện với bạn về đêm giao thừa. — đêm giao thừa
+- 「【外に出た*とたんに*雨が降った】」と彼は言った。 — Anh ấy nói “Vừa ra ngoài thì trời mưa”. — vừa ra ngoài thì trời mưa
+- 「【*ところどころ*雪が*残る*】」と彼は言った。 — Anh ấy nói “Tuyết còn đọng vài nơi”. — tuyết còn đọng vài nơi
+- 「【今日は*快晴*だ】」と彼は言った。 — Anh ấy nói “Hôm nay trời trong xanh”. — hôm nay trời trong xanh
+- 「【星が*かがやく*】」と彼は言った。 — Anh ấy nói “Sao lấp lánh”. — sao lấp lánh
+- 「【晴れ*のち*雨】」と彼は言った。 — Anh ấy nói “Trời nắng sau đó có mưa”. — trời nắng sau đó có mưa
+- 「【*せっかく*来たのに残念だ】」と彼は言った。 — Anh ấy nói “Tiếc quá vì đã cất công đến”. — tiếc quá vì đã cất công đến
+- 「【*温度*を*一定*に保つ】」と彼は言った。 — Anh ấy nói “Giữ nhiệt độ ổn định”. — giữ nhiệt độ ổn định
+- 「【*次第に*暗くなる】」と彼は言った。 — Anh ấy nói “Trời tối dần”. — trời tối dần
+- 「【*じょじょに**回復*する】」と彼は言った。 — Anh ấy nói “Dần hồi phục”. — dần hồi phục
+- 「【*だんだんと*暖*かく*なる】」と彼は言った。 — Anh ấy nói “Trời dần ấm lên”. — trời dần ấm lên
+- 「【*一気に*飲む】」と彼は言った。 — Anh ấy nói “Uống một hơi”. — uống một hơi
+- 「【*一度に**覚える*】」と彼は言った。 — Anh ấy nói “Nhớ hết trong một lần”. — nhớ hết trong một lần
+- 「【*いっぺんに*話す】」と彼は言った。 — Anh ấy nói “Cùng nói một lúc”. — cùng nói một lúc
+- 「【体に*えいきょう*する】」と彼は言った。 — Anh ấy nói “Ảnh hưởng đến cơ thể”. — ảnh hưởng đến cơ thể
+- 「【*もともと*東京に住んでいた】」と彼は言った。 — Anh ấy nói “Trước đây vốn sống ở Tokyo”. — trước đây vốn sống ở Tokyo
+- 友達と【*週刊誌*の*記事*】について話した。 — Tôi đã nói chuyện với bạn về bài báo trên tuần san. — bài báo trên tuần san
+- 友達と【*政治家*の発言】について話した。 — Tôi đã nói chuyện với bạn về phát biểu của chính trị gia. — phát biểu của chính trị gia
+- 友達と【*政府*の方針】について話した。 — Tôi đã nói chuyện với bạn về chính sách của chính phủ. — chính sách của chính phủ
+- 友達と【*市民*の立場】について話した。 — Tôi đã nói chuyện với bạn về lập trường của người dân. — lập trường của người dân
+- 友達と【*世の中*の*変化*】について話した。 — Tôi đã nói chuyện với bạn về sự thay đổi trong xã hội. — sự thay đổi trong xã hội
+- 友達と【*重大な**事件*】について話した。 — Tôi đã nói chuyện với bạn về vụ việc nghiêm trọng. — vụ việc nghiêm trọng
+- 友達と【*司会者*の仕事】について話した。 — Tôi đã nói chuyện với bạn về công việc của người dẫn chương trình. — công việc của người dẫn chương trình
+- 友達と【*番組*の*生放送*】について話した。 — Tôi đã nói chuyện với bạn về buổi phát sóng trực tiếp chương trình. — buổi phát sóng trực tiếp chương trình
+- 友達と【*新商品*の*発売*】について話した。 — Tôi đã nói chuyện với bạn về đợt mở bán sản phẩm mới. — đợt mở bán sản phẩm mới
+- 友達と【店の*評判*】について話した。 — Tôi đã nói chuyện với bạn về danh tiếng cửa hàng. — danh tiếng cửa hàng
+- 友達と【*犯罪*の*発生*】について話した。 — Tôi đã nói chuyện với bạn về việc xảy ra tội phạm. — việc xảy ra tội phạm
+- 友達と【*第一**発見者*】について話した。 — Tôi đã nói chuyện với bạn về người đầu tiên phát hiện. — người đầu tiên phát hiện
+- 友達と【*事故*の*現場*】について話した。 — Tôi đã nói chuyện với bạn về hiện trường tai nạn. — hiện trường tai nạn
+- 友達と【*交通*の*混乱*】について話した。 — Tôi đã nói chuyện với bạn về giao thông hỗn loạn. — giao thông hỗn loạn
+- 友達と【*被害者*の家族】について話した。 — Tôi đã nói chuyện với bạn về gia đình người bị hại. — gia đình người bị hại
+- 友達と【*お互いに*できること】について話した。 — Tôi đã nói chuyện với bạn về điều hai bên có thể làm cho nhau. — điều hai bên có thể làm cho nhau
+- 友達と【素朴な*疑問*】について話した。 — Tôi đã nói chuyện với bạn về thắc mắc đơn giản. — thắc mắc đơn giản
+- 友達と【客の*苦情*】について話した。 — Tôi đã nói chuyện với bạn về khiếu nại của khách hàng. — khiếu nại của khách hàng
+- 友達と【学校の*いじめ*】について話した。 — Tôi đã nói chuyện với bạn về nạn bắt nạt ở trường. — nạn bắt nạt ở trường
+- 友達と【*被害*の*増加*】について話した。 — Tôi đã nói chuyện với bạn về thiệt hại gia tăng. — thiệt hại gia tăng
+- 友達と【*人口*の*減少*】について話した。 — Tôi đã nói chuyện với bạn về sự sụt giảm dân số. — sự sụt giảm dân số
+- 友達と【*渋滞*の*ピーク*】について話した。 — Tôi đã nói chuyện với bạn về cao điểm tắc đường. — cao điểm tắc đường
+- 友達と【町*全体*の地図】について話した。 — Tôi đã nói chuyện với bạn về bản đồ toàn thị trấn. — bản đồ toàn thị trấn
+- 友達と【*不景気*の*原因*】について話した。 — Tôi đã nói chuyện với bạn về nguyên nhân suy thoái kinh tế. — nguyên nhân suy thoái kinh tế
+- 友達と【*円高*の*影響*】について話した。 — Tôi đã nói chuyện với bạn về ảnh hưởng của đồng yên tăng giá. — ảnh hưởng của đồng yên tăng giá
+- 友達と【彼の*個性*】について話した。 — Tôi đã nói chuyện với bạn về cá tính của anh ấy. — cá tính của anh ấy
+- 友達と【自分の*欠点*】について話した。 — Tôi đã nói chuyện với bạn về khuyết điểm của bản thân. — khuyết điểm của bản thân
+- 友達と【話し方の*くせ*】について話した。 — Tôi đã nói chuyện với bạn về thói quen khi nói. — thói quen khi nói
+- 友達と【*感情*の*表現*】について話した。 — Tôi đã nói chuyện với bạn về cách biểu đạt cảm xúc. — cách biểu đạt cảm xúc
+- 友達と【将来への*恐怖*】について話した。 — Tôi đã nói chuyện với bạn về nỗi sợ tương lai. — nỗi sợ tương lai
+- 友達と【町の*魅力*】について話した。 — Tôi đã nói chuyện với bạn về sức hấp dẫn của thành phố. — sức hấp dẫn của thành phố
+- 友達と【*地域*の*特色*】について話した。 — Tôi đã nói chuyện với bạn về nét đặc trưng của địa phương. — nét đặc trưng của địa phương
+- 友達と【*理想*の*生活*】について話した。 — Tôi đã nói chuyện với bạn về cuộc sống lý tưởng. — cuộc sống lý tưởng
+- 友達と【*産業*の*発展*】について話した。 — Tôi đã nói chuyện với bạn về sự phát triển công nghiệp. — sự phát triển công nghiệp
+- 友達と【*工業*と*商業*】について話した。 — Tôi đã nói chuyện với bạn về công nghiệp và thương mại. — công nghiệp và thương mại
+- 友達と【両国の*友好*】について話した。 — Tôi đã nói chuyện với bạn về tình hữu nghị giữa hai nước. — tình hữu nghị giữa hai nước
+- 友達と【*体力*の*限界*】について話した。 — Tôi đã nói chuyện với bạn về giới hạn thể lực. — giới hạn thể lực
+- 友達と【*調査*の*対象*】について話した。 — Tôi đã nói chuyện với bạn về đối tượng khảo sát. — đối tượng khảo sát
+- 友達と【話し合いの*結論*】について話した。 — Tôi đã nói chuyện với bạn về kết luận cuộc thảo luận. — kết luận cuộc thảo luận
+- これは【*くだらない**冗談*】です。 — Đây là câu đùa vô bổ. — câu đùa vô bổ
+- これは【*怪しい*男】です。 — Đây là người đàn ông đáng ngờ. — người đàn ông đáng ngờ
+- これは【*恐ろしい*話】です。 — Đây là câu chuyện đáng sợ. — câu chuyện đáng sợ
+- これは【*ひどい**うそつき*】です。 — Đây là kẻ nói dối trắng trợn. — kẻ nói dối trắng trợn
+- これは【*そうぞうしい*通り】です。 — Đây là phố xá ồn ào. — phố xá ồn ào
+- これは【*あわただしい*朝】です。 — Đây là buổi sáng tất bật. — buổi sáng tất bật
+- これは【*ずるい*やり方】です。 — Đây là cách làm gian xảo. — cách làm gian xảo
+- これは【*正常*な反応】です。 — Đây là phản ứng bình thường. — phản ứng bình thường
+- これは【*めちゃくちゃ*な話】です。 — Đây là chuyện vô lý. — chuyện vô lý
+- これは【*最も**重要な*点】です。 — Đây là điểm quan trọng nhất. — điểm quan trọng nhất
+- これは【*まじめ*な学生】です。 — Đây là sinh viên chăm chỉ. — sinh viên chăm chỉ
+- これは【*大変な**働き者*】です。 — Đây là người rất chăm làm. — người rất chăm làm
+- これは【*正直*な感想】です。 — Đây là cảm nhận thật lòng. — cảm nhận thật lòng
+- これは【*素直な*子供】です。 — Đây là đứa trẻ ngoan ngoãn. — đứa trẻ ngoan ngoãn
+- これは【*ほがらかな**性格*】です。 — Đây là tính cách vui vẻ. — tính cách vui vẻ
+- これは【*人なつこい*猫】です。 — Đây là chú mèo quấn người. — chú mèo quấn người
+- これは【*おだやかな*海】です。 — Đây là biển êm đềm. — biển êm đềm
+- これは【*のん気な*人】です。 — Đây là người vô tư. — người vô tư
+- これは【*そそっかしい*人】です。 — Đây là người hấp tấp. — người hấp tấp
+- これは【*いいかげんな*返事】です。 — Đây là câu trả lời qua loa. — câu trả lời qua loa
+- これは【*意地悪*な人】です。 — Đây là người xấu tính. — người xấu tính
+- これは【*わがまま*な子】です。 — Đây là đứa trẻ ích kỷ. — đứa trẻ ích kỷ
+- これは【*勝手*な行動】です。 — Đây là hành động tùy tiện. — hành động tùy tiện
+- これは【*図々しい*要求】です。 — Đây là yêu cầu trơ trẽn. — yêu cầu trơ trẽn
+- これは【*生意気*な*態度*】です。 — Đây là thái độ hỗn xược. — thái độ hỗn xược
+- これは【*けち*な人】です。 — Đây là người keo kiệt. — người keo kiệt
+- これは【*しつこい*質問】です。 — Đây là câu hỏi dai dẳng. — câu hỏi dai dẳng
+- これは【*鋭い*刃】です。 — Đây là lưỡi dao sắc. — lưỡi dao sắc
+- これは【*鈍い*音】です。 — Đây là âm thanh đục. — âm thanh đục
+- これは【*単純*な問題】です。 — Đây là vấn đề đơn giản. — vấn đề đơn giản
+- これは【*オーバーな*反応】です。 — Đây là phản ứng thái quá. — phản ứng thái quá
+- これは【手先が*器用な*人】です。 — Đây là người khéo tay. — người khéo tay
+- これは【*なつかしい*写真】です。 — Đây là bức ảnh gợi nhớ kỷ niệm. — bức ảnh gợi nhớ kỷ niệm
+- これは【*気軽な**集まり*】です。 — Đây là buổi họp mặt thân tình. — buổi họp mặt thân tình
+- これは【*気楽な**生活*】です。 — Đây là cuộc sống thảnh thơi. — cuộc sống thảnh thơi
+- これは【*ゆかいな**仲間*】です。 — Đây là nhóm bạn vui tính. — nhóm bạn vui tính
+- これは【*真剣な*顔】です。 — Đây là gương mặt nghiêm túc. — gương mặt nghiêm túc
+- これは【*かわいそうな*子犬】です。 — Đây là chú chó con đáng thương. — chú chó con đáng thương
+- これは【*気の毒な*話】です。 — Đây là câu chuyện đáng thương. — câu chuyện đáng thương
+- これは【*きつい*仕事】です。 — Đây là công việc cực nhọc. — công việc cực nhọc
+- これは【*面倒*な作業】です。 — Đây là công việc phiền phức. — công việc phiền phức
+- これは【*面倒くさい**手続き*】です。 — Đây là thủ tục phiền phức. — thủ tục phiền phức
+- これは【*やかましい*音】です。 — Đây là âm thanh ồn ào. — âm thanh ồn ào
+- これは【*あいまいな*答え】です。 — Đây là câu trả lời mơ hồ. — câu trả lời mơ hồ
+- これは【*ものすごい*音】です。 — Đây là âm thanh khủng khiếp. — âm thanh khủng khiếp
+- これは【*微妙な**違い*】です。 — Đây là khác biệt tinh tế. — khác biệt tinh tế
+- これは【細かい*柄*】です。 — Đây là hoa văn nhỏ. — hoa văn nhỏ
+- これは【*しま*模様】です。 — Đây là họa tiết kẻ sọc. — họa tiết kẻ sọc
+- これは【*たて*の線】です。 — Đây là đường thẳng đứng. — đường thẳng đứng
+- これは【*横*の線】です。 — Đây là đường ngang. — đường ngang
+- これは【*ななめ*の線】です。 — Đây là đường chéo. — đường chéo
+- これは【*ストライプ*のシャツ】です。 — Đây là áo sơ mi kẻ sọc. — áo sơ mi kẻ sọc
+- これは【*無地*の布】です。 — Đây là vải trơn. — vải trơn
+- これは【*シンプルな**デザイン*】です。 — Đây là thiết kế đơn giản. — thiết kế đơn giản
+- これは【素敵な*姿*】です。 — Đây là dáng vẻ đẹp. — dáng vẻ đẹp
+- これは【*幼い*ころの写真】です。 — Đây là bức ảnh thời thơ ấu. — bức ảnh thời thơ ấu
+- これは【*上品な**言葉づかい*】です。 — Đây là lời ăn tiếng nói thanh lịch. — lời ăn tiếng nói thanh lịch
+- これは【*下品な**冗談*】です。 — Đây là câu đùa tục tĩu. — câu đùa tục tĩu
+- これは【*スマートな**服装*】です。 — Đây là trang phục lịch lãm. — trang phục lịch lãm
+- これは【有名な*美人*】です。 — Đây là người đẹp nổi tiếng. — người đẹp nổi tiếng
+- これは【*ハンサムな*青年】です。 — Đây là chàng trai đẹp trai. — chàng trai đẹp trai
+- これは【*不思議*な話】です。 — Đây là câu chuyện kỳ lạ. — câu chuyện kỳ lạ
+- これは【*さわやかな*朝】です。 — Đây là buổi sáng trong lành. — buổi sáng trong lành
+- これは【*完ぺき*な答え】です。 — Đây là câu trả lời hoàn hảo. — câu trả lời hoàn hảo
+- これは【*偉大な*作家】です。 — Đây là nhà văn vĩ đại. — nhà văn vĩ đại
+- これは【*当然*の*結果*】です。 — Đây là kết quả tất yếu. — kết quả tất yếu
+- これは【*貧しい**家庭*】です。 — Đây là gia đình nghèo. — gia đình nghèo
+- これは【*強力な**味方*】です。 — Đây là đồng minh mạnh. — đồng minh mạnh
+- これは【日本の*首都*】です。 — Đây là thủ đô Nhật Bản. — thủ đô Nhật Bản
+- これは【*順調な*スタート】です。 — Đây là khởi đầu thuận lợi. — khởi đầu thuận lợi
+- 「【*大して*高くない】」と彼は言った。 — Anh ấy nói “Không đắt lắm”. — không đắt lắm
+- 「【*やっぱり*行く】」と彼は言った。 — Anh ấy nói “Cuối cùng vẫn đi”. — cuối cùng vẫn đi
+- 「【*結局*やめた】」と彼は言った。 — Anh ấy nói “Rốt cuộc đã thôi”. — rốt cuộc đã thôi
+- 「【子供が*暴れる*】」と彼は言った。 — Anh ấy nói “Trẻ quậy phá”. — trẻ quậy phá
+- 「【自分の目を*疑う*】」と彼は言った。 — Anh ấy nói “Không tin vào mắt mình”. — không tin vào mắt mình
+- 「【*大声*で*さけぶ*】」と彼は言った。 — Anh ấy nói “Hét to”. — hét to
+- 「【ドアを*たたく*】」と彼は言った。 — Anh ấy nói “Gõ cửa”. — gõ cửa
+- 「【自由を*うばう*】」と彼は言った。 — Anh ấy nói “Tước tự do”. — tước tự do
+- 「【*迷子*を*捜す*】」と彼は言った。 — Anh ấy nói “Tìm trẻ lạc”. — tìm trẻ lạc
+- 「【*犯人*を*追う*】」と彼は言った。 — Anh ấy nói “Đuổi theo thủ phạm”. — đuổi theo thủ phạm
+- 「【容疑者を*逮捕*する】」と彼は言った。 — Anh ấy nói “Bắt giữ nghi phạm”. — bắt giữ nghi phạm
+- 「【静かすぎて*気味が悪い*】」と彼は言った。 — Anh ấy nói “Quá yên tĩnh đến rợn người”. — quá yên tĩnh đến rợn người
+- 「【*パトカー*が来る】」と彼は言った。 — Anh ấy nói “Xe cảnh sát đến”. — xe cảnh sát đến
+- 「【事故に*あう*】」と彼は言った。 — Anh ấy nói “Gặp tai nạn”. — gặp tai nạn
+- 「【人の命を*救う*】」と彼は言った。 — Anh ấy nói “Cứu mạng người”. — cứu mạng người
+- 「【*パニック*になる】」と彼は言った。 — Anh ấy nói “Trở nên hoảng loạn”. — trở nên hoảng loạn
+- 「【*無事*に*帰る*】」と彼は言った。 — Anh ấy nói “Trở về an toàn”. — trở về an toàn
+- 「【*再び*会う】」と彼は言った。 — Anh ấy nói “Gặp lại”. — gặp lại
+- 「【*わざと**負け*る】」と彼は言った。 — Anh ấy nói “Cố tình thua”. — cố tình thua
+- 「【海に*飛び込む*】」と彼は言った。 — Anh ấy nói “Nhảy xuống biển”. — nhảy xuống biển
+- 「【川で*おぼれる*】」と彼は言った。 — Anh ấy nói “Bị đuối nước ở sông”. — bị đuối nước ở sông
+- 「【外へ*飛び出す*】」と彼は言った。 — Anh ấy nói “Lao ra ngoài”. — lao ra ngoài
+- 「【*行方不明*になる】」と彼は言った。 — Anh ấy nói “Mất tích”. — mất tích
+- 「【*急な**知らせ*に*あわてる*】」と彼は言った。 — Anh ấy nói “Cuống lên vì tin bất ngờ”. — cuống lên vì tin bất ngờ
+- 「【*いきなり**立ち上がる*】」と彼は言った。 — Anh ấy nói “Đột ngột đứng dậy”. — đột ngột đứng dậy
+- 「【緊急の*場合*に備える】」と彼は言った。 — Anh ấy nói “Chuẩn bị cho trường hợp khẩn cấp”. — chuẩn bị cho trường hợp khẩn cấp
+- 「【鍵を*なくす*】」と彼は言った。 — Anh ấy nói “Làm mất chìa khóa”. — làm mất chìa khóa
+- 「【銀行から*借金*する】」と彼は言った。 — Anh ấy nói “Vay tiền ngân hàng”. — vay tiền ngân hàng
+- 「【滑って*転ぶ*】」と彼は言った。 — Anh ấy nói “Trượt ngã”. — trượt ngã
+- 「【会社が*つぶれる*】」と彼は言った。 — Anh ấy nói “Công ty phá sản”. — công ty phá sản
+- 「【*次々と**現れる*】」と彼は言った。 — Anh ấy nói “Liên tiếp xuất hiện”. — liên tiếp xuất hiện
+- 「【*工事*で*断水*する】」と彼は言った。 — Anh ấy nói “Bị cắt nước do thi công”. — bị cắt nước do thi công
+- 「【歯が*ぐらぐら*する】」と彼は言った。 — Anh ấy nói “Răng lung lay”. — răng lung lay
+- 「【*非常口*を*確認*する】」と彼は言った。 — Anh ấy nói “Kiểm tra cửa thoát hiểm”. — kiểm tra cửa thoát hiểm
+- 「【*信用*を*失う*】」と彼は言った。 — Anh ấy nói “Đánh mất lòng tin”. — đánh mất lòng tin
+- 「【*およそ*一時間*かかる*】」と彼は言った。 — Anh ấy nói “Mất khoảng một giờ”. — mất khoảng một giờ
+- 「【*都会*に*あこがれる*】」と彼は言った。 — Anh ấy nói “Ao ước sống ở thành phố”. — ao ước sống ở thành phố
+- 「【*気持ち*が*落ち着く*】」と彼は言った。 — Anh ấy nói “Tâm trạng bình tĩnh lại”. — tâm trạng bình tĩnh lại
+- 「【*演奏*に*感激*する】」と彼は言った。 — Anh ấy nói “Xúc động vì màn biểu diễn”. — xúc động vì màn biểu diễn
+- 「【家族を*愛する*】」と彼は言った。 — Anh ấy nói “Yêu thương gia đình”. — yêu thương gia đình
+- 「【胸が*どきどき*する】」と彼は言った。 — Anh ấy nói “Tim đập thình thịch”. — tim đập thình thịch
+- 「【*旅行*が*楽しみ*で*わくわく*する】」と彼は言った。 — Anh ấy nói “Háo hức mong chuyến đi”. — háo hức mong chuyến đi
+- 「【優しく*ほほえむ*】」と彼は言った。 — Anh ấy nói “Mỉm cười dịu dàng”. — mỉm cười dịu dàng
+- 「【*仕事に**夢中*になる】」と彼は言った。 — Anh ấy nói “Say mê công việc”. — say mê công việc
+- 「【同じ味に*あきる*】」と彼は言った。 — Anh ấy nói “Chán vị quen thuộc”. — chán vị quen thuộc
+- 「【犬が*嫌がる*】」と彼は言った。 — Anh ấy nói “Chó tỏ vẻ không thích”. — chó tỏ vẻ không thích
+- 「【*失敗*して*落ち込む*】」と彼は言った。 — Anh ấy nói “Chán nản vì thất bại”. — chán nản vì thất bại
+- 「【*結果*に*がっかり*する】」と彼は言った。 — Anh ấy nói “Thất vọng với kết quả”. — thất vọng với kết quả
+- 「【*別れ*を*悲しむ*】」と彼は言った。 — Anh ấy nói “Buồn vì chia ly”. — buồn vì chia ly
+- 「【*ぶつぶつ**文句*を言う】」と彼は言った。 — Anh ấy nói “Lầm bầm phàn nàn”. — lầm bầm phàn nàn
+- 「【*いちいち**気にする*】」と彼は言った。 — Anh ấy nói “Để ý từng chút một”. — để ý từng chút một
+- 「【*心から**感謝*する】」と彼は言った。 — Anh ấy nói “Cảm ơn từ tận đáy lòng”. — cảm ơn từ tận đáy lòng
+- 「【*幸せ*を*願う*】」と彼は言った。 — Anh ấy nói “Cầu mong hạnh phúc”. — cầu mong hạnh phúc
+- 「【*願い*がかなう】」と彼は言った。 — Anh ấy nói “Điều ước thành hiện thực”. — điều ước thành hiện thực
+- 「【*どうか**助けて*ください】」と彼は言った。 — Anh ấy nói “Xin hãy giúp tôi”. — xin hãy giúp tôi
+- 「【*なんとか*間に合った】」と彼は言った。 — Anh ấy nói “Xoay xở mãi cũng kịp”. — xoay xở mãi cũng kịp
+- 「【*なんとなく**不安*だ】」と彼は言った。 — Anh ấy nói “Tự nhiên thấy bất an”. — tự nhiên thấy bất an
+- 「【*わざわざ*来てくれた】」と彼は言った。 — Anh ấy nói “Đã cất công đến”. — đã cất công đến
+- 「【*こっそり*出かける】」と彼は言った。 — Anh ấy nói “Lén ra ngoài”. — lén ra ngoài
+- 「【*ふと**思い出す*】」と彼は言った。 — Anh ấy nói “Chợt nhớ ra”. — chợt nhớ ra
+- 「【*いったい*何があったの】」と彼は言った。 — Anh ấy nói “Rốt cuộc chuyện gì đã xảy ra”. — rốt cuộc chuyện gì đã xảy ra
+- 「【人前で*あがる*】」と彼は言った。 — Anh ấy nói “Hồi hộp trước đám đông”. — hồi hộp trước đám đông
+- 「【*結果*を急いで*あせる*】」と彼は言った。 — Anh ấy nói “Sốt ruột vì muốn có kết quả sớm”. — sốt ruột vì muốn có kết quả sớm
+- 「【落ち着かず*そわそわ*する】」と彼は言った。 — Anh ấy nói “Bồn chồn không yên”. — bồn chồn không yên
+- 「【*機嫌*がいい】」と彼は言った。 — Anh ấy nói “Tâm trạng vui vẻ”. — tâm trạng vui vẻ
+- 「【一人でも*平気*だ】」と彼は言った。 — Anh ấy nói “Một mình cũng không sao”. — một mình cũng không sao
+- 「【*本気*で*考える*】」と彼は言った。 — Anh ấy nói “Suy nghĩ nghiêm túc”. — suy nghĩ nghiêm túc
+- 「【*迷い*が消える】」と彼は言った。 — Anh ấy nói “Hết phân vân”. — hết phân vân
+- 「【*涙*を流す】」と彼は言った。 — Anh ấy nói “Rơi nước mắt”. — rơi nước mắt
+- 「【*戦争*を*憎む*】」と彼は言った。 — Anh ấy nói “Căm ghét chiến tranh”. — căm ghét chiến tranh
+- 「【*カウンセリング*を受ける】」と彼は言った。 — Anh ấy nói “Đi tư vấn tâm lý”. — đi tư vấn tâm lý
+- 「【気分が*すっきりと**晴れる*】」と彼は言った。 — Anh ấy nói “Tâm trạng nhẹ nhõm hẳn”. — tâm trạng nhẹ nhõm hẳn
+- 「【*外見*で判断する】」と彼は言った。 — Anh ấy nói “Đánh giá qua vẻ bề ngoài”. — đánh giá qua vẻ bề ngoài
+- 「【シャワーを浴びて*さっぱり*する】」と彼は言った。 — Anh ấy nói “Tắm xong thấy sảng khoái”. — tắm xong thấy sảng khoái
+- 「【*にっこりと*笑う】」と彼は言った。 — Anh ấy nói “Mỉm cười”. — mỉm cười
+- 「【*にこにこ*笑う】」と彼は言った。 — Anh ấy nói “Cười tươi”. — cười tươi
+- 「【*いきいきと*働く】」と彼は言った。 — Anh ấy nói “Làm việc đầy sức sống”. — làm việc đầy sức sống
+- 「【英語を*ぺらぺらと*話す】」と彼は言った。 — Anh ấy nói “Nói tiếng Anh trôi chảy”. — nói tiếng Anh trôi chảy
+- 「【赤い服が*目立つ*】」と彼は言った。 — Anh ấy nói “Áo đỏ nổi bật”. — áo đỏ nổi bật
+- 「【夜空の*星*がきらきら輝く】」と彼は言った。 — Anh ấy nói “Sao trời đêm lấp lánh”. — sao trời đêm lấp lánh
+- 「【床が*ぴかぴかと*光る】」と彼は言った。 — Anh ấy nói “Sàn nhà sáng bóng”. — sàn nhà sáng bóng
+- 「【意見が*異なる*】」と彼は言った。 — Anh ấy nói “Ý kiến khác nhau”. — ý kiến khác nhau
+- 「【*ぼんやりと**考える*】」と彼は言った。 — Anh ấy nói “Suy nghĩ vẩn vơ”. — suy nghĩ vẩn vơ
+- 「【水を*多め*に入れる】」と彼は言った。 — Anh ấy nói “Cho hơi nhiều nước”. — cho hơi nhiều nước
+- 「【時間が*たっぷりと*ある】」と彼は言った。 — Anh ấy nói “Có dư dả thời gian”. — có dư dả thời gian
+- 「【*多少*時間が*かかる*】」と彼は言った。 — Anh ấy nói “Mất chút thời gian”. — mất chút thời gian
+- 「【*それほど*難しくない】」と彼は言った。 — Anh ấy nói “Không khó đến thế”. — không khó đến thế
+- 「【服が*縮む*】」と彼は言った。 — Anh ấy nói “Quần áo bị co”. — quần áo bị co
+- 「【*お金持ち*になる】」と彼は言った。 — Anh ấy nói “Trở nên giàu có”. — trở nên giàu có
+- 「【*貧乏*な暮らしをする】」と彼は言った。 — Anh ấy nói “Sống nghèo khó”. — sống nghèo khó
+- 「【*パワー*が*あふれる*】」と彼は言った。 — Anh ấy nói “Tràn đầy năng lượng”. — tràn đầy năng lượng
+- 「【天気が*くずれる*】」と彼は言った。 — Anh ấy nói “Thời tiết xấu đi”. — thời tiết xấu đi
+- 「【十時*前後*に着く】」と彼は言った。 — Anh ấy nói “Đến vào khoảng mười giờ”. — đến vào khoảng mười giờ
+- 「【夢を*語る*】」と彼は言った。 — Anh ấy nói “Kể về ước mơ”. — kể về ước mơ
+- 「【*片方*を*なくす*】」と彼は言った。 — Anh ấy nói “Làm mất một chiếc”. — làm mất một chiếc
+- 「【母の*代わり*に行く】」と彼は言った。 — Anh ấy nói “Đi thay mẹ”. — đi thay mẹ
+- 「【*成長*を*期待*する】」と彼は言った。 — Anh ấy nói “Mong đợi sự trưởng thành”. — mong đợi sự trưởng thành
+- 「【色を*区別*する】」と彼は言った。 — Anh ấy nói “Phân biệt màu sắc”. — phân biệt màu sắc
+- 「【人を*差別*するのはよくない】」と彼は言った。 — Anh ấy nói “Phân biệt đối xử là không tốt”. — phân biệt đối xử là không tốt
+- 「【*ジェスチャー*で*伝える*】」と彼は言った。 — Anh ấy nói “Truyền đạt bằng cử chỉ”. — truyền đạt bằng cử chỉ
+- 「【*結果*を*通知*する】」と彼は言った。 — Anh ấy nói “Thông báo kết quả”. — thông báo kết quả
+- 「【紙を*ひっくり返す*】」と彼は言った。 — Anh ấy nói “Lật ngược tờ giấy”. — lật ngược tờ giấy
+- 「【同じ話に*うんざり*する】」と彼は言った。 — Anh ấy nói “Chán ngấy câu chuyện lặp lại”. — chán ngấy câu chuyện lặp lại
+- 「【*うっとり*聞く】」と彼は言った。 — Anh ấy nói “Nghe say mê”. — nghe say mê
+- 「【*はらはら*しながら*待つ*】」と彼は言った。 — Anh ấy nói “Thấp thỏm chờ đợi”. — thấp thỏm chờ đợi
+- 「【寒くて*ぞくぞく*する】」と彼は言った。 — Anh ấy nói “Lạnh run người”. — lạnh run người
+- 「【気分が*すっきり*する】」と彼は言った。 — Anh ấy nói “Cảm thấy nhẹ nhõm”. — cảm thấy nhẹ nhõm
+- 「【*はっと*気づく】」と彼は言った。 — Anh ấy nói “Giật mình nhận ra”. — giật mình nhận ra
+- 「【物音に*ぎょっと*する】」と彼は言った。 — Anh ấy nói “Giật bắn vì tiếng động”. — giật bắn vì tiếng động
+- 「【心が*うきうき*する】」と彼は言った。 — Anh ấy nói “Lòng vui phơi phới”. — lòng vui phơi phới
+- 「【*いそいそ*と出かける】」と彼は言った。 — Anh ấy nói “Hớn hở đi ra ngoài”. — hớn hở đi ra ngoài
+- 「【*おどおど*答える】」と彼は言った。 — Anh ấy nói “Rụt rè trả lời”. — rụt rè trả lời
+- 「【いつも*びくびく*する】」と彼は言った。 — Anh ấy nói “Lúc nào cũng nơm nớp lo sợ”. — lúc nào cũng nơm nớp lo sợ
+- 「【困って*おろおろ*する】」と彼は言った。 — Anh ấy nói “Hoảng hốt vì gặp khó khăn”. — hoảng hốt vì gặp khó khăn
+- 「【駅で*まごまご*する】」と彼は言った。 — Anh ấy nói “Lúng túng ở ga”. — lúng túng ở ga
+- 「【*あたふた**支度*する】」と彼は言った。 — Anh ấy nói “Cuống cuồng chuẩn bị”. — cuống cuồng chuẩn bị
+- 「【*失敗*を*くよくよ**悩む*】」と彼は言った。 — Anh ấy nói “Nghĩ mãi về thất bại”. — nghĩ mãi về thất bại
+- 「【恥ずかしくて*もじもじ*する】」と彼は言った。 — Anh ấy nói “Ngượng ngùng bẽn lẽn”. — ngượng ngùng bẽn lẽn
+- 「【*負け*て*しょんぼり*する】」と彼は言った。 — Anh ấy nói “Thua nên ủ rũ”. — thua nên ủ rũ
+- 「【*ぼんやり*空を*見る*】」と彼は言った。 — Anh ấy nói “Lơ đãng nhìn trời”. — lơ đãng nhìn trời
+- 「【*けろりと*している】」と彼は言った。 — Anh ấy nói “Tỉnh bơ như không”. — tỉnh bơ như không
+- 「【まだ*ぴんぴん*している】」と彼は言った。 — Anh ấy nói “Vẫn khỏe như vâm”. — vẫn khỏe như vâm
+- 「【*だらだら**過ごす*】」と彼は言った。 — Anh ấy nói “Sống uể oải”. — sống uể oải
+- 「【*ぐずぐず*しないで】」と彼は言った。 — Anh ấy nói “Đừng chần chừ”. — đừng chần chừ
+- 「【*よろよろ*歩く】」と彼は言った。 — Anh ấy nói “Đi loạng choạng”. — đi loạng choạng
+- 「【お腹が*ぺこぺこ*だ】」と彼は言った。 — Anh ấy nói “Bụng đói cồn cào”. — bụng đói cồn cào
+- 「【のどが*からから*だ】」と彼は言った。 — Anh ấy nói “Cổ họng khô khốc”. — cổ họng khô khốc
+- 「【頭が*ふらふら*する】」と彼は言った。 — Anh ấy nói “Đầu óc choáng váng”. — đầu óc choáng váng
+- 「【仕事で*くたくた*だ】」と彼は言った。 — Anh ấy nói “Kiệt sức vì công việc”. — kiệt sức vì công việc
+- 「【足が*がくがく*する】」と彼は言った。 — Anh ấy nói “Chân run lẩy bẩy”. — chân run lẩy bẩy
+- 「【*じっと*見つめる】」と彼は言った。 — Anh ấy nói “Nhìn chăm chú”. — nhìn chăm chú
+- 「【*じろじろ**見る*】」と彼は言った。 — Anh ấy nói “Nhìn chằm chằm”. — nhìn chằm chằm
+- 「【*ぺらぺら*しゃべる】」と彼は言った。 — Anh ấy nói “Nói huyên thuyên”. — nói huyên thuyên
+- 「【*すらすら*読める】」と彼は言った。 — Anh ấy nói “Đọc được trôi chảy”. — đọc được trôi chảy
+- 「【*ぶうぶう**文句*を言う】」と彼は言った。 — Anh ấy nói “Cằn nhằn phàn nàn”. — cằn nhằn phàn nàn
+- 「【*ぐるぐる*回る】」と彼は言った。 — Anh ấy nói “Quay vòng vòng”. — quay vòng vòng
+- 「【*げらげら*笑う】」と彼は言った。 — Anh ấy nói “Cười ha hả”. — cười ha hả
+- 「【寒さで*ぶるぶる*震える】」と彼は言った。 — Anh ấy nói “Run cầm cập vì lạnh”. — run cầm cập vì lạnh
+- 「【*ごしごし**こする*】」と彼は言った。 — Anh ấy nói “Chà xát thật mạnh”. — chà xát thật mạnh
+- 「【*さっさと**帰る*】」と彼は言った。 — Anh ấy nói “Nhanh chóng về nhà”. — nhanh chóng về nhà
+- 「【*さっと*立つ】」と彼は言った。 — Anh ấy nói “Đứng phắt dậy”. — đứng phắt dậy
+- 「【*せっせと*働く】」と彼は言った。 — Anh ấy nói “Chăm chỉ làm việc”. — chăm chỉ làm việc
+- 「【*こつこつ*勉強する】」と彼は言った。 — Anh ấy nói “Kiên trì học từng chút”. — kiên trì học từng chút
+- 「【*てきぱき*働く】」と彼は言った。 — Anh ấy nói “Làm việc nhanh nhẹn”. — làm việc nhanh nhẹn
+- 「【*きっぱり**断る*】」と彼は言った。 — Anh ấy nói “Từ chối dứt khoát”. — từ chối dứt khoát
+- 「【*ちゃんと*聞く】」と彼は言った。 — Anh ấy nói “Lắng nghe đàng hoàng”. — lắng nghe đàng hoàng
+- 「【*ちゃっかり*席を*取る*】」と彼は言った。 — Anh ấy nói “Tranh thủ giữ chỗ”. — tranh thủ giữ chỗ
+- 「【*のろのろ**進む*】」と彼は言った。 — Anh ấy nói “Tiến chậm chạp”. — tiến chậm chạp
+- 「【*ぐんぐん**育つ*】」と彼は言った。 — Anh ấy nói “Lớn nhanh như thổi”. — lớn nhanh như thổi
+- 「【*めきめき*上達する】」と彼は言った。 — Anh ấy nói “Tiến bộ rõ rệt”. — tiến bộ rõ rệt
+- 「【*ぼつぼつ*始める】」と彼は言った。 — Anh ấy nói “Bắt đầu dần”. — bắt đầu dần
+- 「【人が*どっと*押し*寄せる*】」と彼は言った。 — Anh ấy nói “Mọi người ùa đến”. — mọi người ùa đến
+- 「【*夜空*の*星*が*きらきら**輝く*】」と彼は言った。 — Anh ấy nói “Sao trên trời đêm lấp lánh”. — sao trên trời đêm lấp lánh
+- 「【靴が*ぴかぴか*だ】」と彼は言った。 — Anh ấy nói “Giày sáng bóng”. — giày sáng bóng
+- 「【窓が*がたがた**鳴る*】」と彼は言った。 — Anh ấy nói “Cửa sổ kêu lạch cạch”. — cửa sổ kêu lạch cạch
+- 「【舟が*ゆらゆら**揺れる*】」と彼は言った。 — Anh ấy nói “Thuyền đung đưa nhè nhẹ”. — thuyền đung đưa nhè nhẹ
+- 「【水が*ちょろちょろ**流れる*】」と彼は言った。 — Anh ấy nói “Nước chảy thành dòng nhỏ”. — nước chảy thành dòng nhỏ
+- 「【汗が*たらたら**流れる*】」と彼は言った。 — Anh ấy nói “Mồ hôi chảy ròng ròng”. — mồ hôi chảy ròng ròng
+- 「【水が*ぽたぽた*落ちる】」と彼は言った。 — Anh ấy nói “Nước nhỏ từng giọt”. — nước nhỏ từng giọt
+- 「【涙が*ぽろぽろ*落ちる】」と彼は言った。 — Anh ấy nói “Nước mắt rơi lã chã”. — nước mắt rơi lã chã
+- 「【雨が*ぱらぱら*降る】」と彼は言った。 — Anh ấy nói “Mưa lác đác”. — mưa lác đác
+- 「【枝を*ぽきぽき*折る】」と彼は言った。 — Anh ấy nói “Bẻ cành cây răng rắc”. — bẻ cành cây răng rắc
+- 「【雨が*ざあざあ*降る】」と彼は言った。 — Anh ấy nói “Mưa ào ào”. — mưa ào ào
+- 「【紙を*びりびり**破る*】」と彼は言った。 — Anh ấy nói “Xé giấy soàn soạt”. — xé giấy soàn soạt
+- 「【雷が*ごろごろ**鳴る*】」と彼は言った。 — Anh ấy nói “Sấm rền vang”. — sấm rền vang
+- 「【泡が*ぶくぶく*出る】」と彼は言った。 — Anh ấy nói “Bọt sủi ùng ục”. — bọt sủi ùng ục
+- 「【意見が*ばらばら*だ】」と彼は言った。 — Anh ấy nói “Ý kiến rời rạc”. — ý kiến rời rạc
+- 「【部屋が*めちゃくちゃ*だ】」と彼は言った。 — Anh ấy nói “Phòng tan hoang”. — phòng tan hoang
+- 「【机の上が*ごちゃごちゃ*だ】」と彼は言った。 — Anh ấy nói “Trên bàn bừa bộn”. — trên bàn bừa bộn
+- 「【道が*でこぼこ*だ】」と彼は言った。 — Anh ấy nói “Đường gồ ghề”. — đường gồ ghề
+- 「【紙が*くしゃくしゃ*だ】」と彼は言った。 — Anh ấy nói “Giấy nhăn nhúm”. — giấy nhăn nhúm
+- 「【靴が*ぼろぼろ*だ】」と彼は言った。 — Anh ấy nói “Giày rách tả tơi”. — giày rách tả tơi
+- 「【雨で*びしょびしょ*だ】」と彼は言った。 — Anh ấy nói “Ướt sũng vì mưa”. — ướt sũng vì mưa
+- 「【スープが*どろどろ*だ】」と彼は言った。 — Anh ấy nói “Súp sền sệt”. — súp sền sệt
+- 「【パンが*こちこち*だ】」と彼は言った。 — Anh ấy nói “Bánh mì cứng đờ”. — bánh mì cứng đờ
+- 「【肌が*かさかさ*だ】」と彼は言った。 — Anh ấy nói “Da khô ráp”. — da khô ráp
+- 「【*あっさり*した味だ】」と彼は言った。 — Anh ấy nói “Vị thanh đạm”. — vị thanh đạm
+- 「【*さっぱり*した味だ】」と彼は言った。 — Anh ấy nói “Vị thanh mát”. — vị thanh mát
+- 「【*こってり*したスープだ】」と彼は言った。 — Anh ấy nói “Súp đậm đà béo ngậy”. — súp đậm đà béo ngậy
+- 「【*からっと**晴れる*】」と彼は言った。 — Anh ấy nói “Trời nắng ráo”. — trời nắng ráo
+- 「【*ぴりっと*辛い】」と彼は言った。 — Anh ấy nói “Cay nhẹ đầu lưỡi”. — cay nhẹ đầu lưỡi
+- 「【納豆が*ねばねば*する】」と彼は言った。 — Anh ấy nói “Đậu lên men dính nhớt”. — đậu lên men dính nhớt
+- 「【魚が*ぬるぬる*する】」と彼は言った。 — Anh ấy nói “Cá trơn nhớt”. — cá trơn nhớt
+- 「【手が*べたべた*する】」と彼は言った。 — Anh ấy nói “Tay dính bết”. — tay dính bết
+- 「【部屋が*じめじめ*する】」と彼は言った。 — Anh ấy nói “Phòng ẩm thấp”. — phòng ẩm thấp
+- 「【熱気が*むんむん*する】」と彼は言った。 — Anh ấy nói “Hơi nóng hầm hập”. — hơi nóng hầm hập
+- 「【*表面*が*ざらざら*する】」と彼は言った。 — Anh ấy nói “Bề mặt sần sùi”. — bề mặt sần sùi
+- 「【床が*つるつる*する】」と彼は言った。 — Anh ấy nói “Sàn trơn nhẵn”. — sàn trơn nhẵn
+- 「【岩が*ごつごつ*している】」と彼は言った。 — Anh ấy nói “Đá thô ráp”. — đá thô ráp
+- 「【パンが*ふわふわ*だ】」と彼は言った。 — Anh ấy nói “Bánh mì mềm xốp”. — bánh mì mềm xốp
+- 「【麺が*ぐにゃぐにゃ*だ】」と彼は言った。 — Anh ấy nói “Sợi mì mềm nhũn”. — sợi mì mềm nhũn
+- 「【時間が*たっぷり*ある】」と彼は言った。 — Anh ấy nói “Có dư dả thời gian”. — có dư dả thời gian
+- 「【*うんと*練習する】」と彼は言った。 — Anh ấy nói “Luyện tập rất nhiều”. — luyện tập rất nhiều
+- 「【店が*ずらり*と並ぶ】」と彼は言った。 — Anh ấy nói “Cửa hàng xếp thành dãy dài”. — cửa hàng xếp thành dãy dài
+- 「【*どっしり*した机だ】」と彼は言った。 — Anh ấy nói “Bàn to chắc nặng”. — bàn to chắc nặng
+- 「【*電車*が*がらがら*だ】」と彼は言った。 — Anh ấy nói “Tàu vắng tanh”. — tàu vắng tanh
+- つばめが【地面*すれすれ*を*飛ぶ*】。 — Chim én bay sát mặt đất. — bay sát mặt đất
+- 「【ズボンが*だぶだぶ*だ】」と彼は言った。 — Anh ấy nói “Quần rộng thùng thình”. — quần rộng thùng thình
+- 時々、【犬が*ワンワン**ほえる*】ことがある。 — Thỉnh thoảng chó sủa gâu gâu. — chó sủa gâu gâu
+- 時々、【星が*キラキラ*光る】ことがある。 — Thỉnh thoảng sao lấp lánh. — sao lấp lánh
+- 時々、【雨が*ザーザー*降る】ことがある。 — Thỉnh thoảng mưa xối xả. — mưa xối xả
+- 時々、【雷が*ゴロゴロ**鳴る*】ことがある。 — Thỉnh thoảng sấm rền vang. — sấm rền vang
+- 私は【旗を*たかだか*と掲げる】。 — Tôi giương cờ lên cao. — giương cờ lên cao
+- 私は【*こわごわ*中を*見る*】。 — Tôi rụt rè nhìn vào trong. — rụt rè nhìn vào trong
+- 私は【*あつあつ*の料理を食べる】。 — Tôi ăn món nóng hổi. — ăn món nóng hổi
+- 私は【*のびのび**暮らす*】。 — Tôi sống thoải mái. — sống thoải mái
+- 私は【*はればれ*した気分になった】。 — Tôi cảm thấy khoan khoái. — cảm thấy khoan khoái
+- 私は【*とびとび*に読む】。 — Tôi đọc cách quãng. — đọc cách quãng
+- 私は【*ちょっと*休む】。 — Tôi nghỉ một lát. — nghỉ một lát
+- 私は【駅の*八百屋*に行く】。 — Tôi đi đến hàng rau ở ga. — đi đến hàng rau ở ga
+- 私は【*通路側*に*座る*】。 — Tôi ngồi bên lối đi. — ngồi bên lối đi
+- 私は【*電車*で*うとうと*する】。 — Tôi ngủ gà gật trên tàu. — ngủ gà gật trên tàu
+- 私は【時間を*正確*に*測る*】。 — Tôi đo thời gian chính xác. — đo thời gian chính xác
+- 私は【*おしゃれ*を楽しむ】。 — Tôi thích thú với việc ăn mặc đẹp. — thích thú với việc ăn mặc đẹp
+- 私は【*上着*を*着る*】。 — Tôi mặc áo khoác. — mặc áo khoác
+- 私は【*日焼け*を*防ぐ*】。 — Tôi ngăn da cháy nắng. — ngăn da cháy nắng
+- 私は【赤ちゃんを*だっこ*する】。 — Tôi bế em bé. — bế em bé
+- 私は【大きな穴を*うめる*】。 — Tôi lấp hố lớn. — lấp hố lớn
+- 私は【空を*見上げる*】。 — Tôi ngẩng nhìn trời. — ngẩng nhìn trời
+- 私は【相手の*立場*を考える】。 — Tôi suy nghĩ từ góc độ đối phương. — suy nghĩ từ góc độ đối phương
+- 私は【*素敵な**曲*を聞く】。 — Tôi nghe bản nhạc hay. — nghe bản nhạc hay
+- 私は【*工場*に*勤める*】。 — Tôi làm việc ở nhà máy. — làm việc ở nhà máy
+- 私は【*外*で遊ぶ】。 — Tôi chơi bên ngoài. — chơi bên ngoài
+- 私は【足を*組んで**座る*】。 — Tôi ngồi bắt chéo chân. — ngồi bắt chéo chân
+- 私は【*楽器*を*弾く*】。 — Tôi chơi nhạc cụ. — chơi nhạc cụ
+- 私は【*専門家*に聞く】。 — Tôi hỏi chuyên gia. — hỏi chuyên gia
+- 私は【*薬*を飲む】。 — Tôi uống thuốc. — uống thuốc
+- 私は【機械を*扱う*】。 — Tôi vận hành máy móc. — vận hành máy móc
+- 私は【店の*前*で待つ】。 — Tôi đợi trước cửa hàng. — đợi trước cửa hàng
+- 私は【食事の*用意*をする】。 — Tôi chuẩn bị bữa ăn. — chuẩn bị bữa ăn
+- 私は【*決心*を固める】。 — Tôi củng cố quyết tâm. — củng cố quyết tâm
+- 私は【部屋の*中*に入る】。 — Tôi vào trong phòng. — vào trong phòng
+- 私は【*孫*と遊ぶ】。 — Tôi chơi cùng cháu. — chơi cùng cháu
+- 私は【*今週中*に*仕上げる*】。 — Tôi hoàn thành trong tuần này. — hoàn thành trong tuần này
+- 私は【学校の*きまり*を*守る*】。 — Tôi tuân thủ nội quy trường. — tuân thủ nội quy trường
+- 私は【*規則*を守る】。 — Tôi tuân thủ quy định. — tuân thủ quy định
+- 私は【用紙を*回収*する】。 — Tôi thu phiếu. — thu phiếu
+- 私は【*坂道*を歩く】。 — Tôi đi trên đường dốc. — đi trên đường dốc
+- 私は【*放送*を聞く】。 — Tôi nghe thông báo phát thanh. — nghe thông báo phát thanh
+- 私は【*結果*を*知らせる*】。 — Tôi báo kết quả. — báo kết quả
+- 私は【漢字に*振り仮名*をつける】。 — Tôi thêm cách đọc cho chữ Hán. — thêm cách đọc cho chữ Hán
+- 私は【子供の*成長*を*喜ぶ*】。 — Tôi vui vì con lớn lên. — vui vì con lớn lên
+- 私は【*着物*を*着る*】。 — Tôi mặc kimono. — mặc kimono
+- 私は【*参考書*を*借りる*】。 — Tôi mượn sách tham khảo. — mượn sách tham khảo
+- 私は【辞書を*使って**調べる*】。 — Tôi dùng từ điển tra cứu. — dùng từ điển tra cứu
+- 私は【*力*を合わせる】。 — Tôi chung sức. — chung sức
+- 私は【古本を*売る*】。 — Tôi bán sách cũ. — bán sách cũ
+- 私は【*展覧会*に行く】。 — Tôi đi xem triển lãm. — đi xem triển lãm
+- 私は【*担任*の先生を*訪ねる*】。 — Tôi đến thăm giáo viên chủ nhiệm. — đến thăm giáo viên chủ nhiệm
+- 私は【*目標*を立てる】。 — Tôi đặt mục tiêu. — đặt mục tiêu
+- 私は【*美容院*で髪を*切る*】。 — Tôi cắt tóc ở tiệm. — cắt tóc ở tiệm
+- 私は【*割引券*を*使う*】。 — Tôi dùng phiếu giảm giá. — dùng phiếu giảm giá
+- 私は【*折り紙*で鶴を折る】。 — Tôi gấp hạc bằng giấy origami. — gấp hạc bằng giấy origami
+- 私は【*曜日*を*確認*する】。 — Tôi kiểm tra thứ trong tuần. — kiểm tra thứ trong tuần
+- 私は【*お花*を飾る】。 — Tôi trang trí bằng hoa. — trang trí bằng hoa
+- 私は【*日本料理*を習う】。 — Tôi học nấu món Nhật. — học nấu món Nhật
+- 私は【*留学生*を*迎える*】。 — Tôi đón du học sinh. — đón du học sinh
+- 私は【*消費期限*を*確かめる*】。 — Tôi kiểm tra hạn sử dụng. — kiểm tra hạn sử dụng
+- 私は【*身分*を*証明*する】。 — Tôi chứng minh danh tính. — chứng minh danh tính
+- 私は【*窓*を閉める】。 — Tôi đóng cửa sổ. — đóng cửa sổ
+- 私は【ごみを*捨てる*】。 — Tôi vứt rác. — vứt rác
+- 私は【*郵便局*に*寄る*】。 — Tôi ghé bưu điện. — ghé bưu điện
+- 私は【鉛筆を*削る*】。 — Tôi gọt bút chì. — gọt bút chì
+- 私は【レモンを*絞る*】。 — Tôi vắt chanh. — vắt chanh
+- 私は【授業の*復習*をする】。 — Tôi ôn lại bài học. — ôn lại bài học
+- 私は【*クイズ*に答える】。 — Tôi trả lời câu đố. — trả lời câu đố
+- 私は【仕事を*引き受ける*】。 — Tôi nhận việc. — nhận việc
+- 私は【本を*大事に*する】。 — Tôi giữ gìn sách. — giữ gìn sách
+- 私は【*保証人*になる】。 — Tôi làm người bảo lãnh. — làm người bảo lãnh
+- 友達と【*移した*家具】について話した。 — Tôi đã nói chuyện với bạn về đồ nội thất đã chuyển. — đồ nội thất đã chuyển
+- 友達と【*半日*の*休み*】について話した。 — Tôi đã nói chuyện với bạn về nửa ngày nghỉ. — nửa ngày nghỉ
+- 友達と【*年中*無休の店】について話した。 — Tôi đã nói chuyện với bạn về cửa hàng mở cửa quanh năm. — cửa hàng mở cửa quanh năm
+- 友達と【*毎*週の予定】について話した。 — Tôi đã nói chuyện với bạn về lịch hằng tuần. — lịch hằng tuần
+- 友達と【*両*チームの成績】について話した。 — Tôi đã nói chuyện với bạn về thành tích hai đội. — thành tích hai đội
+- 友達と【*各*クラスの代表】について話した。 — Tôi đã nói chuyện với bạn về đại diện mỗi lớp. — đại diện mỗi lớp
+- 友達と【*短気*な*性格*】について話した。 — Tôi đã nói chuyện với bạn về tính cách nóng nảy. — tính cách nóng nảy
+- 友達と【*昨日**読んだ*本】について話した。 — Tôi đã nói chuyện với bạn về cuốn sách đã đọc hôm qua. — cuốn sách đã đọc hôm qua
+- 友達と【自分で*書いた**作文*】について話した。 — Tôi đã nói chuyện với bạn về bài văn tự viết. — bài văn tự viết
+- 友達と【今日*覚えた**単語*】について話した。 — Tôi đã nói chuyện với bạn về từ mới học hôm nay. — từ mới học hôm nay
+- 友達と【学校からの*お知らせ*】について話した。 — Tôi đã nói chuyện với bạn về thông báo từ trường. — thông báo từ trường
+- 友達と【*息子*の将来】について話した。 — Tôi đã nói chuyện với bạn về tương lai của con trai. — tương lai của con trai
+- 友達と【*沖縄*の*気候*】について話した。 — Tôi đã nói chuyện với bạn về khí hậu Okinawa. — khí hậu Okinawa
+- 友達と【*苦手*な料理】について話した。 — Tôi đã nói chuyện với bạn về món ăn mình không thích. — món ăn mình không thích
+- 友達と【机の*下*の*箱*】について話した。 — Tôi đã nói chuyện với bạn về chiếc hộp dưới bàn. — chiếc hộp dưới bàn
+- 友達と【屋根の*上*の猫】について話した。 — Tôi đã nói chuyện với bạn về con mèo trên mái nhà. — con mèo trên mái nhà
+- 友達と【*娘*の夢】について話した。 — Tôi đã nói chuyện với bạn về ước mơ của con gái. — ước mơ của con gái
+- 友達と【十人*以上*の*団体*】について話した。 — Tôi đã nói chuyện với bạn về đoàn từ mười người trở lên. — đoàn từ mười người trở lên
+- 友達と【*葉書*を*二枚*買う*方法*】について話した。 — Tôi đã nói chuyện với bạn về cách mua hai tấm bưu thiếp. — cách mua hai tấm bưu thiếp
+- 友達と【本当の*価値*】について話した。 — Tôi đã nói chuyện với bạn về giá trị thực. — giá trị thực
+- 友達と【*卒業*後の*進路*】について話した。 — Tôi đã nói chuyện với bạn về hướng đi sau tốt nghiệp. — hướng đi sau tốt nghiệp
+- 友達と【次の*クラス会*】について話した。 — Tôi đã nói chuyện với bạn về buổi họp lớp tới. — buổi họp lớp tới
+- 友達と【高校の*同級生*】について話した。 — Tôi đã nói chuyện với bạn về bạn cùng lớp thời cấp ba. — bạn cùng lớp thời cấp ba
+- 友達と【*電気製品*の使い方】について話した。 — Tôi đã nói chuyện với bạn về cách dùng đồ điện. — cách dùng đồ điện
+- 友達と【*以前*の*職場*】について話した。 — Tôi đã nói chuyện với bạn về nơi làm việc trước đây. — nơi làm việc trước đây
+- 友達と【*複雑*な事情】について話した。 — Tôi đã nói chuyện với bạn về tình hình phức tạp. — tình hình phức tạp
+- 友達と【*女性客*の*好み*】について話した。 — Tôi đã nói chuyện với bạn về sở thích của khách nữ. — sở thích của khách nữ
+- 友達と【授業の*間*の休憩】について話した。 — Tôi đã nói chuyện với bạn về giờ nghỉ giữa các tiết học. — giờ nghỉ giữa các tiết học
+- 友達と【*緑*の多い町】について話した。 — Tôi đã nói chuyện với bạn về thị trấn nhiều cây xanh. — thị trấn nhiều cây xanh
+- 友達と【*青*と*紫*の違い】について話した。 — Tôi đã nói chuyện với bạn về sự khác nhau giữa xanh lam và tím. — sự khác nhau giữa xanh lam và tím
+- 友達と【日本の*茶*】について話した。 — Tôi đã nói chuyện với bạn về trà Nhật Bản. — trà Nhật Bản
+- 友達と【*珍しい*動物】について話した。 — Tôi đã nói chuyện với bạn về động vật hiếm gặp. — động vật hiếm gặp
+- 友達と【*優しい*先生】について話した。 — Tôi đã nói chuyện với bạn về giáo viên dịu dàng. — giáo viên dịu dàng
+- 友達と【会議*室*の場所】について話した。 — Tôi đã nói chuyện với bạn về vị trí phòng họp. — vị trí phòng họp
+- 友達と【今夜の*宿*】について話した。 — Tôi đã nói chuyện với bạn về chỗ trọ đêm nay. — chỗ trọ đêm nay
+- 友達と【外国からの*郵便*】について話した。 — Tôi đã nói chuyện với bạn về thư từ nước ngoài. — thư từ nước ngoài
+- 友達と【*メンバー**チェンジ*】について話した。 — Tôi đã nói chuyện với bạn về việc thay thành viên. — việc thay thành viên
+- 友達と【焼き肉の*食べ放題*】について話した。 — Tôi đã nói chuyện với bạn về suất thịt nướng ăn không giới hạn. — suất thịt nướng ăn không giới hạn
+- 友達と【先生*に対して*の*礼儀*】について話した。 — Tôi đã nói chuyện với bạn về lễ phép đối với thầy cô. — lễ phép đối với thầy cô
+- 「【家で*過ごしました*】」と彼は言った。 — Anh ấy nói “Tôi đã ở nhà”. — tôi đã ở nhà
+- 「【この道具を*愛用して*います】」と彼は言った。 — Anh ấy nói “Tôi hay dùng dụng cụ này”. — tôi hay dùng dụng cụ này
+- 「【*大切*に*扱って*ください】」と彼は言った。 — Anh ấy nói “Xin hãy sử dụng cẩn thận”. — xin hãy sử dụng cẩn thận
+- 「【ごみを*拾って*ください】」と彼は言った。 — Anh ấy nói “Xin hãy nhặt rác”. — xin hãy nhặt rác
+- 「【*約*三時間かかる】」と彼は言った。 — Anh ấy nói “Mất khoảng ba giờ”. — mất khoảng ba giờ
+- 「【傘を*持って*いく】」と彼は言った。 — Anh ấy nói “Mang ô đi”. — mang ô đi
+- 「【今は*電話中*です】」と彼は言った。 — Anh ấy nói “Hiện đang nghe điện thoại”. — hiện đang nghe điện thoại
+- 「【歩くと*疲れる*】」と彼は言った。 — Anh ấy nói “Đi bộ thì mệt”. — đi bộ thì mệt
+- 「【料理が*たくさん残っている*】」と彼は言った。 — Anh ấy nói “Còn thừa nhiều thức ăn”. — còn thừa nhiều thức ăn
+- 「【*ほかの人に頼まれた*仕事だ】」と彼は言った。 — Anh ấy nói “Đây là việc người khác nhờ”. — đây là việc người khác nhờ
+- 「【すぐ*怒る*人だ】」と彼は言った。 — Anh ấy nói “Đó là người dễ nổi nóng”. — đó là người dễ nổi nóng
+- 「【*今にも*雨が降りそうだ】」と彼は言った。 — Anh ấy nói “Trời có vẻ sắp mưa”. — trời có vẻ sắp mưa
+- 「【骨が*折れたと思います*】」と彼は言った。 — Anh ấy nói “Tôi nghĩ xương đã gãy”. — tôi nghĩ xương đã gãy
+- 「【すぐ*知らせて*ください】」と彼は言った。 — Anh ấy nói “Xin báo ngay”. — xin báo ngay
+- 「【*休み*の*間中*働いた】」と彼は言った。 — Anh ấy nói “Đã làm việc suốt kỳ nghỉ”. — đã làm việc suốt kỳ nghỉ
+- 「【夜に*帰ってくる*】」と彼は言った。 — Anh ấy nói “Tối sẽ về”. — tối sẽ về
+- 「【まだ*帰ってこない*】」と彼は言った。 — Anh ấy nói “Vẫn chưa về”. — vẫn chưa về
+- 「【客が*帰っていかない*】」と彼は言った。 — Anh ấy nói “Khách không chịu ra về”. — khách không chịu ra về
+- 「【父は*帰ってこなかった*】」と彼は言った。 — Anh ấy nói “Bố đã không về”. — bố đã không về
+- 「【客は*帰っていかなかった*】」と彼は言った。 — Anh ấy nói “Khách đã không ra về”. — khách đã không ra về
+- 「【何が*見たいでしょうか*】」と彼は言った。 — Anh ấy nói “Quý vị muốn xem gì”. — quý vị muốn xem gì
+- 「【中を*見てもよろしいでしょうか*】」と彼は言った。 — Anh ấy nói “Tôi xem bên trong có được không ạ”. — tôi xem bên trong có được không ạ
+- 「【この映画を*見たらいかがですか*】」と彼は言った。 — Anh ấy nói “Xem thử phim này thì sao”. — xem thử phim này thì sao
+- 「【*作文*を*見ていただけませんか*】」と彼は言った。 — Anh ấy nói “Thầy xem giúp em bài văn được không”. — thầy xem giúp em bài văn được không
+- 「【問題が*解けない*】」と彼は言った。 — Anh ấy nói “Không giải được bài”. — không giải được bài
+- 「【私には*解けないに違いない*】」と彼は言った。 — Anh ấy nói “Chắc chắn tôi không giải được”. — chắc chắn tôi không giải được
+- 「【この謎は*解くことができない*】」と彼は言った。 — Anh ấy nói “Không thể giải được bí ẩn này”. — không thể giải được bí ẩn này
+- 「【*自動*で閉まる*ようになっています*】」と彼は言った。 — Anh ấy nói “Được thiết kế để tự đóng lại”. — được thiết kế để tự đóng lại
+- 「【花を*あげたらどう*】」と彼は言った。 — Anh ấy nói “Tặng hoa thử xem sao”. — tặng hoa thử xem sao
+- 「【パンを*買って*きて】」と彼は言った。 — Anh ấy nói “Mua bánh mì mang về nhé”. — mua bánh mì mang về nhé
+- 「【先生に*なれただろうけど*諦めた】」と彼は言った。 — Anh ấy nói “Có lẽ đã có thể làm giáo viên nhưng tôi đã từ bỏ”. — có lẽ đã có thể làm giáo viên nhưng tôi đã từ bỏ
+- 「【*無理に**やらせるつもりじゃない*】」と彼は言った。 — Anh ấy nói “Tôi không định ép ai làm”. — tôi không định ép ai làm
+- 「【意味が*わかる*】」と彼は言った。 — Anh ấy nói “Hiểu nghĩa”. — hiểu nghĩa
+- 「【誰でも*失敗*する*ものだ*】」と彼は言った。 — Anh ấy nói “Ai cũng có lúc thất bại”. — ai cũng có lúc thất bại
+- 「【去年*と比べて**安い*】」と彼は言った。 — Anh ấy nói “Rẻ hơn so với năm ngoái”. — rẻ hơn so với năm ngoái
+- 「【*何を*買いますか】」と彼は言った。 — Anh ấy nói “Bạn mua gì vậy”. — bạn mua gì vậy
+- 「【*間違い*に*気がついたのです*】」と彼は言った。 — Anh ấy nói “Tôi đã nhận ra lỗi”. — tôi đã nhận ra lỗi
+- 「【後で*気がついたことでした*】」と彼は言った。 — Anh ấy nói “Đó là điều tôi nhận ra sau này”. — đó là điều tôi nhận ra sau này
+- 「【母が本を*買ってくれる*】」と彼は言った。 — Anh ấy nói “Mẹ mua sách cho tôi”. — mẹ mua sách cho tôi
+- 「【地元の野菜を*買うようにしたい*】」と彼は言った。 — Anh ấy nói “Tôi muốn tập mua rau địa phương”. — tôi muốn tập mua rau địa phương
+- 「【*結果*に*満足*する】」と彼は言った。 — Anh ấy nói “Hài lòng với kết quả”. — hài lòng với kết quả
+- 「【写真を*送って*ください】」と彼は言った。 — Anh ấy nói “Xin gửi ảnh”. — xin gửi ảnh
+- 「【資料を*配って*ください】」と彼は言った。 — Anh ấy nói “Xin phát tài liệu”. — xin phát tài liệu
+- 「【*荷物*を*預かって*ください】」と彼は言った。 — Anh ấy nói “Xin giữ hành lý giúp”. — xin giữ hành lý giúp
+- 「【お腹が*痛い*】」と彼は言った。 — Anh ấy nói “Đau bụng”. — đau bụng
+- 「【歯が*痛くて*眠れない】」と彼は言った。 — Anh ấy nói “Đau răng đến mức không ngủ được”. — đau răng đến mức không ngủ được
+- 「【紙を*捨てて*ください】」と彼は言った。 — Anh ấy nói “Xin bỏ tờ giấy đi”. — xin bỏ tờ giấy đi
+- 「【父に*そっくり*だ】」と彼は言った。 — Anh ấy nói “Giống bố như đúc”. — giống bố như đúc
+- 「【車輪が*回って*いる】」と彼は言った。 — Anh ấy nói “Bánh xe đang quay”. — bánh xe đang quay
+- 「【鳥が*飛んで*いる】」と彼は言った。 — Anh ấy nói “Chim đang bay”. — chim đang bay
+- 「【*転んで**けが*をした】」と彼は言った。 — Anh ấy nói “Ngã bị thương”. — ngã bị thương
+- 「【花が*散って**しま*った】」と彼は言った。 — Anh ấy nói “Hoa đã rụng hết”. — hoa đã rụng hết
+- 「【*くり返して*言う】」と彼は言った。 — Anh ấy nói “Nói lặp lại”. — nói lặp lại
+- 「【*友人*から*電話がかかる*】」と彼は言った。 — Anh ấy nói “Bạn gọi điện đến”. — bạn gọi điện đến
+- 「【*意外に**安い*】」と彼は言った。 — Anh ấy nói “Rẻ bất ngờ”. — rẻ bất ngờ
+- 「【音を*小さく*する】」と彼は言った。 — Anh ấy nói “Giảm âm lượng”. — giảm âm lượng
+- 「【声を*大きく*する】」と彼は言った。 — Anh ấy nói “Nói to hơn”. — nói to hơn
+- 「【建物が*古く*なる】」と彼は言った。 — Anh ấy nói “Tòa nhà trở nên cũ kỹ”. — tòa nhà trở nên cũ kỹ
+- 「【*新しく*店を*開く*】」と彼は言った。 — Anh ấy nói “Mở cửa hàng mới”. — mở cửa hàng mới
+- 「【*けっして*忘れません】」と彼は言った。 — Anh ấy nói “Tôi tuyệt đối không quên”. — tôi tuyệt đối không quên
+- 「【*遅れ*て*申し訳ありません*】」と彼は言った。 — Anh ấy nói “Thành thật xin lỗi vì đến muộn”. — thành thật xin lỗi vì đến muộn
+- 「【*お待たせして*すみません】」と彼は言った。 — Anh ấy nói “Xin lỗi vì để anh chị phải đợi”. — xin lỗi vì để anh chị phải đợi
+- 「【ご来店を*お待ちして*います】」と彼は言った。 — Anh ấy nói “Chúng tôi mong quý khách ghé thăm”. — chúng tôi mong quý khách ghé thăm
+- 「【先に水を*冷やしておいた*】」と彼は言った。 — Anh ấy nói “Đã làm lạnh nước trước”. — đã làm lạnh nước trước
+- 「【ここ*だけでしか*買えない】」と彼は言った。 — Anh ấy nói “Chỉ mua được ở đây”. — chỉ mua được ở đây
+- 「【今から駅に*向かってもいい*】」と彼は言った。 — Anh ấy nói “Bây giờ có thể đi đến ga”. — bây giờ có thể đi đến ga
+- 「【もう駅に*向かっているはずだ*】」と彼は言った。 — Anh ấy nói “Hẳn giờ đang trên đường đến ga”. — hẳn giờ đang trên đường đến ga
+- 「【駅に*向かっているところだ*】」と彼は言った。 — Anh ấy nói “Đang trên đường đến ga”. — đang trên đường đến ga
+- 「【*味*が薄い】」と彼は言った。 — Anh ấy nói “Vị nhạt”. — vị nhạt
+- 「【皆様も*ご存じだと思います*】」と彼は言った。 — Anh ấy nói “Tôi nghĩ quý vị cũng đã biết”. — tôi nghĩ quý vị cũng đã biết
+- 「【先生を*存じ上げています*】」と彼は言った。 — Anh ấy nói “Tôi biết thầy ấy”. — tôi biết thầy ấy
+- 「【うれしく*存じます*】」と彼は言った。 — Anh ấy nói “Tôi lấy làm vui mừng”. — tôi lấy làm vui mừng
+- 「【日本語が*上手になる*】」と彼は言った。 — Anh ấy nói “Giỏi tiếng Nhật hơn”. — giỏi tiếng Nhật hơn
+- 「【世界中で*話されている*】」と彼は言った。 — Anh ấy nói “Được nói trên toàn thế giới”. — được nói trên toàn thế giới
+- 「【駅*から*歩く】」と彼は言った。 — Anh ấy nói “Đi bộ từ ga”. — đi bộ từ ga
+- 彼はいつも【無理だ*と言う*】。 — Anh ấy luôn nói rằng không thể. — nói rằng không thể
+- 「【毎日*使います*】」と彼は言った。 — Anh ấy nói “Sử dụng hằng ngày”. — sử dụng hằng ngày
+- 「【誰が*使うのでしょう*】」と彼は言った。 — Anh ấy nói “Không biết ai sẽ dùng”. — không biết ai sẽ dùng
+- 「【自由に*使ってもいいです*】」と彼は言った。 — Anh ấy nói “Có thể tự do sử dụng”. — có thể tự do sử dụng
+- 「【いいと*思います*】」と彼は言った。 — Anh ấy nói “Tôi nghĩ là tốt”. — tôi nghĩ là tốt
+- 「【*安全*だと*思われます*】」と彼は言った。 — Anh ấy nói “Có vẻ an toàn”. — có vẻ an toàn
+- 「【行きたいと*思っています*】」と彼は言った。 — Anh ấy nói “Tôi đang có ý định đi”. — tôi đang có ý định đi
+- 「【無理だと*思っていました*】」と彼は言った。 — Anh ấy nói “Tôi từng nghĩ là không thể”. — tôi từng nghĩ là không thể
+- 友達と【目元の*しわ*】について話した。 — Tôi đã nói chuyện với bạn về nếp nhăn quanh mắt. — nếp nhăn quanh mắt
+- 友達と【青い*空*】について話した。 — Tôi đã nói chuyện với bạn về bầu trời xanh. — bầu trời xanh
+- 友達と【紙の*表*】について話した。 — Tôi đã nói chuyện với bạn về mặt trước tờ giấy. — mặt trước tờ giấy
+- 友達と【色の*統一*】について話した。 — Tôi đã nói chuyện với bạn về sự thống nhất màu sắc. — sự thống nhất màu sắc
+- 友達と【若い*世代*】について話した。 — Tôi đã nói chuyện với bạn về thế hệ trẻ. — thế hệ trẻ
+- 友達と【*世帯*の*数*】について話した。 — Tôi đã nói chuyện với bạn về số hộ gia đình. — số hộ gia đình
+- 友達と【*盛大*な*お祭り*】について話した。 — Tôi đã nói chuyện với bạn về lễ hội lớn. — lễ hội lớn
+- 友達と【鍋の*蓋*】について話した。 — Tôi đã nói chuyện với bạn về nắp nồi. — nắp nồi
+- 友達と【*過去*と*現在*】について話した。 — Tôi đã nói chuyện với bạn về quá khứ và hiện tại. — quá khứ và hiện tại
+- 友達と【家の*柱*】について話した。 — Tôi đã nói chuyện với bạn về cột nhà. — cột nhà
+- 友達と【*株*の*取引*】について話した。 — Tôi đã nói chuyện với bạn về giao dịch cổ phiếu. — giao dịch cổ phiếu
+- 友達と【木の*札*】について話した。 — Tôi đã nói chuyện với bạn về tấm thẻ gỗ. — tấm thẻ gỗ
+- 友達と【*易しい*問題】について話した。 — Tôi đã nói chuyện với bạn về bài tập dễ. — bài tập dễ
+- 友達と【背の*低い*人】について話した。 — Tôi đã nói chuyện với bạn về người thấp bé. — người thấp bé
+- 友達と【教育*改革*】について話した。 — Tôi đã nói chuyện với bạn về cải cách giáo dục. — cải cách giáo dục
+- 友達と【時間の*配分*】について話した。 — Tôi đã nói chuyện với bạn về cách phân bổ thời gian. — cách phân bổ thời gian
+- 友達と【作業の*手順*】について話した。 — Tôi đã nói chuyện với bạn về trình tự công việc. — trình tự công việc
+- 友達と【*被害*の*程度*】について話した。 — Tôi đã nói chuyện với bạn về mức độ thiệt hại. — mức độ thiệt hại
+- 友達と【仕事の*都合*】について話した。 — Tôi đã nói chuyện với bạn về điều kiện công việc. — điều kiện công việc
+- 友達と【彼の*主張*】について話した。 — Tôi đã nói chuyện với bạn về lập luận của anh ấy. — lập luận của anh ấy
+- 友達と【*恥ずかしい*経験】について話した。 — Tôi đã nói chuyện với bạn về trải nghiệm ngượng ngùng. — trải nghiệm ngượng ngùng
+- 友達と【時間の*無駄*】について話した。 — Tôi đã nói chuyện với bạn về sự lãng phí thời gian. — sự lãng phí thời gian
+- 友達と【*雨天中止*の*案内*】について話した。 — Tôi đã nói chuyện với bạn về thông báo hủy nếu trời mưa. — thông báo hủy nếu trời mưa
+- 友達と【毎朝の*習慣*】について話した。 — Tôi đã nói chuyện với bạn về thói quen mỗi sáng. — thói quen mỗi sáng
+- 友達と【*人生の大きな楽しみ*の一つ】について話した。 — Tôi đã nói chuyện với bạn về một trong những niềm vui lớn của đời người. — một trong những niềm vui lớn của đời người
+- 友達と【*自然*が*美しい国*】について話した。 — Tôi đã nói chuyện với bạn về đất nước có thiên nhiên tươi đẹp. — đất nước có thiên nhiên tươi đẹp
+- 友達と【*隣*の家】について話した。 — Tôi đã nói chuyện với bạn về ngôi nhà bên cạnh. — ngôi nhà bên cạnh
+- 友達と【駅前の*交番*】について話した。 — Tôi đã nói chuyện với bạn về đồn cảnh sát nhỏ trước ga. — đồn cảnh sát nhỏ trước ga
+- 友達と【*非常*時の対策】について話した。 — Tôi đã nói chuyện với bạn về biện pháp khi khẩn cấp. — biện pháp khi khẩn cấp
+- 友達と【母の*微笑*】について話した。 — Tôi đã nói chuyện với bạn về nụ cười của mẹ. — nụ cười của mẹ
+- 友達と【お墓*参り*】について話した。 — Tôi đã nói chuyện với bạn về việc đi viếng mộ. — việc đi viếng mộ
+- 友達と【右肩*上がり*の売上】について話した。 — Tôi đã nói chuyện với bạn về doanh thu trên đà tăng. — doanh thu trên đà tăng
+- 友達と【*衆院**選挙*】について話した。 — Tôi đã nói chuyện với bạn về cuộc bầu cử Hạ viện Nhật. — cuộc bầu cử Hạ viện Nhật
+- 友達と【お客様の*要望*】について話した。 — Tôi đã nói chuyện với bạn về nguyện vọng khách hàng. — nguyện vọng khách hàng
+- 友達と【*就職活動*の*準備*】について話した。 — Tôi đã nói chuyện với bạn về chuẩn bị tìm việc. — chuẩn bị tìm việc
+- 友達と【*退屈*な時間】について話した。 — Tôi đã nói chuyện với bạn về khoảng thời gian buồn chán. — khoảng thời gian buồn chán
+- 友達と【*勤勉*な学生】について話した。 — Tôi đã nói chuyện với bạn về sinh viên chăm chỉ. — sinh viên chăm chỉ
+- 友達と【*不便*な場所】について話した。 — Tôi đã nói chuyện với bạn về nơi bất tiện. — nơi bất tiện
+- 友達と【古い*レコード*】について話した。 — Tôi đã nói chuyện với bạn về đĩa nhạc cũ. — đĩa nhạc cũ
+- 友達と【*車内*の*マナー*】について話した。 — Tôi đã nói chuyện với bạn về phép lịch sự trên tàu. — phép lịch sự trên tàu
+- 友達と【*製品*の*改良*】について話した。 — Tôi đã nói chuyện với bạn về việc cải tiến sản phẩm. — việc cải tiến sản phẩm
+- 友達と【*新幹線*への*乗り換え*】について話した。 — Tôi đã nói chuyện với bạn về việc chuyển sang tàu cao tốc. — việc chuyển sang tàu cao tốc
+- 友達と【車の*乗り合わせ*】について話した。 — Tôi đã nói chuyện với bạn về việc đi chung xe. — việc đi chung xe
+- 友達と【*電車*の*乗り過ごし*】について話した。 — Tôi đã nói chuyện với bạn về việc đi quá ga. — việc đi quá ga
+- 友達と【仕事への*情熱*】について話した。 — Tôi đã nói chuyện với bạn về niềm đam mê công việc. — niềm đam mê công việc
+- 友達と【*報告書*の書き方】について話した。 — Tôi đã nói chuyện với bạn về cách viết báo cáo. — cách viết báo cáo
+- 友達と【*申請書*の*提出*】について話した。 — Tôi đã nói chuyện với bạn về việc nộp đơn. — việc nộp đơn
+- 友達と【*友達*の*住んでいる所*】について話した。 — Tôi đã nói chuyện với bạn về nơi bạn đang sống. — nơi bạn đang sống
+- 友達と【父の*働いている所*】について話した。 — Tôi đã nói chuyện với bạn về nơi bố làm việc. — nơi bố làm việc
+- 友達と【*個人的*な意見】について話した。 — Tôi đã nói chuyện với bạn về ý kiến cá nhân. — ý kiến cá nhân
+- 友達と【*自動**停止*の機能】について話した。 — Tôi đã nói chuyện với bạn về chức năng tự dừng. — chức năng tự dừng
+- 友達と【町の*中央*】について話した。 — Tôi đã nói chuyện với bạn về trung tâm thị trấn. — trung tâm thị trấn
+- 友達と【*消極的*な意見】について話した。 — Tôi đã nói chuyện với bạn về ý kiến dè dặt. — ý kiến dè dặt
+- 友達と【*完全*な勝利】について話した。 — Tôi đã nói chuyện với bạn về chiến thắng trọn vẹn. — chiến thắng trọn vẹn
+- 友達と【*湖*のほとり】について話した。 — Tôi đã nói chuyện với bạn về bờ hồ. — bờ hồ
+- 友達と【*夫*の仕事】について話した。 — Tôi đã nói chuyện với bạn về công việc của chồng. — công việc của chồng
+- 友達と【*悲しい**知らせ*】について話した。 — Tôi đã nói chuyện với bạn về tin buồn. — tin buồn
+- 私は【*遠く*を*見る*】。 — Tôi nhìn ra xa. — nhìn ra xa
+- 私は【*できるだけ*早く行く】。 — Tôi đi sớm nhất có thể. — đi sớm nhất có thể
+- 私は【部屋を*清潔*に保つ】。 — Tôi giữ phòng sạch sẽ. — giữ phòng sạch sẽ
+- 私は【*新しい**仕事に**就く*】。 — Tôi bắt đầu công việc mới. — bắt đầu công việc mới
+- 私は【紙を*押さえる*】。 — Tôi giữ tờ giấy. — giữ tờ giấy
+- 私は【*必要な**物を買う*】。 — Tôi mua đồ cần thiết. — mua đồ cần thiết
+- 私は【先生に*叱られる*】。 — Tôi bị thầy mắng. — bị thầy mắng
+- 私は【母の*側*にいる】。 — Tôi ở bên mẹ. — ở bên mẹ
+- 私は【駅の反対*側*に行く】。 — Tôi đi sang phía bên kia nhà ga. — đi sang phía bên kia nhà ga
+- 私は【*明日*そちらへ*参る*予定だ】。 — Tôi dự định ngày mai đến chỗ anh chị. — dự định ngày mai đến chỗ anh chị
+- 私は【机を*拭く*】。 — Tôi lau bàn. — lau bàn
+- 私は【*ティッシュ*を*使う*】。 — Tôi dùng khăn giấy. — dùng khăn giấy
+- 私は【*荷物*を*チェック*する】。 — Tôi kiểm tra hành lý. — kiểm tra hành lý
+- 私は【問題と*向き合い**解決*する】。 — Tôi đối mặt và giải quyết vấn đề. — đối mặt và giải quyết vấn đề
+- 私は【朝に*パンを食べる*】。 — Tôi ăn bánh mì vào buổi sáng. — ăn bánh mì vào buổi sáng
+- 私は【*田舎*に住む】。 — Tôi sống ở nông thôn. — sống ở nông thôn
+- 私は【お風呂でシャワーを*浴びる*】。 — Tôi tắm vòi sen trong phòng tắm. — tắm vòi sen trong phòng tắm
+- 私は【友達に本を*貸す*】。 — Tôi cho bạn mượn sách. — cho bạn mượn sách
+- 私は【*戸*を閉める】。 — Tôi đóng cửa. — đóng cửa
+- 私は【*右*を向く】。 — Tôi quay sang phải. — quay sang phải
+- 私は【*左*を見る】。 — Tôi nhìn sang trái. — nhìn sang trái
+- 私は【電気を*消す*】。 — Tôi tắt đèn. — tắt đèn
+- 私は【*港*に着く】。 — Tôi đến cảng. — đến cảng
+- 私は【第二*課*を読む】。 — Tôi đọc bài hai. — đọc bài hai
+- 私は【*皿*を洗う】。 — Tôi rửa đĩa. — rửa đĩa
+- 私は【会社を*辞める*】。 — Tôi nghỉ việc ở công ty. — nghỉ việc ở công ty
+- 私は【*鼻*をかむ】。 — Tôi xì mũi. — xì mũi
+- 「【紙を*重ねて*置く】」と彼は言った。 — Anh ấy nói “Xếp giấy chồng lên nhau”. — xếp giấy chồng lên nhau
+- 「【花を*束ねて*渡す】」と彼は言った。 — Anh ấy nói “Bó hoa lại rồi trao”. — bó hoa lại rồi trao
+- 「【道を*尋ねて*みる】」と彼は言った。 — Anh ấy nói “Thử hỏi đường”. — thử hỏi đường
+- 「【雪が*積もって*いる】」と彼は言った。 — Anh ấy nói “Tuyết đang phủ dày”. — tuyết đang phủ dày
+- 「【*無事*を*祈った*】」と彼は言った。 — Anh ấy nói “Đã cầu mong bình an”. — đã cầu mong bình an
+- 「【*誕生日*を*祝った*】」と彼は言った。 — Anh ấy nói “Đã mừng sinh nhật”. — đã mừng sinh nhật
+- 「【二本の線は*平行*だ】」と彼は言った。 — Anh ấy nói “Hai đường thẳng song song”. — hai đường thẳng song song
+- 「【*とても**気に入って*いる】」と彼は言った。 — Anh ấy nói “Rất ưng ý”. — rất ưng ý
+- 「【*結果*を*気にして*いる】」と彼は言った。 — Anh ấy nói “Đang bận tâm về kết quả”. — đang bận tâm về kết quả
+- 「【ネットに*繋がる*】」と彼は言った。 — Anh ấy nói “Kết nối được với mạng”. — kết nối được với mạng
+- 「【*挑戦*に*意味がある*】」と彼は言った。 — Anh ấy nói “Việc thử sức có ý nghĩa”. — việc thử sức có ý nghĩa
+- 「【今さら*意味がない*】」と彼は言った。 — Anh ấy nói “Đến giờ thì chẳng còn ý nghĩa”. — đến giờ thì chẳng còn ý nghĩa
+- 「【*いくつか*質問がある】」と彼は言った。 — Anh ấy nói “Có vài câu hỏi”. — có vài câu hỏi
+- 「【*非常にたくさん*の人が来た】」と彼は言った。 — Anh ấy nói “Có rất nhiều người đến”. — có rất nhiều người đến
+- 「【名前を*呼ばれた*】」と彼は言った。 — Anh ấy nói “Được gọi tên”. — được gọi tên
+- 「【家族で*話し合った*】」と彼は言った。 — Anh ấy nói “Cả nhà đã bàn bạc”. — cả nhà đã bàn bạc
+- 「【時間が*足りなかった*】」と彼は言った。 — Anh ấy nói “Đã không đủ thời gian”. — đã không đủ thời gian
+- 「【急ぐ*場合だ*】」と彼は言った。 — Anh ấy nói “Đây là trường hợp cần khẩn trương”. — đây là trường hợp cần khẩn trương
+- 「【火を*消していた*】」と彼は言った。 — Anh ấy nói “Lúc ấy đang dập lửa”. — lúc ấy đang dập lửa
+- 「【明かりを*消した*】」と彼は言った。 — Anh ấy nói “Đã tắt đèn”. — đã tắt đèn
+- 「【一緒に*住もう*】」と彼は言った。 — Anh ấy nói “Cùng sống với nhau nhé”. — cùng sống với nhau nhé
+- 「【ここに*住むつもりだ*】」と彼は言った。 — Anh ấy nói “Định sống ở đây”. — định sống ở đây
+- 「【東京に*住むかもしれない*】」と彼は言った。 — Anh ấy nói “Có thể sẽ sống ở Tokyo”. — có thể sẽ sống ở Tokyo
+- 「【外で*遊びたい*】」と彼は言った。 — Anh ấy nói “Muốn chơi bên ngoài”. — muốn chơi bên ngoài
+- 「【今日は*遊ぶつもりじゃなかった*】」と彼は言った。 — Anh ấy nói “Hôm nay vốn không định đi chơi”. — hôm nay vốn không định đi chơi
+- 「【外で*遊びたくてたまらなかった*】」と彼は言った。 — Anh ấy nói “Đã rất muốn chơi bên ngoài”. — đã rất muốn chơi bên ngoài
+- 「【弟は*遊びたがっていなかった*】」と彼は言った。 — Anh ấy nói “Em trai không tỏ ý muốn chơi”. — em trai không tỏ ý muốn chơi
+- 「【一つ*うかがっても*いいですか】」と彼は言った。 — Anh ấy nói “Tôi xin hỏi một điều được không ạ”. — tôi xin hỏi một điều được không ạ
+- 「【*荷物*を*お持ちします*】」と彼は言った。 — Anh ấy nói “Tôi xin mang hành lý giúp”. — tôi xin mang hành lý giúp
+- 「【*何を**お持ちになります*か】」と彼は言った。 — Anh ấy nói “Quý vị sẽ mang theo gì”. — quý vị sẽ mang theo gì
+- 「【薬が*飲めなかったら*相談して】」と彼は言った。 — Anh ấy nói “Nếu không uống được thuốc thì hãy hỏi ý kiến”. — nếu không uống được thuốc thì hãy hỏi ý kiến
+- 「【弟がケーキを*食べたがっている*】」と彼は言った。 — Anh ấy nói “Em trai tỏ ra muốn ăn bánh”. — em trai tỏ ra muốn ăn bánh
+- 「【箸がなくて*食べようがない*】」と彼は言った。 — Anh ấy nói “Không có đũa nên không sao ăn được”. — không có đũa nên không sao ăn được
+- 「【毎朝魚を*食べるそうじゃない*か】」と彼は言った。 — Anh ấy nói “Nghe nói sáng nào cũng ăn cá phải không”. — nghe nói sáng nào cũng ăn cá phải không
+- 「【子供は野菜を*食べそうもない*】」と彼は言った。 — Anh ấy nói “Có vẻ đứa trẻ sẽ không ăn rau”. — có vẻ đứa trẻ sẽ không ăn rau
+- 「【早く*教えてくれたほうがいい*】」と彼は言った。 — Anh ấy nói “Nên nói cho tôi biết sớm”. — nên nói cho tôi biết sớm
+- 「【先生が*教えてくれるはずだ*】」と彼は言った。 — Anh ấy nói “Chắc thầy sẽ chỉ cho tôi”. — chắc thầy sẽ chỉ cho tôi
+- 「【*専門家*に*教えてもらったほうがいい*】」と彼は言った。 — Anh ấy nói “Nên nhờ chuyên gia hướng dẫn”. — nên nhờ chuyên gia hướng dẫn
+- 「【先生に*教えてもらえるはずだ*】」と彼は言った。 — Anh ấy nói “Chắc có thể nhờ thầy chỉ giúp”. — chắc có thể nhờ thầy chỉ giúp
+- 「【*私ならできる*と*信じる*】」と彼は言った。 — Anh ấy nói “Tin rằng mình có thể làm được”. — tin rằng mình có thể làm được
+- 「【夢を*持つことが**大切*だ】」と彼は言った。 — Anh ấy nói “Điều quan trọng là có ước mơ”. — điều quan trọng là có ước mơ
+- 「【*気に入ってから*買う】」と彼は言った。 — Anh ấy nói “Ưng ý rồi mới mua”. — ưng ý rồi mới mua
+- 「【この服が*気に入った*】」と彼は言った。 — Anh ấy nói “Đã ưng bộ quần áo này”. — đã ưng bộ quần áo này
+- 「【*明日*は*晴れる**だろうと思います*】」と彼は言った。 — Anh ấy nói “Tôi nghĩ ngày mai có lẽ trời nắng”. — tôi nghĩ ngày mai có lẽ trời nắng
+- 「【魚を*焼いて*ください】」と彼は言った。 — Anh ấy nói “Xin hãy nướng cá”. — xin hãy nướng cá
+- 「【*ご飯*を*炊いて*ください】」と彼は言った。 — Anh ấy nói “Xin hãy nấu cơm”. — xin hãy nấu cơm
+- 「【*枝*が*折れて*いる】」と彼は言った。 — Anh ấy nói “Cành cây bị gãy”. — cành cây bị gãy
+- 「【*だんだん**忙しく*なる】」と彼は言った。 — Anh ấy nói “Dần trở nên bận rộn”. — dần trở nên bận rộn
+- 「【手を*洗った*】」と彼は言った。 — Anh ấy nói “Đã rửa tay”. — đã rửa tay
+- 「【窓を*拭いた*】」と彼は言った。 — Anh ấy nói “Đã lau cửa sổ”. — đã lau cửa sổ
+- 「【*随分*変わった】」と彼は言った。 — Anh ấy nói “Thay đổi nhiều thật”. — thay đổi nhiều thật
+- 「【客が*少なかった*】」と彼は言った。 — Anh ấy nói “Khách đã ít”. — khách đã ít
+- 「【子供はまだ*小さかった*】」と彼は言った。 — Anh ấy nói “Đứa trẻ hồi đó còn nhỏ”. — đứa trẻ hồi đó còn nhỏ
+- 「【*まもなく*到着*しま*す】」と彼は言った。 — Anh ấy nói “Sắp đến nơi”. — sắp đến nơi
+- 「【*時間どおりに*出発する】」と彼は言った。 — Anh ấy nói “Khởi hành đúng giờ”. — khởi hành đúng giờ
+- 「【駅の*近く*に住む】」と彼は言った。 — Anh ấy nói “Sống gần nhà ga”. — sống gần nhà ga
+- 「【*白*と黒を選ぶ】」と彼は言った。 — Anh ấy nói “Chọn màu trắng và đen”. — chọn màu trắng và đen
+- 「【人が*食べている前に*立たないで】」と彼は言った。 — Anh ấy nói “Đừng đứng trước mặt người đang ăn”. — đừng đứng trước mặt người đang ăn
+- 「【早く*食べなければ*ならない】」と彼は言った。 — Anh ấy nói “Phải ăn nhanh”. — phải ăn nhanh
+- 「【*無理に**食べさせなくて*いい】」と彼は言った。 — Anh ấy nói “Không cần ép ăn”. — không cần ép ăn
+- 「【彼に*会いたくない*】」と彼は言った。 — Anh ấy nói “Không muốn gặp anh ấy”. — không muốn gặp anh ấy
+- 「【まだ*会っていない*】」と彼は言った。 — Anh ấy nói “Vẫn chưa gặp”. — vẫn chưa gặp
+- 「【彼は誰にも*会おうとしない*】」と彼は言った。 — Anh ấy nói “Anh ấy không chịu gặp ai”. — anh ấy không chịu gặp ai
+- 「【大人に*なったら*わかる】」と彼は言った。 — Anh ấy nói “Lớn lên sẽ hiểu”. — lớn lên sẽ hiểu
+- 「【大会に*出られることになって**嬉しい*】」と彼は言った。 — Anh ấy nói “Vui vì đã được tham dự giải đấu”. — vui vì đã được tham dự giải đấu
+- 「【私も*出ることにさせて*ください】」と彼は言った。 — Anh ấy nói “Xin cho tôi cũng được quyết định tham dự”. — xin cho tôi cũng được quyết định tham dự
+- 「【全員*出られることにして**計画*を立てる】」と彼は言った。 — Anh ấy nói “Lập kế hoạch với giả định tất cả đều tham dự được”. — lập kế hoạch với giả định tất cả đều tham dự được
+- 「【試合に*出ることにさせられて*困った】」と彼は言った。 — Anh ấy nói “Tôi khó xử vì bị ép phải nhận lời thi đấu”. — tôi khó xử vì bị ép phải nhận lời thi đấu
+- 「【*驚いて*声が出ない】」と彼は言った。 — Anh ấy nói “Kinh ngạc đến mức không thốt nên lời”. — kinh ngạc đến mức không thốt nên lời
+- 「【*友達*を*驚かせる*】」と彼は言った。 — Anh ấy nói “Làm bạn bất ngờ”. — làm bạn bất ngờ
+- 「【先生から本を*いただいた*】」と彼は言った。 — Anh ấy nói “Đã nhận sách từ thầy”. — đã nhận sách từ thầy
+- 「【お菓子を*食べるみたいに*薬を*かむ*】」と彼は言った。 — Anh ấy nói “Nhai thuốc như ăn kẹo”. — nhai hạt như ăn kẹo
+- 子供が【魚を*食べたいと*言う】。 — Đứa trẻ nói muốn ăn cá. — nói muốn ăn cá
+- 「【野菜を*食べるように*している】」と彼は言った。 — Anh ấy nói “Cố gắng ăn rau”. — cố gắng ăn rau
+- 「【資料を*拝見したい*です】」と彼は言った。 — Anh ấy nói “Tôi muốn được xem tài liệu”. — tôi muốn được xem tài liệu
+- 「【写真を*お見せしたい*です】」と彼は言った。 — Anh ấy nói “Tôi muốn cho quý vị xem ảnh”. — tôi muốn cho quý vị xem ảnh
+- 「【*何を**ご覧になりたい*ですか】」と彼は言った。 — Anh ấy nói “Quý vị muốn xem gì”. — quý vị muốn xem gì
+- 「【*何を**お見せになりたい*ですか】」と彼は言った。 — Anh ấy nói “Quý vị muốn cho xem gì”. — quý vị muốn cho xem gì
+- 「【*一般に*よく知られている】」と彼は言った。 — Anh ấy nói “Được biết đến rộng rãi”. — được biết đến rộng rãi
+- 「【ごみを*減らそう*】」と彼は言った。 — Anh ấy nói “Hãy giảm rác”. — hãy giảm rác
+- 「【*食料を*確保する】」と彼は言った。 — Anh ấy nói “Bảo đảm nguồn thực phẩm”. — bảo đảm nguồn thực phẩm
+- 「【*便利な*道具だ】」と彼は言った。 — Anh ấy nói “Đây là dụng cụ tiện lợi”. — đây là dụng cụ tiện lợi
+- 「【*朝食*を*食べた*】」と彼は言った。 — Anh ấy nói “Đã ăn sáng”. — đã ăn sáng
+- 「【*明日**来ることにします*】」と彼は言った。 — Anh ấy nói “Tôi quyết định ngày mai sẽ đến”. — tôi quyết định ngày mai sẽ đến
+- 「【今日は*来たことにします*】」と彼は言った。 — Anh ấy nói “Hôm nay cứ coi như đã đến”. — hôm nay cứ coi như đã đến
+- 「【毎週*来ることにしました*】」と彼は言った。 — Anh ấy nói “Tôi đã quyết định tuần nào cũng đến”. — tôi đã quyết định tuần nào cũng đến
+- 「【彼も*来たことにしました*】」と彼は言った。 — Anh ấy nói “Đã coi như anh ấy cũng có đến”. — đã coi như anh ấy cũng có đến
+- 「【*それなのに**失敗*した】」と彼は言った。 — Anh ấy nói “Vậy mà đã thất bại”. — vậy mà đã thất bại
+- 「【悪いとは*思っていないつもりです*】」と彼は言った。 — Anh ấy nói “Tôi tự cho là mình không nghĩ điều đó xấu”. — tôi tự cho là mình không nghĩ điều đó xấu
+- 「【彼はそう*思っていないようです*】」と彼は言った。 — Anh ấy nói “Có vẻ anh ấy không nghĩ vậy”. — có vẻ anh ấy không nghĩ vậy
+- 「【*本気*だと*思われていないらしいです*】」と彼は言った。 — Anh ấy nói “Hình như mọi người không nghĩ tôi nghiêm túc”. — hình như mọi người không nghĩ tôi nghiêm túc
+- 「【今すぐ*変わりたい*】」と彼は言った。 — Anh ấy nói “Muốn thay đổi ngay”. — muốn thay đổi ngay
+- 「【今は*変わりたくない*】」と彼は言った。 — Anh ấy nói “Giờ chưa muốn thay đổi”. — giờ chưa muốn thay đổi
+- 「【彼に*変わってほしい*】」と彼は言った。 — Anh ấy nói “Mong anh ấy thay đổi”. — mong anh ấy thay đổi
+- 「【君には*変わってほしくない*】」と彼は言った。 — Anh ấy nói “Tôi không muốn bạn thay đổi”. — tôi không muốn bạn thay đổi
+- 「【塩を*取って*ください】」と彼は言った。 — Anh ấy nói “Làm ơn lấy muối giúp”. — làm ơn lấy muối giúp
+- 「【*すぐに**参ります*】」と彼は言った。 — Anh ấy nói “Tôi sẽ đến ngay”. — tôi sẽ đến ngay
+- 「【家族を*守りたい*】」と彼は言った。 — Anh ấy nói “Muốn bảo vệ gia đình”. — muốn bảo vệ gia đình
+- 「【みんなで*祝って*ください】」と彼は言った。 — Anh ấy nói “Mọi người hãy cùng chúc mừng”. — mọi người hãy cùng chúc mừng
+- 「【*お弁当*を*温めて*ください】」と彼は言った。 — Anh ấy nói “Xin hâm nóng cơm hộp”. — xin hâm nóng cơm hộp
+- 「【自分で*選んだ*】」と彼は言った。 — Anh ấy nói “Đã tự chọn”. — đã tự chọn
+- 「【朝日を*浴びます*】」と彼は言った。 — Anh ấy nói “Đón ánh nắng ban mai”. — đón ánh nắng ban mai
+- 「【ボールを*投げたら*届いた】」と彼は言った。 — Anh ấy nói “Ném bóng thì tới nơi”. — ném bóng thì tới nơi
+- 「【*例*を挙げる】」と彼は言った。 — Anh ấy nói “Nêu ví dụ”. — nêu ví dụ
+- 「【*輪*を作る】」と彼は言った。 — Anh ấy nói “Tạo thành vòng tròn”. — tạo thành vòng tròn
+- 「【夢を*追っている*】」と彼は言った。 — Anh ấy nói “Đang theo đuổi ước mơ”. — đang theo đuổi ước mơ
+- 「【少し*冷まして*食べる】」と彼は言った。 — Anh ấy nói “Để nguội một chút rồi ăn”. — để nguội một chút rồi ăn
+- 「【ペンを*貸して*ください】」と彼は言った。 — Anh ấy nói “Cho tôi mượn bút với”. — cho tôi mượn bút với
+- 「【*ご飯*を*残さない*】」と彼は言った。 — Anh ấy nói “Không để thừa cơm”. — không để thừa cơm
+- 「【風邪が*治った*】」と彼は言った。 — Anh ấy nói “Đã khỏi cảm”. — đã khỏi cảm
+- 「【パンを*焼いた*】」と彼は言った。 — Anh ấy nói “Đã nướng bánh mì”. — đã nướng bánh mì
+- 「【*日程*が*決まった*】」と彼は言った。 — Anh ấy nói “Lịch trình đã được chốt”. — lịch trình đã được chốt
+- 「【仕事を*辞めた*】」と彼は言った。 — Anh ấy nói “Đã nghỉ việc”. — đã nghỉ việc
+- 「【鶴を*折った*】」と彼は言った。 — Anh ấy nói “Đã gấp con hạc giấy”. — đã gấp con hạc giấy
+- 「【料理が*得意*だ】」と彼は言った。 — Anh ấy nói “Giỏi nấu ăn”. — giỏi nấu ăn
+
+- 都合が悪いので【予定を*ずらす*】ことにした。 — Vì bận nên tôi quyết định dời lịch. — dời lịch
+- 夏は【髪が*伸びる*】のが早い。 — Mùa hè tóc mọc dài rất nhanh. — tóc dài ra
+- 冬は【寒さで*ふるえる*】こともある。 — Mùa đông đôi khi tôi run vì lạnh. — run vì lạnh
+- 夜中に【大声で*さわぐ*】のはやめよう。 — Đừng làm ồn lúc nửa đêm. — làm ầm ĩ
+- カーブで【電車が*ゆれる*】ので気をつけて。 — Cẩn thận vì tàu lắc khi vào cua. — tàu lắc
+- 弟は【一人で*にやにや*する】ことがある。 — Đôi khi em trai tôi cười tủm tỉm một mình. — cười tủm tỉm một mình
 
 ## Âm thanh và sắc thái
 
-- 朝から【頭が*がんがん*する】。 — Từ sáng tôi đã đau đầu như búa bổ.
-- 【奥歯が*ずきずき*痛む】。 — Răng hàm của tôi đau nhói từng cơn.
-- この服は【首が*ちくちく*する】。 — Mặc áo này tôi thấy cổ châm chích.
-- 日焼けで【背中が*ひりひり*する】。 — Lưng tôi bỏng rát vì cháy nắng.
-- 後ろの席で二人が【*くすくす*笑った】。 — Hai bạn ngồi sau cười khúc khích.
-- 兄は写真を見て【*にやにや*している】。 — Anh tôi nhìn ảnh rồi cười tủm tỉm.
-- 父の話にみんな【*アハハ*と笑った】。 — Nghe bố kể chuyện, ai cũng cười vang.
-- 廊下から【*ハハハ*という笑い声】が聞こえた。 — Ngoài hành lang vang tiếng cười ha ha.
-- 弟はソファで【*ぐうぐう*寝ている】。 — Em trai ngủ ngáy khò khò trên ghế.
-- 猫がひざの上で【*すやすや*眠っている】。 — Con mèo ngủ ngon lành trên đùi tôi.
-- 迷子が【*えーんえーん*と泣いている】。 — Đứa trẻ đi lạc khóc òa.
-- 彼は手紙を読んで【*おいおい*泣いた】。 — Đọc thư xong anh ấy khóc nức nở.
-- 赤ちゃんが【*おぎゃあおぎゃあ*と泣く】。 — Em bé sơ sinh khóc oe oe.
-- 妹が部屋で【*しくしく*泣いていた】。 — Em gái khóc thút thít trong phòng.
-- もう【*めそめそ*しないで】ね。 — Đừng khóc sụt sùi nữa nhé.
-- 屋根で【カラスが*カーカー*鳴く】。 — Quạ kêu quạ quạ trên mái nhà.
-- 朝早く【鶏が*コケコッコー*と鳴く】。 — Sáng sớm gà gáy ò ó o.
-- 台所で【ネズミが*チューチュー*鳴く】。 — Chuột kêu chít chít trong bếp.
-- 玄関で【子猫が*ニャーニャー*鳴く】。 — Mèo con kêu meo meo ở cửa.
-- 牧場で【馬が*ヒヒン*と鳴いた】。 — Một con ngựa hí vang ở trang trại.
-- 小屋で【子豚が*ブーブー*鳴く】。 — Lợn con kêu ủn ỉn trong chuồng.
-- 丘の上で【羊が*メーメー*鳴く】。 — Cừu kêu be be trên đồi.
-- 遠くで【牛が*モーモー*鳴く】。 — Đằng xa có tiếng bò kêu ò ò.
-- 【玄関のベルが*ピンポン*と鳴った】。 — Chuông cửa reo kính coong.
-- 時間になると【ブザーが*ブー*と鳴る】。 — Đến giờ thì còi báo kêu một tiếng dài.
-- 窓辺で【鈴が*リーン*と鳴る】。 — Chuông nhỏ bên cửa sổ ngân vang.
-- 彼は【*ぺこぺこ*頭を下げて】謝った。 — Anh ấy liên tục cúi đầu xin lỗi.
-- 弟は【父に*そっくり*だ】。 — Em trai giống bố như đúc.
-- 家賃に【給料を*そっくり*使った】。 — Tôi dành toàn bộ tiền lương trả tiền nhà.
-- 公園を【*ぐるっと*一周した】。 — Tôi đi một vòng quanh công viên.
-- 山頂で【*ぐるり*と見回した】。 — Trên đỉnh núi tôi nhìn quanh một vòng.
-- 目が合うと彼女は【*にこっと*笑った】。 — Khi ánh mắt chạm nhau, cô ấy mỉm cười.
-- 先生は【*にこり*とほほえんだ】。 — Thầy khẽ mỉm cười.
-- 遠くで【雷が*ごろごろ*鳴る】。 — Đằng xa, sấm rền vang.
-- 休みの日は【家で*ごろごろ*する】。 — Ngày nghỉ tôi nằm dài ở nhà.
-- いすに座って【足を*ぶらぶら*させた】。 — Tôi ngồi ghế và đung đưa chân.
-- 夕方、【町を*ぶらぶら*歩いた】。 — Chiều tối tôi đi dạo loanh quanh phố.
-- 兄は仕事を辞めて【毎日*ぶらぶら*している】。 — Nghỉ việc xong, anh tôi ngày nào cũng ở không.
-- どんぐりが【*ころころ*転がった】。 — Hạt sồi lăn lông lốc.
-- 【ドアを*とんとん*たたいた】。 — Tôi gõ nhẹ lên cửa.
-- 引っ越しで【家の中が*ごたごた*している】。 — Nhà cửa bừa bộn vì chuyển nhà.
-- ジャムで【手が*べとべと*だ】。 — Tay tôi dính nhớp vì mứt.
-- 風で【花壇が*めちゃめちゃ*になった】。 — Gió làm luống hoa tan tác.
-- そんな【*むちゃくちゃ*な要求】には応じられない。 — Tôi không thể đáp ứng yêu cầu vô lý như thế.
-- 結果を聞いて【*がっくり*肩を落とした】。 — Nghe kết quả, tôi thất vọng rũ vai xuống.
-- 兄は【*がっしり*した体格】だ。 — Anh tôi có thân hình vạm vỡ.
-- 棚を壁に【*がっちり*固定した】。 — Tôi cố định kệ thật chắc vào tường.
-- 転んだ子はもう【*けろっと*している】。 — Đứa bé vừa ngã đã tỉnh bơ như không.
-- 今日は【*からりと*晴れた】。 — Hôm nay trời nắng ráo.
-- このスープは【こしょうが*ぴりりと*効いている】。 — Món súp này có vị tiêu cay nhẹ.
-- 駅前に店が【*ずらっと*並ぶ】。 — Trước ga, các cửa hàng nối thành dãy dài.
-- 薄い板が【押すと*ぺこぺこ*へこむ】。 — Tấm ván mỏng cứ ấn vào là lõm xuống.
-- 歩くたびに【床が*ぎしぎし*鳴る】。 — Mỗi bước chân làm sàn nhà kêu cót két.
-- 開演前は【会場が*ざわざわ*していた】。 — Trước giờ diễn cả hội trường xôn xao.
-- 窓から【風が*そよそよ*吹く】。 — Gió thổi hiu hiu qua cửa sổ.
-- 小鳥が【羽を*ぱたぱた*動かす】。 — Chim nhỏ vỗ cánh phành phạch.
-- 山の上は【空気が*ひやひや*する】。 — Không khí trên núi lành lạnh.
-- 重い箱を【*ずるずる*引きずった】。 — Tôi kéo lê chiếc hộp nặng.
-- 二人がすみで【*ひそひそ*話している】。 — Hai người thì thầm trong góc.
-- このお茶は【*ほんのり*甘い】。 — Trà này ngọt dịu.
-- 週末は湖で【*ゆったり*過ごした】。 — Cuối tuần tôi thư thả nghỉ bên hồ.
-- このズボンは【腰が*ゆるゆる*だ】。 — Quần này rộng thùng thình ở eo.
-- 庭の木が【*すくすく*育つ】。 — Cây trong vườn lớn lên xanh tốt.
-- 【玉ねぎが*しんなり*する】まで炒める。 — Xào đến khi hành tây mềm.
-- 彼は招待を【*やんわり*断った】。 — Anh ấy khéo léo từ chối lời mời.
-- 【背の*高い*人】が入口にいる。 — Có người cao lớn ở cửa.
-- 夜に【*怖い*話】を聞いた。 — Tối qua tôi nghe chuyện đáng sợ.
-- 【*熱い*お茶】をどうぞ。 — Mời bạn dùng trà nóng.
-- 春になると【枝が*伸びる*】。 — Đến mùa xuân cành cây vươn dài.
-- 午後には【空が*晴れる*】だろう。 — Chiều nay trời có lẽ sẽ quang.
-- ツバメが【空を*飛ぶ*】。 — Chim én bay trên trời.
-- 強く押すと【缶が*へこむ*】。 — Ấn mạnh thì lon bị móp.
-- 古い家は【床が*きしむ*】。 — Sàn nhà cũ kêu cót két.
-- 夜になると【星が*ひかる*】。 — Đêm xuống sao tỏa sáng.
-- 混ぜると【納豆が*ねばる*】。 — Khuấy lên thì đậu lên men trở nên dính.
-- 寒くて【手が*ふるえる*】。 — Tay tôi run vì lạnh.
-- 彼は感動で【声を*ふるわす*】。 — Giọng anh ấy run lên vì xúc động.
-- 【廊下で*さわぐ*】のはやめよう。 — Đừng làm ồn ở hành lang nhé.
-- 電車に乗るため【駅へ*いそぐ*】。 — Tôi vội đến ga để kịp tàu.
-- 庭で【木の葉が風に*そよぐ*】。 — Lá cây trong vườn khẽ lay theo gió.
-- 玄関で【コートのほこりを*はたく*】。 — Tôi phủi bụi áo khoác ở cửa.
-- 子犬が【草の上を*ころげる*】。 — Cún con lăn trên cỏ.
-- 坂道を【ボールが*ころがる*】。 — Quả bóng lăn xuống dốc.
-- 子供と【ボールを*ころがす*】。 — Tôi cùng con lăn bóng.
-- チーズが【口の中で*とろける*】。 — Phô mai tan trong miệng.
-- 彼の【*にやける*様子】が気になった。 — Tôi để ý đến vẻ điệu đà của anh ấy.
-- 風で【枝が*ゆれる*】。 — Cành cây đung đưa trong gió.
-- 風が【木の枝を*ゆらす*】。 — Gió làm cành cây đung đưa.
-- 水がないと【花が*かれる*】。 — Thiếu nước thì hoa héo.
-- 水を忘れて【花を*からす*】ことがある。 — Có khi tôi quên tưới làm hoa héo.
-- 屋根から【水が*たれる*】。 — Nước nhỏ xuống từ mái nhà.
-- 紅茶に【レモン汁を数滴*たらす*】。 — Tôi nhỏ vài giọt chanh vào trà.
-- 夕方になると【足が*ひえる*】。 — Chiều xuống chân tôi lạnh đi.
-- 冷蔵庫で【麦茶を*ひやす*】。 — Tôi làm lạnh trà lúa mạch trong tủ lạnh.
-- 歩くと【かかとが靴に*すれる*】。 — Khi đi, gót chân tôi cọ vào giày.
-- 転んで【ひざを*する*】ことがある。 — Đôi khi bị ngã tôi trầy đầu gối.
-- 歩くと【眼鏡が*ずれる*】。 — Khi đi, kính bị lệch.
-- 少し【机を右に*ずらす*】。 — Tôi dịch bàn sang phải một chút.
-- 月の光で【水面が*きらめく*】。 — Mặt nước lấp lánh dưới ánh trăng.
-- 【強い風に*よろめく*】人もいた。 — Có người lảo đảo vì gió mạnh.
-- 旅のことを考えると【胸が*ときめく*】。 — Nghĩ đến chuyến đi là lòng tôi rộn ràng.
-- 初めての駅で【乗り換えに*まごつく*】。 — Tôi lúng túng khi đổi tàu ở ga lạ.
-- 疲れて【足元が*ふらつく*】。 — Tôi mệt đến mức bước đi loạng choạng.
-- 猫が【家の周りを*うろつく*】。 — Mèo đi loanh quanh nhà.
-- 船に乗ると【胃が*むかつく*】。 — Đi tàu thủy khiến tôi buồn nôn.
-- 騒音で【気持ちが*いらつく*】。 — Tiếng ồn khiến tôi bực bội.
-- 売れないと【商品が*だぶつく*】。 — Không bán được thì hàng bị dư.
-- 汗で【肌が*べたつく*】。 — Da dính bết vì mồ hôi.
-- 朝は【口の中が*ねばつく*】。 — Buổi sáng miệng tôi có cảm giác nhờn dính.
-- 午後から【小雨が*ぱらつく*】。 — Từ chiều mưa lất phất.
-- 隣から【*ひそやか*な話し声】が聞こえた。 — Bên cạnh vang lên tiếng trò chuyện khe khẽ.
-- それは【*おろか*な考え】だった。 — Đó là một suy nghĩ dại dột.
-- 彼には【*ひそか*な夢】がある。 — Anh ấy có một ước mơ thầm kín.
-- 部屋に【*ほのか*な香り】が漂う。 — Hương thơm thoang thoảng trong phòng.
-- ここは【自然が*ゆたか*な町】だ。 — Đây là thị trấn có thiên nhiên trù phú.
-- 【*ゆるやか*な坂】を上る。 — Tôi đi lên một con dốc thoai thoải.
-- 店員が【*にこやか*な顔】で迎えた。 — Nhân viên tươi cười chào đón tôi.
-- 子供の【*すこやか*な成長】を願う。 — Tôi mong con lớn lên khỏe mạnh.
-- 周りの【*ひややか*な視線】を感じた。 — Tôi cảm thấy những ánh nhìn lạnh nhạt xung quanh.
-- 猫は【*しなやか*な動き】で跳んだ。 — Con mèo nhảy lên uyển chuyển.
-- 朝の【*さわやか*な風】が心地よい。 — Làn gió mát lành buổi sáng thật dễ chịu.
-- 【*やわらか*な光】が差し込む。 — Ánh sáng dịu nhẹ chiếu vào phòng.
-- 「*すくやか*」から【すこやかな成長】を連想した。 — Từ dạng trung gian này tôi liên tưởng đến cách nói hiện đại về sự phát triển khỏe mạnh.
-- 「*さはやか*」と【さわやかな朝】を比べる。 — Ta so sánh dạng trung gian này với cách nói hiện đại về một buổi sáng trong lành.
-- この葉は【縁が*ぎざぎざ*だ】。 — Mép lá này có hình răng cưa.
-
-## Cụm từ bổ sung
-
-- 子供を*連れて来る*
-- 初めてお*見合い*する
-- 駅で*待ち合わせる*
-- 子犬を*かわいがる*
-- 後ろを*振り向く*
-- *先おととい*の夜
-- 今月の*下旬*
-- 地元の*グルメ*
-- よく*かむ*
-- 木の*しゃもじ*
-- *サラダ油*を熱する
-- 魚が*くさる*
-- *アルミホイル*で包む
-- 毛布で*くるむ*
-- 手を*にぎる*
-- フライパンを*熱する*
-- パンが*こげる*
-- おもちゃが*ちらかる*
-- 庭を*掃く*
-- レモンを*しぼる*
-- 荷物を*どかす*
-- *おこづかい*をためる
-- 家賃を*振り込む*
-- *税込*価格
-- ベンチに*腰かける*
-- 猫の背中を*なでる*
-- 駅で友達を*出迎える*
-- *あて先*を書く
-- ひもを*ほどく*
-- *留守番電話*に伝言を残す
-- いすを*どける*
-- 家が*建つ*
-- 店の前を*通りかかる*
-- 前の車を*追い越す*
-- 急に*立ち止まる*
-- *ＪＲ*の駅
-- *車内アナウンス*を聞く
-- 目的地を*乗り越す*
-- 降りる駅を*乗り過ごす*
-- *乗車口*に並ぶ
-- *交通費*を払う
-- 代金を*払い戻す*
-- 間を*つめる*
-- *がらがらな*電車
-- *ぎっしりと*詰める
-- 席を*ゆずる*
-- *かしこい*犬
-- 何度も*くり返す*
-- 会話を*聞き取る*
-- 正しく*言い直す*
-- *ローマ字*で書く
-- えんぴつを*けずる*
-- 紙を*裏返す*
-- 能力が*優れる*
-- *くやしい*気持ち
-- 勉強を*なまける*
-- 学校に*問い合わせる*
-- 店員を*やとう*
-- *くたくたな*体
-- 二時間の*飲み放題*
-- 予定を*ずらす*
-- *惜しい*試合
-- *皮ふ*を守る
-- お腹が*ぺこぺこな*時
-- のどが*からからな*時
-- 肩が*こる*
-- *はげしい*雨
-- 寒さで*ふるえる*
-- 痛みで*うなる*
-- 穴を*ほる*
-- 穴を*うめる*
-- 鉄が*さびる*
-- 空が*くもる*
-- 雨に*ぬれる*
-- 星が*かがやく*
-- *猛暑日*が続く
-- 今年初めての*冬日*
-- *ゴールデンウィーク*の旅行
-- *子どもの日*のお祝い
-- *大みそか*の夜
-- 家の中で*暴れる*
-- 大声で*さけぶ*
-- 自由を*うばう*
-- 事故に*あう*
-- *そうぞうしい*通り
-- 大声で*さわぐ*
-- 外へ*飛び出す*
-- *あわただしい*朝
-- 急な知らせに*あわてる*
-- 会社が*つぶれる*
-- 電車が*ゆれる*
-- *ほがらかな*性格
-- *人なつこい*猫
-- *おだやかな*表情
-- *のん気な*人
-- *オーバーな*反応
-- 手先が*器用な*人
-- 都会の生活に*あこがれる*
-- 同じ料理に*あきる*
-- 別れを*悲しむ*
-- *かわいそうな*子犬
-- *気の毒な*話
-- 結果を求めて*あせる*
-- *カウンセリング*を受ける
-- *ななめ*に切る
-- *スマートな*着こなし
-- *いきいきと*働く
-- *強力な*助っ人
-- 時計が*直る*
-- 頭を*ぶつける*
-- 水が*こぼれる*
-- 人を*だます*
-- 紙飛行機を*飛ばす*
-- *もしかすると*雨かもしれない
-- 意見が*まとまる*
-- 花びらを*散らす*
-- 野菜が*煮える*
-- 店が*ずらり*と並ぶ
-- *どっしり*と構える
-- 旗を*たかだか*と掲げる
+- 朝から【頭が*がんがん*する】。 — Từ sáng tôi đã đau đầu như búa bổ. — đầu đau như búa bổ
+- 【奥歯が*ずきずき*痛む】。 — Răng hàm của tôi đau nhói từng cơn. — răng hàm đau nhức từng cơn
+- この服は【首が*ちくちく*する】。 — Mặc áo này tôi thấy cổ châm chích. — cổ ngứa châm chích
+- 日焼けで【背中が*ひりひり*する】。 — Lưng tôi bỏng rát vì cháy nắng. — lưng rát bỏng
+- 後ろの席で二人が【*くすくす*笑った】。 — Hai bạn ngồi sau cười khúc khích. — đã cười khúc khích
+- 兄は写真を見て【*にやにや*している】。 — Anh tôi nhìn ảnh rồi cười tủm tỉm. — đang cười tủm tỉm
+- 父の話にみんな【*アハハ*と笑った】。 — Nghe bố kể chuyện, ai cũng cười vang. — đã cười ha hả
+- 廊下から【*ハハハ*という笑い声】が聞こえた。 — Ngoài hành lang vang tiếng cười ha ha. — tiếng cười ha ha
+- 弟はソファで【*ぐうぐう*寝ている】。 — Em trai ngủ ngáy khò khò trên ghế. — đang ngủ ngáy khò khò
+- 猫がひざの上で【*すやすや*眠っている】。 — Con mèo ngủ ngon lành trên đùi tôi. — đang ngủ ngon lành
+- 迷子が【*えーんえーん*と泣いている】。 — Đứa trẻ đi lạc khóc òa. — đang khóc oe oe
+- 彼は手紙を読んで【*おいおい*泣いた】。 — Đọc thư xong anh ấy khóc nức nở. — đã khóc òa
+- 赤ちゃんが【*おぎゃあおぎゃあ*と泣く】。 — Em bé sơ sinh khóc oe oe. — khóc oe oe lúc chào đời
+- 妹が部屋で【*しくしく*泣いていた】。 — Em gái khóc thút thít trong phòng. — đã khóc thút thít
+- もう【*めそめそ*しないで】ね。 — Đừng khóc sụt sùi nữa nhé. — đừng khóc nhè
+- 屋根で【カラスが*カーカー*鳴く】。 — Quạ kêu quạ quạ trên mái nhà. — quạ kêu quạ quạ
+- 朝早く【鶏が*コケコッコー*と鳴く】。 — Sáng sớm gà gáy ò ó o. — gà gáy ò ó o
+- 台所で【ネズミが*チューチュー*鳴く】。 — Chuột kêu chít chít trong bếp. — chuột kêu chít chít
+- 玄関で【子猫が*ニャーニャー*鳴く】。 — Mèo con kêu meo meo ở cửa. — mèo con kêu meo meo
+- 牧場で【馬が*ヒヒン*と鳴いた】。 — Một con ngựa hí vang ở trang trại. — ngựa đã hí vang
+- 小屋で【子豚が*ブーブー*鳴く】。 — Lợn con kêu ủn ỉn trong chuồng. — lợn con kêu ụt ịt
+- 丘の上で【羊が*メーメー*鳴く】。 — Cừu kêu be be trên đồi. — cừu kêu be be
+- 遠くで【牛が*モーモー*鳴く】。 — Đằng xa có tiếng bò kêu ò ò. — bò kêu ò ò
+- 【玄関のベルが*ピンポン*と鳴った】。 — Chuông cửa reo kính coong. — chuông cửa đã reo kính coong
+- 時間になると【ブザーが*ブー*と鳴る】。 — Đến giờ thì còi báo kêu một tiếng dài. — còi báo kêu một tiếng dài
+- 窓辺で【鈴が*リーン*と鳴る】。 — Chuông nhỏ bên cửa sổ ngân vang. — chuông nhỏ ngân vang
+- 彼は【*ぺこぺこ*頭を下げて】謝った。 — Anh ấy liên tục cúi đầu xin lỗi. — liên tục cúi đầu
+- 弟は【父に*そっくり*だ】。 — Em trai giống bố như đúc. — giống bố như đúc
+- 家賃に【給料を*そっくり*使った】。 — Tôi dành toàn bộ tiền lương trả tiền nhà. — đã tiêu hết cả lương
+- 公園を【*ぐるっと*一周した】。 — Tôi đi một vòng quanh công viên. — đã đi trọn một vòng
+- 山頂で【*ぐるり*と見回した】。 — Trên đỉnh núi tôi nhìn quanh một vòng. — đã nhìn quanh một vòng
+- 目が合うと彼女は【*にこっと*笑った】。 — Khi ánh mắt chạm nhau, cô ấy mỉm cười. — đã mỉm cười
+- 先生は【*にこり*とほほえんだ】。 — Thầy khẽ mỉm cười. — đã khẽ mỉm cười
+- 遠くで【雷が*ごろごろ*鳴る】。 — Đằng xa, sấm rền vang. — sấm rền vang
+- 休みの日は【家で*ごろごろ*する】。 — Ngày nghỉ tôi nằm dài ở nhà. — nằm dài ở nhà
+- いすに座って【足を*ぶらぶら*させた】。 — Tôi ngồi ghế và đung đưa chân. — đã đung đưa chân
+- 夕方、【町を*ぶらぶら*歩いた】。 — Chiều tối tôi đi dạo loanh quanh phố. — đã đi dạo loanh quanh phố
+- 兄は仕事を辞めて【毎日*ぶらぶら*している】。 — Nghỉ việc xong, anh tôi ngày nào cũng ở không. — ngày nào cũng ở không
+- どんぐりが【*ころころ*転がった】。 — Hạt sồi lăn lông lốc. — đã lăn lông lốc
+- 【ドアを*とんとん*たたいた】。 — Tôi gõ nhẹ lên cửa. — đã gõ nhẹ lên cửa
+- 引っ越しで【家の中が*ごたごた*している】。 — Nhà cửa bừa bộn vì chuyển nhà. — nhà cửa bừa bộn
+- ジャムで【手が*べとべと*だ】。 — Tay tôi dính nhớp vì mứt. — tay dính nhớp
+- 風で【花壇が*めちゃめちゃ*になった】。 — Gió làm luống hoa tan tác. — luống hoa bị tan tác
+- そんな【*むちゃくちゃ*な要求】には応じられない。 — Tôi không thể đáp ứng yêu cầu vô lý như thế. — yêu cầu vô lý
+- 結果を聞いて【*がっくり*肩を落とした】。 — Nghe kết quả, tôi thất vọng rũ vai xuống. — đã rũ vai thất vọng
+- 兄は【*がっしり*した体格】だ。 — Anh tôi có thân hình vạm vỡ. — vóc dáng vạm vỡ
+- 棚を壁に【*がっちり*固定した】。 — Tôi cố định kệ thật chắc vào tường. — đã cố định chắc chắn
+- 転んだ子はもう【*けろっと*している】。 — Đứa bé vừa ngã đã tỉnh bơ như không. — tỉnh bơ như không
+- 今日は【*からりと*晴れた】。 — Hôm nay trời nắng ráo. — trời đã nắng ráo
+- このスープは【こしょうが*ぴりりと*効いている】。 — Món súp này có vị tiêu cay nhẹ. — vị tiêu cay nhẹ
+- 駅前に店が【*ずらっと*並ぶ】。 — Trước ga, các cửa hàng nối thành dãy dài. — xếp thành dãy dài
+- 薄い板が【押すと*ぺこぺこ*へこむ】。 — Tấm ván mỏng cứ ấn vào là lõm xuống. — ấn vào là lõm xuống
+- 歩くたびに【床が*ぎしぎし*鳴る】。 — Mỗi bước chân làm sàn nhà kêu cót két. — sàn nhà kêu cót két
+- 開演前は【会場が*ざわざわ*していた】。 — Trước giờ diễn cả hội trường xôn xao. — hội trường đã xôn xao
+- 窓から【風が*そよそよ*吹く】。 — Gió thổi hiu hiu qua cửa sổ. — gió thổi nhẹ
+- 小鳥が【羽を*ぱたぱた*動かす】。 — Chim nhỏ vỗ cánh phành phạch. — vỗ cánh phành phạch
+- 山の上は【空気が*ひやひや*する】。 — Không khí trên núi lành lạnh. — không khí lành lạnh
+- 重い箱を【*ずるずる*引きずった】。 — Tôi kéo lê chiếc hộp nặng. — đã kéo lê
+- 二人がすみで【*ひそひそ*話している】。 — Hai người thì thầm trong góc. — đang nói thì thầm
+- このお茶は【*ほんのり*甘い】。 — Trà này ngọt dịu. — ngọt dịu
+- 週末は湖で【*ゆったり*過ごした】。 — Cuối tuần tôi thư thả nghỉ bên hồ. — đã thong thả nghỉ ngơi
+- このズボンは【腰が*ゆるゆる*だ】。 — Quần này rộng thùng thình ở eo. — cạp quần rộng thùng thình
+- 庭の木が【*すくすく*育つ】。 — Cây trong vườn lớn lên xanh tốt. — lớn lên khỏe mạnh
+- 【玉ねぎが*しんなり*する】まで炒める。 — Xào đến khi hành tây mềm. — hành tây mềm đi
+- 彼は招待を【*やんわり*断った】。 — Anh ấy khéo léo từ chối lời mời. — đã khéo léo từ chối
+- 【背の*高い*人】が入口にいる。 — Có người cao lớn ở cửa. — người cao lớn
+- 夜に【*怖い*話】を聞いた。 — Tối qua tôi nghe chuyện đáng sợ. — chuyện đáng sợ
+- 【*熱い*お茶】をどうぞ。 — Mời bạn dùng trà nóng. — trà nóng
+- 春になると【枝が*伸びる*】。 — Đến mùa xuân cành cây vươn dài. — cành cây vươn dài
+- 午後には【空が*晴れる*】だろう。 — Chiều nay trời có lẽ sẽ quang. — trời quang
+- ツバメが【空を*飛ぶ*】。 — Chim én bay trên trời. — bay trên trời
+- 強く押すと【缶が*へこむ*】。 — Ấn mạnh thì lon bị móp. — lon bị móp
+- 古い家は【床が*きしむ*】。 — Sàn nhà cũ kêu cót két. — sàn nhà kêu cót két
+- 夜になると【星が*ひかる*】。 — Đêm xuống sao tỏa sáng. — sao tỏa sáng
+- 混ぜると【納豆が*ねばる*】。 — Khuấy lên thì đậu lên men trở nên dính. — đậu lên men trở nên dính
+- 寒くて【手が*ふるえる*】。 — Tay tôi run vì lạnh. — tay run
+- 彼は感動で【声を*ふるわす*】。 — Giọng anh ấy run lên vì xúc động. — làm giọng nói run lên
+- 【廊下で*さわぐ*】のはやめよう。 — Đừng làm ồn ở hành lang nhé. — làm ồn ở hành lang
+- 電車に乗るため【駅へ*いそぐ*】。 — Tôi vội đến ga để kịp tàu. — vội đến ga
+- 庭で【木の葉が風に*そよぐ*】。 — Lá cây trong vườn khẽ lay theo gió. — lá cây khẽ lay trong gió
+- 玄関で【コートのほこりを*はたく*】。 — Tôi phủi bụi áo khoác ở cửa. — phủi bụi áo khoác
+- 子犬が【草の上を*ころげる*】。 — Cún con lăn trên cỏ. — lăn trên cỏ
+- 坂道を【ボールが*ころがる*】。 — Quả bóng lăn xuống dốc. — bóng lăn
+- 子供と【ボールを*ころがす*】。 — Tôi cùng con lăn bóng. — lăn bóng
+- チーズが【口の中で*とろける*】。 — Phô mai tan trong miệng. — tan trong miệng
+- 彼の【*にやける*様子】が気になった。 — Tôi để ý đến vẻ điệu đà của anh ấy. — vẻ điệu đà
+- 風で【枝が*ゆれる*】。 — Cành cây đung đưa trong gió. — cành cây đung đưa
+- 風が【木の枝を*ゆらす*】。 — Gió làm cành cây đung đưa. — làm cành cây đung đưa
+- 水がないと【花が*かれる*】。 — Thiếu nước thì hoa héo. — hoa héo
+- 水を忘れて【花を*からす*】ことがある。 — Có khi tôi quên tưới làm hoa héo. — làm hoa héo
+- 屋根から【水が*たれる*】。 — Nước nhỏ xuống từ mái nhà. — nước nhỏ xuống
+- 紅茶に【レモン汁を数滴*たらす*】。 — Tôi nhỏ vài giọt chanh vào trà. — nhỏ vài giọt nước cốt chanh
+- 夕方になると【足が*ひえる*】。 — Chiều xuống chân tôi lạnh đi. — chân lạnh đi
+- 冷蔵庫で【麦茶を*ひやす*】。 — Tôi làm lạnh trà lúa mạch trong tủ lạnh. — ướp lạnh trà lúa mạch
+- 歩くと【かかとが靴に*すれる*】。 — Khi đi, gót chân tôi cọ vào giày. — gót chân cọ vào giày
+- 転んで【ひざを*する*】ことがある。 — Đôi khi bị ngã tôi trầy đầu gối. — trầy đầu gối
+- 歩くと【眼鏡が*ずれる*】。 — Khi đi, kính bị lệch. — kính bị lệch
+- 少し【机を右に*ずらす*】。 — Tôi dịch bàn sang phải một chút. — dịch bàn sang phải
+- 月の光で【水面が*きらめく*】。 — Mặt nước lấp lánh dưới ánh trăng. — mặt nước lấp lánh
+- 【強い風に*よろめく*】人もいた。 — Có người lảo đảo vì gió mạnh. — loạng choạng vì gió mạnh
+- 旅のことを考えると【胸が*ときめく*】。 — Nghĩ đến chuyến đi là lòng tôi rộn ràng. — lòng rộn ràng
+- 初めての駅で【乗り換えに*まごつく*】。 — Tôi lúng túng khi đổi tàu ở ga lạ. — lúng túng khi đổi tàu
+- 疲れて【足元が*ふらつく*】。 — Tôi mệt đến mức bước đi loạng choạng. — chân bước loạng choạng
+- 猫が【家の周りを*うろつく*】。 — Mèo đi loanh quanh nhà. — đi loanh quanh nhà
+- 船に乗ると【胃が*むかつく*】。 — Đi tàu thủy khiến tôi buồn nôn. — buồn nôn
+- 騒音で【気持ちが*いらつく*】。 — Tiếng ồn khiến tôi bực bội. — cảm thấy bực bội
+- 売れないと【商品が*だぶつく*】。 — Không bán được thì hàng bị dư. — hàng hóa bị dư
+- 汗で【肌が*べたつく*】。 — Da dính bết vì mồ hôi. — da dính bết
+- 朝は【口の中が*ねばつく*】。 — Buổi sáng miệng tôi có cảm giác nhờn dính. — miệng nhờn dính
+- 午後から【小雨が*ぱらつく*】。 — Từ chiều mưa lất phất. — mưa nhỏ lất phất
+- 隣から【*ひそやか*な話し声】が聞こえた。 — Bên cạnh vang lên tiếng trò chuyện khe khẽ. — tiếng trò chuyện khe khẽ
+- それは【*おろか*な考え】だった。 — Đó là một suy nghĩ dại dột. — suy nghĩ dại dột
+- 彼には【*ひそか*な夢】がある。 — Anh ấy có một ước mơ thầm kín. — ước mơ thầm kín
+- 部屋に【*ほのか*な香り】が漂う。 — Hương thơm thoang thoảng trong phòng. — hương thơm thoang thoảng
+- ここは【自然が*ゆたか*な町】だ。 — Đây là thị trấn có thiên nhiên trù phú. — thị trấn có thiên nhiên trù phú
+- 【*ゆるやか*な坂】を上る。 — Tôi đi lên một con dốc thoai thoải. — dốc thoai thoải
+- 店員が【*にこやか*な顔】で迎えた。 — Nhân viên tươi cười chào đón tôi. — vẻ mặt tươi cười
+- 子供の【*すこやか*な成長】を願う。 — Tôi mong con lớn lên khỏe mạnh. — sự phát triển khỏe mạnh
+- 周りの【*ひややか*な視線】を感じた。 — Tôi cảm thấy những ánh nhìn lạnh nhạt xung quanh. — ánh nhìn lạnh nhạt
+- 猫は【*しなやか*な動き】で跳んだ。 — Con mèo nhảy lên uyển chuyển. — động tác uyển chuyển
+- 朝の【*さわやか*な風】が心地よい。 — Làn gió mát lành buổi sáng thật dễ chịu. — gió mát lành
+- 【*やわらか*な光】が差し込む。 — Ánh sáng dịu nhẹ chiếu vào phòng. — ánh sáng dịu nhẹ
+- 「*すくやか*」から【すこやかな成長】を連想した。 — Từ dạng trung gian này tôi liên tưởng đến cách nói hiện đại về sự phát triển khỏe mạnh. — sự phát triển khỏe mạnh
+- 「*さはやか*」と【さわやかな朝】を比べる。 — Ta so sánh dạng trung gian này với cách nói hiện đại về một buổi sáng trong lành. — buổi sáng trong lành
+- この葉は【縁が*ぎざぎざ*だ】。 — Mép lá này có hình răng cưa. — mép có hình răng cưa

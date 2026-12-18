@@ -1,16 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Clock3, Eye, EyeOff } from 'lucide-react';
+import { Clock3, Eye, EyeOff, RotateCw, Volume2 } from 'lucide-react';
 import { getHanViet } from '@/lib/hanviet';
 import { learnerStorage } from '@/lib/learnerStorage';
 import { calculateNextReview, intervalLabel, type FlashcardRating, type ReviewCalculationResult } from '@/lib/storage';
 
 const preference = 'jlptn3:v2:hanviet';
 export function useHanViet() {
-  const [visible, show] = useState(false);
+  const [visible, show] = useState(true);
   const [error, setError] = useState(false);
   useEffect(() => {
-    try { show(learnerStorage.getItem(preference) === '1'); } catch { setError(true); }
+    try { show(learnerStorage.getItem(preference) !== '0'); } catch { setError(true); }
   }, []);
   function toggle() {
     show(!visible);
@@ -21,9 +21,8 @@ export function useHanViet() {
     visible,
     control: <div className="flex items-center flex-wrap gap-2">
       <button type="button" aria-pressed={visible} onClick={toggle}
-        className="flex items-center gap-2 text-sm font-bold text-emerald-900 rounded-xl px-3 border bg-white aria-pressed:bg-emerald-50">
-        <Icon size={17} /> Hán Việt
-        <span className="text-xs">{visible ? 'Bật' : 'Tắt'}</span>
+        className="flex items-center gap-2 text-sm font-bold text-emerald-900 rounded-xl px-3 min-h-11 border bg-white aria-pressed:bg-violet-50 aria-pressed:text-violet-800">
+        <Icon size={17} /> {visible ? 'Ẩn' : 'Hiện'} Hán Việt
       </button>
       {error && <span className="text-sm" role="alert">Chỉ áp dụng trong lần xem này.</span>}
     </div>,
@@ -31,8 +30,9 @@ export function useHanViet() {
 }
 
 export function hanViet(word: string, saved?: string) {
-  const value = saved && !/[一-龯]/.test(saved) ? saved : getHanViet(word);
-  return /[一-龯]/.test(value) ? '' : value;
+  const readings = word.split(/[・／/]/).map(part => getHanViet(part)).filter(Boolean);
+  const value = Array.from(new Set(readings)).join(' · ') || saved?.trim() || '';
+  return /[一-龯ぁ-ヿ]/.test(value) ? '' : value;
 }
 
 const ratings = [
@@ -83,52 +83,85 @@ export function Countdown({ at }: { at: number }) {
   </span>;
 }
 
-type Source = { id: string; author: string };
-type Example = { ja: string; vi?: string; source?: Source };
-type Context = { related?: boolean; example?: Example; phrases: {text:string; source?: Source}[] };
+type Example = { ja: string; vi?: string };
+type Context = { example: Required<Example>; phrases: { text: string; vi: string }[] };
 type Lookup = Record<string, Context>;
 let pending: Promise<Lookup> | undefined;
 
-export function CardContext({ word, example, sense }: { word: string; example?: Example; sense?: string }) {
+function CardContext({ word, reading, example, sense }: { word: string; reading: string; example?: Example; sense?: string }) {
   const [data, setData] = useState<Lookup>();
   const [error, setError] = useState(false);
+  const [attempt, retry] = useState(0);
   useEffect(() => {
     let active = true;
     pending ??= fetch('/data/flashcard-context.json').then(res => {
       if (!res.ok) throw Error('Context unavailable');
       return res.json();
+    }).catch(err => {
+      pending = undefined;
+      throw err;
     });
     pending.then(value => { if (active) setData(value); }).catch(() => {
-      pending = undefined;
       if (active) setError(true);
     });
     return () => { active = false; };
-  }, []);
-  const keys = [sense || '', word, ...word.replace('［ぉ］','').replace(/[［］\[\]\s]/g,'').replace(/（[^）]*）/g,'').split(/[・／/]/)];
-  const context = keys.map(k => data?.[k]).find(c => c?.example || c?.phrases?.length);
-  const sentence = example || context?.example;
-  const phrases = context?.phrases || [];
-  const sources = new Map<string, Source>();
-  for (const s of [sentence?.source, ...phrases.map(p => p.source)]) if (s) sources.set(s.id,s);
-  if (!sentence && !phrases.length && !error) return null;
-  return <div className="text-left rounded-2xl bg-white border border-emerald-100 p-3 sm:p-4 space-y-3 text-slate-800 font-medium text-sm">
-    {sentence && <div>
-      <p className="font-extrabold text-emerald-800 mb-1">{!example && context?.related ? 'Ví dụ ngữ pháp từ cùng câu hỏi' : 'Ví dụ'}</p>
-      <p className="font-japanese text-base leading-relaxed" lang="ja">{sentence.ja}</p>
-      {sentence.vi && <p className="text-slate-600 mt-1">{sentence.vi}</p>}
+  }, [attempt]);
+
+  const context = data?.[sense ?? ('reading:' + word + ':' + reading)] ?? data?.[word];
+  const local = example?.ja && example.vi?.trim() ? example : undefined;
+  const sentence = sense ? local || context?.example : context?.example || local;
+  return <div className="space-y-3 rounded-2xl bg-white p-4 text-left text-slate-800">
+    {!!context?.phrases.length && <div>
+      <h3 className="text-sm font-extrabold text-emerald-800">Cụm từ thường gặp</h3>
+      <dl className="mt-1 divide-y divide-emerald-100">
+        {context.phrases.map(p => <div key={p.text} className="grid gap-x-3 py-1 sm:grid-cols-2 sm:items-baseline">
+          <dt lang="ja" className="font-japanese font-bold">{p.text}</dt>
+          <dd className="text-slate-700">{p.vi}</dd>
+        </div>)}
+      </dl>
     </div>}
-    {!!phrases.length && <div>
-      <p className="font-extrabold text-emerald-800 mb-1">{context?.related ? 'Mẫu câu trong đề' : 'Cụm từ liên quan'}</p>
-      <div lang="ja" className="flex flex-wrap gap-2 font-japanese">
-        {phrases.map(p => <span key={p.text} className="rounded-lg px-2 py-1 bg-lime-50">{p.text}</span>)}
-      </div>
+    {sentence?.vi && <div className="border-t border-emerald-100 pt-3">
+      <h3 className="text-sm font-extrabold text-emerald-800">Ví dụ</h3>
+      <p className="mt-1 font-japanese text-lg leading-relaxed" lang="ja">{sentence.ja}</p>
+      <p className="mt-1 text-slate-700">{sentence.vi}</p>
     </div>}
-    {!!sources.size && <div className="flex flex-wrap gap-x-2 text-xs text-slate-500" onClick={e=>e.stopPropagation()}>
-      Tatoeba · Câu và trích đoạn
-      {Array.from(sources.values()).map(s => <a key={s.id} target="_blank" rel="noreferrer" className="underline"
-        href={'https://tatoeba.org/vi/sentences/show/' + s.id}>{s.author} #{s.id}</a>)}
-      <a target="_blank" rel="noreferrer" className="underline" href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>
-    </div>}
-    {error && <p role="status">Chưa tải được nội dung bổ sung. Lật lại thẻ để thử lại.</p>}
+    {error ? <p role="alert">Chưa tải được nội dung bổ sung.{' '}
+      <button type="button" className="font-bold underline" onClick={() => { setError(false); retry(n => n + 1); }}>Thử lại</button>
+    </p> : !data ? <p role="status">Đang tải cụm từ…</p> : !context &&
+      <p className="text-sm text-slate-600">Chưa có cụm từ song ngữ cho thẻ này.</p>}
   </div>;
+}
+
+export function StudyCard({ card, flipped, flip, showHanViet, speak, example, sense }: {
+  card: { word: string; reading: string; meaning: string; sinoVietnamese?: string };
+  flipped: boolean;
+  flip: () => void;
+  showHanViet: boolean;
+  speak: () => void;
+  example?: Example;
+  sense?: string;
+}) {
+  const hv = showHanViet && hanViet(card.word, card.sinoVietnamese);
+  return <section aria-label="Thẻ từ vựng" className="relative rounded-3xl border border-emerald-200 bg-emerald-50 p-3 text-center [overflow-wrap:anywhere] sm:p-5">
+    <button type="button" onClick={flip} aria-expanded={flipped}
+      className={'flex w-full flex-col items-center justify-center gap-3 rounded-xl pb-3 pt-2 ' + (flipped ? '' : 'min-h-64')}>
+      <span className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
+        <RotateCw size={16} /> {flipped ? 'Về mặt trước' : 'Lật thẻ xem nghĩa'}
+      </span>
+      <span lang="ja" className={'max-w-full font-japanese font-bold text-emerald-950 ' +
+        (flipped || card.word.length > 10 ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-5xl')}>{card.word}</span>
+      {!flipped && hv && <span className="rounded-xl bg-violet-100 px-4 py-1 font-extrabold text-violet-800">
+        <span className="sr-only">Hán Việt </span>{hv}
+      </span>}
+      {flipped && <>
+        {card.reading && card.reading !== card.word && <span lang="ja" className="font-japanese text-lg text-emerald-800">{card.reading}</span>}
+        <span className="text-xl font-extrabold text-slate-900">{card.meaning}</span>
+      </>}
+    </button>
+    <button type="button" onClick={speak} aria-label="Nghe phát âm"
+      className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-white text-emerald-800 shadow-sm hover:bg-lime-100">
+      <Volume2 size={20} />
+    </button>
+    {flipped && <CardContext word={card.word} reading={card.reading} sense={sense} example={example} />}
+  </section>;
 }

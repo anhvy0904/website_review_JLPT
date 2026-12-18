@@ -1,4 +1,5 @@
 "use client";
+import { correctedTerm } from '@/lib/cardGlossary';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
@@ -6,7 +7,7 @@ import Link from "next/link";
 import { recordStudyItem } from '@/lib/study';
 import { useStudySession } from '@/components/useStudy';
 import { PondHeader } from '@/components/PondGreeting';
-import { CardContext, Countdown, hanViet, RatingButtons, useDueClock, useHanViet } from '@/components/FlashcardTools';
+import { StudyCard, Countdown, hanViet, RatingButtons, useDueClock, useHanViet } from '@/components/FlashcardTools';
 import { Frog } from '@/components/Frog';
 import {
   Volume2,
@@ -51,7 +52,7 @@ import {
 } from "@/lib/storage";
 
 export default function FlashcardsPage() {
-  const [allCards, setAllCards] = useState<FlashcardItem[]>([]);
+  const [allCards, setAllCards] = useState<(FlashcardItem & { displayWord?: string })[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -86,7 +87,10 @@ export default function FlashcardsPage() {
 
   // Load flashcards from localStorage
   const reloadCards = useCallback(() => {
-    const cards = getAllFlashcards();
+    const cards = getAllFlashcards().map(card => {
+      const term = correctedTerm(card.word, card.reading);
+      return term ? { ...card, reading: term.reading, meaning: term.meaning, displayWord: term.word } : card;
+    });
     setAllCards(cards);
     const progress = getFlashcardsProgress();
     setStarredWords(progress.starred);
@@ -145,10 +149,10 @@ export default function FlashcardsPage() {
       // Query filter
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
-        const matchWord = card.word.toLowerCase().includes(q);
+        const matchWord = (card.displayWord || card.word).toLowerCase().includes(q);
         const matchReading = card.reading.toLowerCase().includes(q);
         const matchMeaning = card.meaning.toLowerCase().includes(q);
-        const matchSino = card.sinoVietnamese?.toLowerCase().includes(q);
+        const matchSino = hanViet(card.displayWord || card.word, card.sinoVietnamese).toLowerCase().includes(q);
         if (!matchWord && !matchReading && !matchMeaning && !matchSino) {
           return false;
         }
@@ -166,7 +170,6 @@ export default function FlashcardsPage() {
 
   // Current Card
   const currentCard = filteredCards[currentIndex] || null;
-  const reading = currentCard && hv.visible && hanViet(currentCard.word, currentCard.sinoVietnamese);
   // When another card becomes due, do not swap the answer the user is reading.
   const lastCard = useRef<string>();
   const lastTick = useRef(tick);
@@ -793,154 +796,16 @@ export default function FlashcardsPage() {
             <>
               {currentCard ? (
                 <div className="space-y-4 sm:space-y-5">
-                  {/* Card Frame with Flip Perspective */}
-                  <div
-                    onClick={handleFlip}
-                    className="group relative w-full min-h-[380px] sm:min-h-[420px] md:min-h-[460px] cursor-pointer select-none rounded-3xl shadow-md border border-slate-200/90 bg-white transition-all hover:shadow-lg"
-                  >
-                    {!isFlipped ? (
-                      /* ================= FRONT SIDE ================= */
-                      <div className="w-full h-full min-h-[380px] sm:min-h-[420px] md:min-h-[460px] p-5 sm:p-7 md:p-8 flex flex-col justify-between items-center text-center bg-gradient-to-b from-white via-white to-[#E8F5E9]/30 rounded-3xl animate-in fade-in duration-150">
-                        {/* Top bar on front */}
-                        <div className="w-full flex items-center justify-between text-xs text-slate-400 gap-1.5">
-                          <span className="font-mono font-semibold">
-                            #{currentIndex + 1} / {filteredCards.length}
-                          </span>
-
-                          <div className="flex items-center gap-1.5 sm:gap-2">
-                            {/* SRS Badge */}
-                            {isCardDueToday(currentCard) ? (
-                              <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 font-bold text-[10px] border border-orange-200 flex items-center gap-1">
-                                <Flame className="w-3 h-3 text-orange-600" /> Cần ôn
-                              </span>
-                            ) : currentCard.state === "mastered" ? (
-                              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] border border-emerald-200 flex items-center gap-1">
-                                <Award className="w-3 h-3 text-emerald-600" /> Nhớ vững
-                              </span>
-                            ) : currentCard.state === "learning" ? (
-                              <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-[10px] border border-purple-200">
-                                Đang học ({intervalLabel(currentCard)})
-                              </span>
-                            ) : (
-                              <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold text-[10px] border border-blue-200">
-                                Thẻ mới
-                              </span>
-                            )}
-
-                            <span className="px-2 py-0.5 rounded-full bg-[#E8F5E9] text-[#1B5E20] font-semibold text-[10px] sm:text-[11px] border border-[#A5D6A7]/60 truncate max-w-[120px] sm:max-w-[160px]">
-                              📁 {currentCard.examTitle}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Main Word */}
-                        <div className="space-y-2 sm:space-y-3 my-auto max-w-full px-2">
-                          <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-wider font-japanese hover:scale-105 transition-transform break-words">
-                            {currentCard.word}
-                          </div>
-
-                          {reading && (
-                            <div className="pt-1">
-                              <span className="inline-block px-3 py-0.5 sm:py-1 rounded-full bg-[#E8F5E9] text-[#1B5E20] border border-[#A5D6A7] font-sans font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-2xs">
-                                ÂM HÁN VIỆT: {reading}
-                              </span>
-                            </div>
-                          )}
-
-                          <p className="text-[11px] sm:text-xs text-slate-400 pt-1 sm:pt-2">
-                            Chạm vào thẻ hoặc bấm phím <b>Space</b> để xem nghĩa & cách đọc
-                          </p>
-                        </div>
-
-                        {/* Bottom Sound hint */}
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              speakText(currentCard.reading || currentCard.word);
-                            }}
-                            className="p-2.5 sm:p-3 rounded-2xl bg-[#E8F5E9] hover:bg-[#A5D6A7]/50 text-[#1B5E20] transition-colors shadow-2xs cursor-pointer"
-                            title="Nghe phát âm từ vựng (phím V)"
-                          >
-                            <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      /* ================= BACK SIDE ================= */
-                      <div className="w-full h-full min-h-[380px] sm:min-h-[420px] md:min-h-[460px] p-5 sm:p-7 md:p-8 flex flex-col justify-between items-center text-center bg-gradient-to-b from-[#E8F5E9]/40 via-white to-emerald-50/30 rounded-3xl animate-in fade-in duration-150">
-                        {/* Top bar on back */}
-                        <div className="w-full flex items-center justify-between text-xs text-slate-400 gap-1.5">
-                          <span className="font-mono font-semibold">
-                            #{currentIndex + 1} / {filteredCards.length}
-                          </span>
-
-                          <div className="flex items-center gap-1.5 sm:gap-2">
-                            <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                              Hạn ôn: {currentCard.dueDate || "Hôm nay"}
-                            </span>
-                            <span className="text-[10px] sm:text-[11px] font-bold text-[#1B5E20] bg-[#E8F5E9] px-2 py-0.5 rounded-full border border-[#A5D6A7] truncate max-w-[120px] sm:max-w-[160px]">
-                              📁 {currentCard.examTitle}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Middle Content */}
-                        <div className="space-y-3 sm:space-y-4 my-auto max-w-lg w-full px-2">
-                          <div>
-                            <span className="text-lg sm:text-xl md:text-2xl font-bold text-[#1B5E20] font-japanese block">
-                              {currentCard.reading}
-                            </span>
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 font-japanese mt-0.5 break-words">
-                              {currentCard.word}
-                            </h2>
-                            {reading && (
-                              <span className="inline-block mt-1 sm:mt-2 text-[11px] sm:text-xs font-black text-[#1B5E20] uppercase tracking-widest bg-[#E8F5E9] border border-[#A5D6A7] px-3 py-0.5 sm:py-1 rounded-full shadow-2xs">
-                                ÂM HÁN VIỆT: {reading}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Meaning */}
-                          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
-                            <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 block uppercase tracking-wider mb-0.5 sm:mb-1">
-                              Nghĩa tiếng Việt
-                            </span>
-                            <div className="text-base sm:text-lg md:text-xl font-bold text-slate-900">
-                              {currentCard.meaning}
-                            </div>
-                          </div>
-
-                          <CardContext word={currentCard.word} example={currentCard.example ? { ja: currentCard.example, vi: currentCard.exampleVi } : undefined} />
-                          {/* SRS State summary line */}
-                          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[10px] sm:text-[11px] text-slate-500 font-medium pt-1">
-                            <span>Chu kỳ: <b className="text-slate-800">{intervalLabel(currentCard)}</b></span>
-                            <span>•</span>
-                            <span>Số lần ôn: <b className="text-slate-800">{currentCard.repetitions}</b></span>
-                            <span>•</span>
-                            <span>Hệ số (EF): <b className="text-slate-800">{currentCard.easeFactor}</b></span>
-                          </div>
-                        </div>
-
-                        {/* Bottom sound button */}
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              speakText(currentCard.reading || currentCard.word);
-                            }}
-                            className="p-2.5 sm:p-3 rounded-2xl bg-[#1B5E20] text-white hover:bg-[#2E7D32] transition-colors shadow-sm cursor-pointer"
-                            title="Nghe lại phát âm (phím V)"
-                          >
-                            <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                          </button>
-                        </div>
-                      </div>
-                    )}
+                  <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600">
+                    <span>Thẻ {currentIndex + 1}/{filteredCards.length} · {currentCard.examTitle}</span>
+                    <span>{isCardDueToday(currentCard) ? 'Cần ôn' : currentCard.dueDate || 'Thẻ mới'}</span>
                   </div>
-
+                  <StudyCard card={{ ...currentCard, word: currentCard.displayWord || currentCard.word }} flipped={isFlipped} flip={handleFlip} showHanViet={hv.visible}
+                    speak={() => speakText(currentCard.reading || currentCard.word)}
+                    example={currentCard.example ? {ja: currentCard.example, vi: currentCard.exampleVi} : undefined} />
+                  {isFlipped && <p className="text-center text-xs text-slate-600">
+                    Chu kỳ {intervalLabel(currentCard)} · Đã ôn {currentCard.repetitions} lần · Hệ số {currentCard.easeFactor}
+                  </p>}
                   {isFlipped && <RatingButtons schedule={currentCard} rate={handleRateCard} />}
 
                   {/* Bottom Navigation & Star Controls */}
@@ -1084,11 +949,11 @@ export default function FlashcardsPage() {
                             {card.reading}
                           </span>
                           <span className="text-2xl font-extrabold text-slate-900 font-japanese">
-                            {card.word}
+                            {card.displayWord || card.word}
                           </span>
-                          {hv.visible && hanViet(card.word, card.sinoVietnamese) && (
+                          {hv.visible && hanViet(card.displayWord || card.word, card.sinoVietnamese) && (
                             <span className="inline-block text-[11px] font-bold text-[#1B5E20] bg-[#E8F5E9] px-2 py-0.2 rounded border border-[#A5D6A7]/60 ml-2">
-                              {hanViet(card.word, card.sinoVietnamese)}
+                              {hanViet(card.displayWord || card.word, card.sinoVietnamese)}
                             </span>
                           )}
                         </div>
