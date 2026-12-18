@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewExam } from '@/lib/examCorrections';
 import React, { useEffect, useState, useMemo, useRef, useCallback, Suspense } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -59,7 +60,7 @@ function PracticeContent() {
     fetch(`/data/exams/${examId}.json`)
       .then(async (res) => {
         if (!res.ok) throw new Error("Không thể tải dữ liệu đề thi");
-        return res.json();
+        return reviewExam(await res.json());
       })
       .then((data: ExamDetail) => {
         setExam(data);

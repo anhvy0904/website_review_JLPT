@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewExam } from '@/lib/examCorrections';
 import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -60,7 +61,7 @@ export default function ResultsPage() {
     fetch(`/data/exams/${loadedAttempt.examId}.json`)
       .then(async (res) => {
         if (!res.ok) throw new Error("Không thể tải thông tin đề");
-        return res.json();
+        return reviewExam(await res.json());
       })
       .then((data: ExamDetail) => {
         setExam(data);

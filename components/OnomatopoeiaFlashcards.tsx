@@ -6,7 +6,7 @@ import { useSessionSnapshot, useStudySession } from './useStudy';
 import { dayKey, progressPercent, recordLesson, recordStudyItem, type StudyItem } from '@/lib/study';
 import { calculateNextReview, intervalLabel, type FlashcardRating } from '@/lib/storage';
 import { plainJapanese, type StudyEntry } from '@/lib/onomatopoeia';
-import { vocabulary, type Course } from '@/lib/vocabulary';
+import { vocabulary, spokenReading, type Course } from '@/lib/vocabulary';
 import { lessonCardMeaning } from '@/lib/cardGlossary';
 import { StudyCard, Countdown, RatingButtons, useDueClock, useHanViet } from './FlashcardTools';
 import { useTangoAudio } from './useTangoAudio';
@@ -151,7 +151,7 @@ export default function OnomatopoeiaFlashcards({
       <StudyCard card={{ ...card, meaning: lessonCardMeaning(card.word, card.meaning) }}
         sense={prefix + card.id} flipped={flipped} showHanViet={hv.visible}
         flip={() => { touch(); setFlipped(!flipped); }}
-        speak={() => audio.playReading(card.reading.replace(/（[^）]*）/g, '').split(/[・／/]/)[0].replace(/[［］【】\[\]]/g, '').trim() || card.word)}
+        speak={() => audio.playReading(spokenReading(card.reading) || card.word)}
         example={dialogue && {ja:plainJapanese(dialogue.ja), vi:dialogue.vi}} />
       {audio.status.startsWith('Chưa') && <p role="status">{audio.status}</p>}
       {flipped && <RatingButtons schedule={schedule(card)} rate={rate} />}

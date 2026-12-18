@@ -73,7 +73,9 @@ export default function OnomatopoeiaPractice({
         !!v &&
         Array.isArray(v.queue) &&
         v.queue.length > 0 &&
-        v.queue.every((q) => activities.some((a) => a.id === q.id)) &&
+        v.queue.every((q) => activities.some((a) => a.id === q.id && a.prompt === q.prompt &&
+          a.reading === q.reading && a.explanation === q.explanation &&
+          JSON.stringify(a.answers) === JSON.stringify(q.answers))) &&
         Number.isInteger(v.index) &&
         v.index >= 0 &&
         v.index < v.queue.length &&

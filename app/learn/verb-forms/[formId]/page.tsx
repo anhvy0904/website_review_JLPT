@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewGrammar } from '@/lib/grammarPractice';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -118,9 +119,7 @@ export default function VerbFormDetailPage() {
       .then((allQuizzes: LearningQuizItem[]) => {
         if (Array.isArray(allQuizzes)) {
           // Filter quizzes belonging to this form or general verb quizzes
-          const matched = allQuizzes.filter(
-            (q) => q.formId === formId || (!q.formId && formId === "te")
-          );
+          const matched = reviewGrammar('verb-forms', allQuizzes).filter(q => q.formId === formId);
           setQuizzes(matched);
         }
       })

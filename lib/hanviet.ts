@@ -1,5 +1,17 @@
 // Comprehensive Sino-Vietnamese (Hán Việt) dictionary for JLPT N5 - N1
 export const KANJI_HANVIET_MAP: Record<string, string> = {
+  厳: "NGHIÊM",
+  粗: "THÔ",
+  贈: "TẶNG",
+  搾: "TRÁ",
+  推: "THÔI",
+  貨: "HÓA",
+  策: "SÁCH",
+  承: "THỪA",
+  綺: "Ỷ",
+  麗: "LỆ",
+  寧: "NINH",
+  抵: "ĐỂ",
   弾: "ĐẠN",
   扱: "TRÁP",
   沖: "XUNG",
@@ -84,7 +96,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   挿: "SÁP",
   了: "LIỄU",
   躍: "DƯỢC",
-  拍: "PHÁC",
+  拍: "PHÁCH",
   握: "ÁC",
   惜: "TÍCH",
   操: "THAO",
@@ -152,7 +164,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   踊: "DŨNG",
   儘: "TẬN",
   構: "CẤU",
-  詫: "XÁ",
+  詫: "SÁ",
   援: "VIỆN",
   宣: "TUYÊN",
   翻: "PHIÊN",
@@ -168,7 +180,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   詰: "CẬT",
   揺: "DAO",
   慌: "HOẢNG",
-  濃: "NỒNG",
+  濃: "NÙNG",
   詳: "TƯỜNG",
   鮮: "TIÊN",
   死: "TỬ",
@@ -215,7 +227,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "秒": "MIỄU",
   "週": "CHU",
   "今": "KIM",
-  "昨": "TÁC",
+  "昨": "TẠC",
   "明": "MINH",
   "前": "TIỀN",
   "後": "HẬU",
@@ -422,7 +434,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "細": "TẾ",
   "新": "TÂN",
   "古": "CỔ",
-  "美": "MĨ",
+  "美": "MỸ",
   "醜": "XÚ",
   "良": "LƯƠNG",
   "悪": "ÁC",
@@ -526,7 +538,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "語": "NGỮ",
   "読": "ĐỘC",
   "書": "THƯ",
-  "記": "KÍ",
+  "記": "KÝ",
   "録": "LỤC",
   "食": "THỰC",
   "飲": "ẨM",
@@ -554,7 +566,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "断": "ĐOẠN",
   "破": "PHÁ",
   "裂": "LIỆT",
-  "折": "TRIẾT",
+  "折": "CHIẾT",
   "伸": "THÂN",
   "縮": "SÚC",
   "開": "KHAI",
@@ -580,7 +592,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "嫌": "HIỀM",
   "憎": "TĂNG",
   "怒": "NỘ",
-  "泣": "KHỐC",
+  "泣": "KHẤP",
   "笑": "TIẾU",
   "喜": "HỈ",
   "悲": "BI",
@@ -596,7 +608,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "助": "TRỢ",
   "治": "TRỊ",
   "修": "TU",
-  "理": "LÍ",
+  "理": "LÝ",
   "整": "CHỈNH",
   "消": "TIÊU",
   "費": "PHÍ",
@@ -786,7 +798,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "鉄": "THIẾT",
   "線": "TUYẾN",
   "航": "HÀNG",
-  "機": "KI",
+  "機": "CƠ",
   "船": "THUYỀN",
   "票": "PHIẾU",
   "券": "KHOÁN",
@@ -886,7 +898,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "槽": "TÀO",
   "鏡": "KÍNH",
   "鍵": "KIỆN",
-  "技": "KĨ",
+  "技": "KỸ",
   "械": "GIỚI",
   "器": "KHÍ",
   "電": "ĐIỆN",
@@ -913,7 +925,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "真": "CHÂN",
   "聖": "THÁNH",
   "仏": "PHẬT",
-  "祈": "KÌ",
+  "祈": "KỲ",
   "福": "PHÚC",
   "幸": "HẠNH",
   "運": "VẬN",
@@ -1039,7 +1051,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "段": "ĐOẠN",
   "庶": "THỨ",
   "刷": "LOÁT",
-  "伎": "KĨ",
+  "伎": "KỸ",
   "告": "CÁO",
   "版": "BẢN",
   "枚": "MAI",
@@ -1070,7 +1082,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "紹": "THIỆU",
   "介": "GIỚI",
   "込": "NHẬP",
-  "希": "HI",
+  "希": "HY",
   "絡": "LẠC",
   "打": "ĐẢ",
   "飼": "TỰ",
@@ -1157,7 +1169,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "程": "TRÌNH",
   "阿": "A",
   "尋": "TẦM",
-  "訪": "PHÓNG",
+  "訪": "PHỎNG",
   "盛": "THỊNH",
   "片": "PHIẾN",
   "往": "VÃNG",
@@ -1210,7 +1222,7 @@ export const KANJI_HANVIET_MAP: Record<string, string> = {
   "雄": "HÙNG",
   "雰": "PHÂN",
   "質": "CHẤT",
-  "叱": "SẤC",
+  "叱": "SẤT",
   "勢": "THẾ",
   "収": "THU",
   "胞": "BÀO",
@@ -1288,6 +1300,20 @@ function readingAt(chars: string[], index: number) {
   if (c === '長' && (/[成部社校課会隊院市村船店]/.test(before) || /[男女兄姉]/.test(after))) return 'TRƯỞNG';
   if (c === '楽' && (before === '音' || /[器曲団譜]/.test(after))) return 'NHẠC';
   if (c === '重' && /[なね]/.test(after)) return 'TRÙNG';
+  if (c === '弾' && /[くきけいかこ]/.test(after)) return 'ĐÀN';
+  if (c === '画' && /[計企区規]/.test(before)) return 'HOẠCH';
+  if (c === '易' && (after === 'し' || /[簡容安平]/.test(before))) return 'DỊ';
+  if (c === '興' && /[味趣]/.test(after)) return 'HỨNG';
+  if (c === '好' && (after === '奇' || /[むみん]/.test(after))) return 'HIẾU';
+  if (c === '行' && (before === '銀' || after === '列' || before === '改')) return 'HÀNG';
+  if (c === '行' && after === '儀') return 'HẠNH';
+  if (c === '分' && /[部身本成職]/.test(before)) return 'PHẬN';
+  if (c === '要' && /[求望請]/.test(after)) return 'YÊU';
+  if (c === '断' && /[診判決推]/.test(before)) return 'ĐOÁN';
+  if (c === '強' && before === '勉') return 'CƯỠNG';
+  if (c === '少' && /[男女年]/.test(after)) return 'THIẾU';
+  if (c === '難' && /[災避遭]/.test(before)) return 'NẠN';
+  if (c === '当' && /[適正妥]/.test(before)) return 'ĐÁNG';
   return KANJI_HANVIET_MAP[c];
 }
 
@@ -1308,7 +1334,9 @@ export function getHanViet(text: string): string {
 
   for (let index = 0; index < chars.length; index++) {
     const c = chars[index];
-    if (isKanji(c)) {
+    if (c === '々' && index > 0 && isKanji(chars[index - 1])) {
+      result.push(readingAt(chars, index - 1) || chars[index - 1]);
+    } else if (isKanji(c)) {
       const hv = readingAt(chars, index);
       if (hv) {
         result.push(hv);

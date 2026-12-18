@@ -453,7 +453,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 弟は毎日【家事の*手伝い*】をする。 — Em trai tôi phụ làm việc nhà mỗi ngày. — phụ làm việc nhà
 - 【*心臓*の*働き*】を図で説明した。 — Tôi dùng sơ đồ để giải thích hoạt động của tim. — hoạt động của tim
 - 生徒が【学校の*決まり*】を守る。 — Học sinh tuân thủ nội quy nhà trường. — nội quy trường học
-- 【*昨日*の*騒ぎ*】を知っている？ — Bạn biết vụ ồn ào hôm qua không? — vụ ồn ào hôm qua
+- 【*昨日*の*騒ぎ*】についてご説明いたします。 — Tôi xin giải thích về vụ ồn ào hôm qua. — vụ ồn ào hôm qua
 - 【*突然*の*知らせ*】にみんな驚いた。 — Tin bất ngờ khiến ai cũng sửng sốt. — tin bất ngờ
 - 【*友人*の*頼み*】を断れなかった。 — Tôi không thể từ chối lời nhờ vả của bạn. — lời nhờ vả của bạn
 - 温泉で【旅の*疲れ*】を取った。 — Tôi ngâm suối nước nóng cho hết mệt sau chuyến đi. — sự mệt mỏi sau chuyến đi
@@ -461,7 +461,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 【年の*始め*】に目標を決める。 — Tôi đặt mục tiêu vào đầu năm. — đầu năm
 - 早く【*物語*の*続き*】が読みたい。 — Tôi muốn sớm được đọc phần tiếp theo của câu chuyện. — phần tiếp theo của câu chuyện
 - 【年の*暮れ*】に大掃除をする。 — Cuối năm chúng tôi tổng vệ sinh nhà cửa. — cuối năm
-- 【東京*行き*の列車】に乗った。 — Tôi lên chuyến tàu đi Tokyo. — tàu đi Tokyo
+- 【*行き*は電車】で、帰りはバスにした。 — Lượt đi tôi đi tàu điện, lượt về tôi chọn xe buýt. — lượt đi bằng tàu điện
 - 【*帰り*のバス】で眠ってしまった。 — Tôi ngủ quên trên chuyến xe buýt về nhà. — xe buýt chiều về
 - 【*急ぎ*の仕事】が入ったので、先に帰ってください。 — Tôi có việc gấp nên bạn cứ về trước nhé. — việc gấp
 - 【*電車*の*遅れ*】で授業に間に合わなかった。 — Vì tàu trễ nên tôi không kịp giờ học. — việc tàu trễ
@@ -807,7 +807,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 小さな町ではすぐ【*うわさ*が*広まる*】。 — Ở thị trấn nhỏ, tin đồn lan rất nhanh. — tin đồn lan rộng
 - 例を読むと【*理解*が*深まる*】。 — Đọc ví dụ giúp tôi hiểu sâu hơn. — hiểu sâu hơn
 - 彼とはよく【意見が*合う*】。 — Tôi và anh ấy thường đồng quan điểm. — đồng quan điểm
-- 風で【窓が*開く*】。 — Gió thổi bật cửa sổ. — cửa sổ mở ra
+- 先生の合図で【教科書を*開く*】。 — Khi thầy ra hiệu, chúng tôi mở sách giáo khoa. — mở sách giáo khoa
 - この畑では【野菜がよく*育つ*】。 — Rau ở ruộng này phát triển tốt. — rau phát triển tốt
 - 靴を脱ぐと【足が*臭い*】のが気になる。 — Tôi ngại chân có mùi khi cởi giày. — chân có mùi hôi
 - 今日の犬は【*様子*が*おかしい*】。 — Hôm nay con chó có biểu hiện lạ. — có biểu hiện lạ
@@ -1018,7 +1018,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 【*彼*の秘密】は誰にも言わない。 — Tôi sẽ không kể bí mật của anh ấy cho ai. — bí mật của anh ấy
 - 【*恋愛*と結婚】は別だと思う。 — Tôi nghĩ tình yêu và hôn nhân là hai chuyện khác nhau. — tình yêu và hôn nhân
 - 【家族の*存在*】が支えになった。 — Gia đình ở bên đã tiếp thêm sức mạnh cho tôi. — sự hiện diện của gia đình
-- 【*我々*の*未来*】は我々で決めよう。 — Hãy tự quyết định tương lai của chúng ta. — tương lai của chúng ta
+- 【*我々*の*未来*】は自分たちで決めよう。 — Hãy tự quyết định tương lai của chúng ta. — tương lai của chúng ta
 - 【*名字*と名前】を分けて書く。 — Hãy viết riêng họ và tên. — họ và tên
 - 【*性別*と*年齢*】を記入する欄がある。 — Có mục để điền giới tính và tuổi tác. — giới tính và tuổi tác
 - 【*老人*と*幼児*】に席を譲った。 — Tôi nhường chỗ cho người già và trẻ nhỏ. — người già và trẻ nhỏ
@@ -2047,7 +2047,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 兄は自動車【*工場*に*勤める*】。 — Anh tôi làm việc ở nhà máy ô tô. — làm việc ở nhà máy
 - 子供たちは元気に【*外*で遊ぶ】。 — Lũ trẻ vui đùa ngoài trời. — chơi ngoài trời
 - ソファに【足を*組んで**座る*】。 — Tôi ngồi bắt chéo chân trên ghế sofa. — ngồi bắt chéo chân
-- 趣味で弦【弦*楽器*を*弾く*】。 — Tôi chơi nhạc cụ dây như một thú vui. — chơi nhạc cụ
+- 妹は週末に【弦*楽器*を*弾く*】。 — Cuối tuần em gái tôi chơi nhạc cụ dây. — chơi nhạc cụ dây
 - 詳しいことは【*専門家*に聞く】。 — Chi tiết thì tôi sẽ hỏi chuyên gia. — hỏi chuyên gia
 - 食後に【*薬*を飲む】。 — Tôi uống thuốc sau bữa ăn. — uống thuốc
 - 【機械を*扱う*】には訓練が必要だ。 — Muốn vận hành máy móc thì phải qua đào tạo. — vận hành máy móc
@@ -2119,7 +2119,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 【*以前*の*職場*】に顔を出した。 — Tôi ghé thăm chỗ làm cũ. — chỗ làm cũ
 - 【*複雑*な事情】があったようだ。 — Có vẻ sự tình khá phức tạp. — hoàn cảnh phức tạp
 - 【*女性客*の*好み*】を調査した。 — Cửa hàng khảo sát sở thích của khách nữ. — sở thích của khách nữ
-- 【授業の*間*の休憩】は10分だ。 — Giờ nghỉ giữa các tiết học kéo dài mười phút. — giờ nghỉ giữa các tiết học
+- 【駅と学校の*間*】に郵便局がある。 — Có một bưu điện nằm giữa nhà ga và trường học. — giữa nhà ga và trường học
 - 【*緑*の多い町】に住みたい。 — Tôi muốn sống ở một thị trấn nhiều cây xanh. — thị trấn nhiều cây xanh
 - 【*青*と*紫*の違い】を説明した。 — Tôi giải thích sự khác nhau giữa màu xanh lam và màu tím. — sự khác nhau giữa màu xanh lam và màu tím
 - 海外で【日本の*茶*】を売っている。 — Tôi bán trà Nhật Bản ở nước ngoài. — trà Nhật Bản

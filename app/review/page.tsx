@@ -1,4 +1,5 @@
 "use client";
+import { reviewExam } from '@/lib/examCorrections';
 import StudyOverview from "@/components/StudyOverview";
 import { PondHeader } from '@/components/PondGreeting';
 import { readStudy, needsReview, recordStudyItem } from '@/lib/study';
@@ -49,7 +50,7 @@ export default function ReviewPage() {
     Promise.all(
       examIds.map((id) =>
         fetch(`/data/exams/${id}.json`)
-          .then((res) => (res.ok ? res.json() : null))
+          .then((res) => (res.ok ? res.json().then(reviewExam) : null))
           .catch(() => null)
       )
     )

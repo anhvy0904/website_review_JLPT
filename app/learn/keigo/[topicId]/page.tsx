@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewGrammar } from '@/lib/grammarPractice';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -48,7 +49,7 @@ export default function KeigoTopicDetailPage() {
       .then((res) => res.json())
       .then((allQuizzes: LearningQuizItem[]) => {
         if (Array.isArray(allQuizzes)) {
-          const matched = allQuizzes.filter((q) => q.topicId === topicId);
+          const matched = reviewGrammar('keigo', allQuizzes).filter(q => q.topicId === topicId);
           setQuizzes(matched);
         }
       })

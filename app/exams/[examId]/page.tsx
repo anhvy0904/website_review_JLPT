@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewExam } from '@/lib/examCorrections';
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -35,7 +36,7 @@ export default function ExamDetailPage() {
     fetch(`/data/exams/${examId}.json`)
       .then(async (res) => {
         if (!res.ok) throw new Error("Không tìm thấy đề thi này");
-        return res.json();
+        return reviewExam(await res.json());
       })
       .then((data: ExamDetail) => {
         setExam(data);

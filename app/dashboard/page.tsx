@@ -1,4 +1,5 @@
 "use client";
+import { reviewExam } from '@/lib/examCorrections';
 import StudyOverview from "@/components/StudyOverview";
 import { Frog } from '@/components/Frog';
 import { PondHeader } from '@/components/PondGreeting';
@@ -51,7 +52,7 @@ export default function DashboardPage() {
     Promise.all(
       uniqueExamIds.map((id) =>
         fetch(`/data/exams/${id}.json`)
-          .then((res) => (res.ok ? res.json() : null))
+          .then((res) => (res.ok ? res.json().then(reviewExam) : null))
           .catch(() => null)
       )
     )

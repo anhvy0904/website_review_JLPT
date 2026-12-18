@@ -1,3 +1,4 @@
+import { reviewExam } from './examCorrections';
 import { ExamDetail, ExamIndexItem } from "./types";
 
 export async function getExamIndex(): Promise<ExamIndexItem[]> {
@@ -34,7 +35,7 @@ export async function getExamById(examId: string): Promise<ExamDetail | null> {
       const filePath = path.join(process.cwd(), "public", "data", "exams", `${examId}.json`);
       if (fs.existsSync(filePath)) {
         const raw = fs.readFileSync(filePath, "utf8");
-        return JSON.parse(raw);
+        return reviewExam(JSON.parse(raw));
       }
     } catch (err) {
       console.error(`Lỗi khi đọc file đề ${examId}.json trên server:`, err);
@@ -45,7 +46,7 @@ export async function getExamById(examId: string): Promise<ExamDetail | null> {
   try {
     const res = await fetch(`/data/exams/${examId}.json`, { cache: "no-store" });
     if (!res.ok) throw new Error(`Không tìm thấy đề ${examId}`);
-    return await res.json();
+    return reviewExam(await res.json());
   } catch (err) {
     console.error(`Lỗi khi fetch đề ${examId}:`, err);
     return null;
