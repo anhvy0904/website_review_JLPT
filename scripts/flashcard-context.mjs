@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import ts from 'typescript';
 
 fs.mkdirSync('.jlpt-data/context', { recursive: true });
-for (const name of ['hanviet', 'cardGlossary', 'kanji-dict', 'vocabulary']) {
+for (const name of ['hanviet', 'cardGlossary', 'kanji-dict', 'vocabulary', 'examCorrections', 'onomatopoeia', 'lessonPractice', 'grammarPractice']) {
   const { outputText } = ts.transpileModule(fs.readFileSync('lib/' + name + '.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   });
@@ -14,6 +14,7 @@ for (const name of ['hanviet', 'cardGlossary', 'kanji-dict', 'vocabulary']) {
 const require = createRequire(import.meta.url);
 const { getEnrichedQuestionVocabulary } = require('../.jlpt-data/context/kanji-dict.js');
 const { fromTango, fromMimikara } = require('../.jlpt-data/context/vocabulary.js');
+const { reviewExam } = require('../.jlpt-data/context/examCorrections.js');
 const root = 'public/data/';
 const read = name => JSON.parse(fs.readFileSync(root + name + '.json', 'utf8'));
 const [notes, soundNotes] = fs.readFileSync('docs/flashcard-examples.md', 'utf8').split('## Âm thanh và sắc thái');
@@ -92,8 +93,11 @@ for (const file of fs.readdirSync(root + 'exams')) {
   if (!file.endsWith('.json') || file === 'index.json') continue;
   const exam = read('exams/' + file.slice(0, -5));
   if (exam.status !== 'published') continue;
-  for (const q of exam.questions) for (const v of getEnrichedQuestionVocabulary(q)) register(v.word);
+  for (const q of reviewExam(exam).questions) for (const v of getEnrichedQuestionVocabulary(q)) register(v.word);
 }
+// Keep contexts available for older cards even when their source option
+// is no longer included in the reviewed set of suggested vocabulary.
+for (const word of ['炒る', '表', '白']) register(word);
 // Keep the two readings distinct on saved cards.
 for (const [kana, phrase] of [['そば', '母の側にいる'], ['がわ', '駅の反対側に行く']]) {
   const row = byWord.get('側').find(r => r.phrase.text === phrase);

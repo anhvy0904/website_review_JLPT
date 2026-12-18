@@ -1,5 +1,6 @@
 "use client";
 import { correctedTerm } from '@/lib/cardGlossary';
+import { hiragana, spokenReading } from '@/lib/vocabulary';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
@@ -89,7 +90,8 @@ export default function FlashcardsPage() {
   const reloadCards = useCallback(() => {
     const cards = getAllFlashcards().map(card => {
       const term = correctedTerm(card.word, card.reading);
-      return term ? { ...card, reading: term.reading, meaning: term.meaning, displayWord: term.word } : card;
+      return { ...card, reading: hiragana(term?.reading ?? card.reading),
+        meaning: term?.meaning ?? card.meaning, displayWord: term?.word ?? card.word };
     });
     setAllCards(cards);
     const progress = getFlashcardsProgress();
@@ -205,7 +207,7 @@ export default function FlashcardsPage() {
   const speakText = useCallback((text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(spokenReading(text) || text);
     utterance.lang = "ja-JP";
     utterance.rate = 0.9;
     window.speechSynthesis.speak(utterance);

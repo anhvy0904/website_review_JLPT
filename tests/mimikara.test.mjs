@@ -35,7 +35,7 @@ test('the shared course maps the correct reading, word number and dictionary mea
     assert.equal(entry.sectionId, String(lesson.id));
     assert.equal(entry.id, String(word.id));
     assert.equal(entry.word, word.word);
-    assert.equal(entry.reading, word.reading);
+    assert.equal(entry.reading, word.reading.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)));
     assert.equal(entry.meaning, word.meaning);
   }
 });

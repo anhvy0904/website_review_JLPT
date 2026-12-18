@@ -1,4 +1,5 @@
 'use client';
+import { reviewExam } from '@/lib/examCorrections';
 import { learnerStorage } from '@/lib/learnerStorage';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -178,7 +179,7 @@ export default function StudyOverview({
             async (id) => {
               try {
                 const r = await fetch(`/data/exams/${id}.json`);
-                return r.ok ? await r.json() : null;
+                return r.ok ? reviewExam(await r.json()) : null;
               } catch {
                 return null;
               }

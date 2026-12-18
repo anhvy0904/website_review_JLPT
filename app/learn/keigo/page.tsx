@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewGrammar } from '@/lib/grammarPractice';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { LearningQuizPlayer, LearningQuizItem } from "@/components/LearningQuizPlayer";
@@ -61,7 +62,7 @@ export default function KeigoHubPage() {
     fetch("/data/learning/quizzes/keigo-quizzes.json")
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data)) setQuizzes(data);
+        if (Array.isArray(data)) setQuizzes(reviewGrammar('keigo', data));
       })
       .catch((err) => console.error(err));
   }, []);

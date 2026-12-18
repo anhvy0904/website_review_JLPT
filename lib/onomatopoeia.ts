@@ -4,6 +4,7 @@ const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-zA-Z0-9_-]+$/);
 const entrySchema = z.object({
   id, sectionId: id, word: text, reading: text, meaning: text, explanation: text,
+  practiceExample: z.object({ ja: text, vi: text }).optional(),
   sourcePage: z.number().int().positive().nullable(),
   conversations: z.array(z.object({ context: text, dialogues: z.array(z.object({ speaker: z.string(), ja: text, vi: text })).min(1) })),
 });
@@ -65,16 +66,25 @@ export function makeActivities(book: OnomatopoeiaBook, selected: StudyEntry[], m
     const provided = book.quizzes.filter(item => item.entryId === entry.id);
     if (provided.length) return provided.map(q => ({ id: q.id, entryId: q.entryId, prompt: q.question, options: q.options, answers: [q.options[q.answerIndex]], explanation: q.explanation }));
     const unique = new Map<string, string>();
-    for (const item of [...selected.slice(index + 1), ...selected.slice(0, index), ...book.entries.slice(0, 10)]) {
+    const senses = (s: string) => s.split(/[,;/()]/).map(normalizeAnswer).filter(Boolean);
+    const used = new Set(senses(entry.meaning));
+    for (const item of [...selected.slice(index + 1), ...selected.slice(0, index), ...book.entries]) {
+      const parts = senses(item.meaning);
+      if (item.word === entry.word || parts.some(p => used.has(p))) continue;
       const norm = normalizeAnswer(item.meaning);
-      if (norm !== normalizeAnswer(entry.meaning)) unique.set(norm, item.meaning);
+      if (norm === normalizeAnswer(entry.meaning)) continue;
+      unique.set(norm, item.meaning);
+      parts.forEach(p => used.add(p));
       if (unique.size === 3) break;
     }
     const distractors = Array.from(unique.values());
     if (!distractors.length) return [];
     const options = [...distractors];
     options.splice(Math.floor(Math.random() * (options.length + 1)), 0, entry.meaning);
-    return [{ id: `quiz-${entry.id}`, entryId: entry.id, prompt: `「${entry.word}」 có nghĩa là gì?`, options, answers: [entry.meaning], explanation: entry.explanation }];
+    const example = entry.practiceExample;
+    const prompt = example ? example.ja + '\n「' + entry.word + '」 có nghĩa gì trong câu trên?' : `「${entry.word}」 có nghĩa là gì?`;
+    const explanation = example ? entry.word + '（' + entry.reading + '） · ' + entry.meaning + '\n' + example.vi : entry.explanation;
+    return [{ id: `quiz-${entry.id}`, entryId: entry.id, prompt, options, answers: [entry.meaning], explanation }];
   });
   if (mode === 'dictation') return selected.flatMap(entry => {
     const provided = book.dictations.filter(item => item.entryId === entry.id);

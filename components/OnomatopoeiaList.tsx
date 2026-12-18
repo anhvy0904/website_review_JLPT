@@ -1,5 +1,6 @@
 'use client';
 import { progressPercent } from '@/lib/study';
+import { spokenReading } from '@/lib/vocabulary';
 import { learnerStorage } from '@/lib/learnerStorage';
 
 import { useEffect, useState } from 'react';
@@ -267,7 +268,7 @@ export default function OnomatopoeiaList({
                   )}
                 </div>
                 <button
-                  onClick={() => speak(entry.reading.split(/[／/・]/)[0])}
+                  onClick={() => speak(spokenReading(entry.reading))}
                   aria-label={`Nghe ${entry.word}`}
                   className="rounded-full bg-emerald-50 p-3 text-emerald-800 hover:bg-emerald-100"
                 >

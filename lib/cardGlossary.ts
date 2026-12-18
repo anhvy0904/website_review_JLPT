@@ -284,6 +284,8 @@ const glossary: Record<string, [string, string]> = {
 };
 
 export function correctedTerm(word: string, reading: string) {
+  if (word === '乗りかえ') return { word: '乗り換え', reading: 'のりかえ', meaning: 'đổi chuyến tàu, xe' };
+  if (word === '札' && reading === 'ふだ') return { word, reading, meaning: 'thẻ, nhãn' };
   const term = word === 'お持ちしてください' ? 'お持ちください'
     : /[。、？！]/.test(word) ? reading : word.replace(/[「」]/g, '');
   if (!Object.hasOwn(glossary, term)) return;

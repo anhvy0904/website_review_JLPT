@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Clock3, Eye, EyeOff, RotateCw, Volume2 } from 'lucide-react';
 import { getHanViet } from '@/lib/hanviet';
+import { readingNote } from '@/lib/vocabulary';
 import { learnerStorage } from '@/lib/learnerStorage';
 import { calculateNextReview, intervalLabel, type FlashcardRating, type ReviewCalculationResult } from '@/lib/storage';
 
@@ -30,7 +31,7 @@ export function useHanViet() {
 }
 
 export function hanViet(word: string, saved?: string) {
-  const readings = word.split(/[・／/]/).map(part => getHanViet(part)).filter(Boolean);
+  const readings = word.replace(/（([^）]+)）$/, '・$1').split(/[・／/]/).map(part => getHanViet(part)).filter(Boolean);
   const value = Array.from(new Set(readings)).join(' · ') || saved?.trim() || '';
   return /[一-龯ぁ-ヿ]/.test(value) ? '' : value;
 }
@@ -144,6 +145,7 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
   sense?: string;
 }) {
   const hv = showHanViet && hanViet(card.word, card.sinoVietnamese);
+  const note = flipped && readingNote(card.word, card.reading);
   return <section aria-label="Thẻ từ vựng" className="relative rounded-3xl border border-emerald-200 bg-emerald-50 p-3 text-center [overflow-wrap:anywhere] sm:p-5">
     <button type="button" onClick={flip} aria-expanded={flipped}
       className={'flex w-full flex-col items-center justify-center gap-3 rounded-xl pb-3 pt-2 ' + (flipped ? '' : 'min-h-64')}>
@@ -158,6 +160,9 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
       {flipped && <>
         {card.reading && card.reading !== card.word && <span lang="ja" className="font-japanese text-lg text-emerald-800">{card.reading}</span>}
         <span className="text-xl font-extrabold text-slate-900">{card.meaning}</span>
+        {note && <span className="max-w-prose rounded-xl bg-white px-3 py-2 text-left text-sm leading-relaxed text-slate-700">
+          <strong className="text-emerald-800">Cách đọc </strong>{note}
+        </span>}
       </>}
     </button>
     <button type="button" onClick={speak} aria-label="Nghe phát âm"

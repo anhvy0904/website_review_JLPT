@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewGrammar } from '@/lib/grammarPractice';
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { VerbConjugatorTool } from "@/components/VerbConjugatorTool";
@@ -44,7 +45,7 @@ export default function VerbFormsHubPage() {
     fetch("/data/learning/quizzes/verb-forms-quizzes.json")
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data)) setQuizzes(data);
+        if (Array.isArray(data)) setQuizzes(reviewGrammar('verb-forms', data));
       })
       .catch((err) => console.error(err));
 

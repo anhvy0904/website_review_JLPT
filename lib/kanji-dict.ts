@@ -1,6 +1,7 @@
 // Từ điển ánh xạ Hiragana -> Chữ Hán (Kanji), Âm Hán Việt và Nghĩa tiếng Việt
 // Phục vụ việc hiển thị chữ Hán tương ứng bên cạnh các đáp án trắc nghiệm JLPT N5 - N1
 import { correctedTerm } from './cardGlossary';
+import { hiragana } from './vocabulary';
 import { getHanViet, isKanji, extractTestedTarget } from "./hanviet";
 
 export interface OptionKanjiInfo {
@@ -70,7 +71,7 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "いそがしい": { kanji: "忙しい", hanViet: "MANG", meaningVi: "bận rộn" },
   "くるしい": { kanji: "苦しい", hanViet: "KHỔ", meaningVi: "đau khổ, khó thở" },
   "かなしい": { kanji: "悲しい", hanViet: "BI", meaningVi: "đau buồn" },
-  "うれしい": { kanji: "嬉しい", hanViet: "HỈ", meaningVi: "vui mừng" },
+  "うれしい": { kanji: "嬉しい", hanViet: "HI", meaningVi: "vui mừng" },
   "たのしい": { kanji: "楽しい", hanViet: "LẠC", meaningVi: "vui vẻ" },
   "ほしい": { kanji: "欲しい", hanViet: "DỤC", meaningVi: "mong muốn" },
   "おとなしい": { kanji: "大人しい", hanViet: "ĐẠI NHÂN", meaningVi: "ngoan ngoãn, điềm đạm" },
@@ -80,14 +81,14 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "くばって": { kanji: "配って", hanViet: "PHỐI", meaningVi: "phân phát, chia phát" },
   "あずかって": { kanji: "預かって", hanViet: "DỰ", meaningVi: "trông nom, giữ hộ" },
   "ひろって": { kanji: "拾って", hanViet: "THẬP", meaningVi: "nhặt lấy" },
-  "すてて": { kanji: "捨てて", hanViet: "XÁ", meaningVi: "vứt bỏ" },
+  "すてて": { kanji: "捨てて", hanViet: "XẢ", meaningVi: "vứt bỏ" },
   "うって": { kanji: "打つ / 売る", hanViet: "ĐẢ / MẠI", meaningVi: "đánh, đập / bán hàng" },
   "とって": { kanji: "取って / 撮って", hanViet: "THỦ / TOÁT", meaningVi: "lấy, cầm / chụp ảnh" },
   "もって": { kanji: "持って", hanViet: "TRÌ", meaningVi: "cầm, mang theo" },
   "かって": { kanji: "買って / 飼って", hanViet: "MÃI / TỰ", meaningVi: "mua sắm / nuôi thú" },
-  "かさねて": { kanji: "重ねて", hanViet: "TRỌNG", meaningVi: "chồng lên, lặp lại" },
+  "かさねて": { kanji: "重ねて", hanViet: "TRÙNG", meaningVi: "chồng lên, lặp lại" },
   "たばねて": { kanji: "束ねて", hanViet: "THÚC", meaningVi: "bó lại, buộc lại" },
-  "たずねて": { kanji: "尋ねて / 訪ねて", hanViet: "TẦM / PHÓNG", meaningVi: "hỏi thăm / ghé thăm" },
+  "たずねて": { kanji: "尋ねて / 訪ねて", hanViet: "TẦM / PHỎNG", meaningVi: "hỏi thăm / ghé thăm" },
   "おもねて": { kanji: "阿ねて", hanViet: "A", meaningVi: "nịnh hót, a dua" },
   "けずる": { kanji: "削る", hanViet: "TƯỚC", meaningVi: "gọt, bào, cắt giảm" },
   "きる": { kanji: "切る / 着る", hanViet: "THIẾT / TRƯỚC", meaningVi: "cắt / mặc áo" },
@@ -113,7 +114,7 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "しょうひ": { kanji: "消費", hanViet: "TIÊU PHÍ", meaningVi: "tiêu dùng, tiêu thụ" },
   "ほぞん": { kanji: "保存", hanViet: "BẢO TỒN", meaningVi: "bảo tồn, lưu trữ" },
   "つうか": { kanji: "通過 / 通貨", hanViet: "THÔNG QUÁ / THÔNG HÓA", meaningVi: "đi qua / tiền tệ" },
-  "みぶん": { kanji: "身分", hanViet: "THÂN PHÂN", meaningVi: "thân phận, địa vị xã hội" },
+  "みぶん": { kanji: "身分", hanViet: "THÂN PHẬN", meaningVi: "thân phận, địa vị xã hội" },
   "しんぶん": { kanji: "新聞", hanViet: "TÂN VĂN", meaningVi: "tờ báo" },
   "しゅるい": { kanji: "種類", hanViet: "CHỦNG LOẠI", meaningVi: "chủng loại, phân loại" },
   "とういつ": { kanji: "統一", hanViet: "THỐNG NHẤT", meaningVi: "thống nhất quốc gia" },
@@ -137,7 +138,7 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "しゅいん": { kanji: "朱印", hanViet: "CHU ẤN", meaningVi: "con dấu đỏ đền chùa" },
   "しゅういん": { kanji: "衆院", hanViet: "CHÚNG VIỆN", meaningVi: "Hạ viện Nhật Bản" },
   "よほう": { kanji: "予報", hanViet: "DỰ BÁO", meaningVi: "dự báo thời tiết" },
-  "ようぼう": { kanji: "要望", hanViet: "YẾU VỌNG", meaningVi: "yêu cầu, nguyện vọng" },
+  "ようぼう": { kanji: "要望", hanViet: "YÊU VỌNG", meaningVi: "yêu cầu, nguyện vọng" },
   "よぼう": { kanji: "予防", hanViet: "DỰ PHÒNG", meaningVi: "phòng ngừa bệnh tật" },
   "こうこく": { kanji: "広告", hanViet: "QUẢNG CÁO", meaningVi: "quảng cáo thông tin" },
   "ひじょうぐち": { kanji: "非常口", hanViet: "PHI THƯỜNG KHẨU", meaningVi: "cửa thoát hiểm nguy cấp" },
@@ -153,9 +154,9 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "たいさく": { kanji: "対策", hanViet: "ĐỐI SÁCH", meaningVi: "biện pháp xử lý" },
   "しょうち": { kanji: "承知", hanViet: "THỪA TRI", meaningVi: "hiểu rõ, nhận thức" },
   "つごう": { kanji: "都合", hanViet: "ĐÔ HỢP", meaningVi: "điều kiện thuận tiện" },
-  "きぼう": { kanji: "希望", hanViet: "HI VỌNG", meaningVi: "hi vọng, nguyện vọng" },
+  "きぼう": { kanji: "希望", hanViet: "HY VỌNG", meaningVi: "hi vọng, nguyện vọng" },
   "けいやく": { kanji: "契約", hanViet: "KHẾ ƯỚC", meaningVi: "hợp đồng giao kết" },
-  "えんき": { kanji: "延期", hanViet: "DUYÊN KỲ", meaningVi: "trì hoãn, hoãn lại" },
+  "えんき": { kanji: "延期", hanViet: "DIÊN KỲ", meaningVi: "trì hoãn, hoãn lại" },
   "やくそく": { kanji: "約束", hanViet: "ƯỚC THÚC", meaningVi: "lời hứa, cuộc hẹn" },
 
   // --- Từ tượng thanh, tượng hình (Onomatopoeia) ---
@@ -221,11 +222,11 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "あらった": { kanji: "洗った", hanViet: "TẨY", meaningVi: "đã rửa (từ gốc 洗う)" },
   "さわった": { kanji: "触った", hanViet: "XÚC", meaningVi: "đã chạm, sờ vào (từ gốc 触る)" },
   "ふいた": { kanji: "拭いた", hanViet: "THỨC", meaningVi: "đã lau chùi (từ gốc 拭く)" },
-  "はいた": { kanji: "掃いた / 履いた", hanViet: "TẢO / LÍ", meaningVi: "quét nhà / xỏ giày" },
+  "はいた": { kanji: "掃いた / 履いた", hanViet: "TẢO / LÝ", meaningVi: "quét nhà / xỏ giày" },
   "むきあい": { kanji: "向き合い", hanViet: "HƯỚNG HỢP", meaningVi: "đối diện, giáp mặt nhau" },
   "つたえあい": { kanji: "伝え合い", hanViet: "TRUYỀN HỢP", meaningVi: "truyền đạt thông tin cho nhau" },
   "しりあい": { kanji: "知り合い", hanViet: "TRI HỢP", meaningVi: "người quen biết" },
-  "ゆずりあい": { kanji: "ゆずり合い", hanViet: "NHƯỢNG HỢP", meaningVi: "nhường nhịn lẫn nhau" },
+  "ゆずりあい": { kanji: "ゆずり合い", hanViet: "HỢP", meaningVi: "nhường nhịn lẫn nhau" },
   "のりかえ": { kanji: "乗り換え", hanViet: "THỪA HOÁN", meaningVi: "đổi chuyến tàu, đổi xe" },
   "のりあわせ": { kanji: "乗り合わせ", hanViet: "THỪA HỢP", meaningVi: "đi chung xe, đi cùng chuyến" },
   "のりこし": { kanji: "乗り越し", hanViet: "THỪA VIỆT", meaningVi: "đi quá ga cần xuống" },
@@ -238,7 +239,7 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "かいふく": { kanji: "回復", hanViet: "HỒI PHỤC", meaningVi: "hồi phục sức khỏe, khôi phục" },
   "しゅうり": { kanji: "修理", hanViet: "TU LÝ", meaningVi: "sửa chữa máy móc, đồ vật" },
   "むちゅう": { kanji: "夢中", hanViet: "MỘNG TRUNG", meaningVi: "say mê, chìm đắm (trở nên say mê)" },
-  "きょうみ": { kanji: "興味", hanViet: "HƯNG VỊ", meaningVi: "hứng thú, sự thích thú" },
+  "きょうみ": { kanji: "興味", hanViet: "HỨNG VỊ", meaningVi: "hứng thú, sự thích thú" },
   "かんしん": { kanji: "関心", hanViet: "QUAN TÂM", meaningVi: "mối quan tâm, để ý" },
   "じょうねつ": { kanji: "情熱", hanViet: "TÌNH NHIỆT", meaningVi: "nhiệt huyết, niềm đam mê" },
   "よぞら": { kanji: "夜空", hanViet: "DẠ KHÔNG", meaningVi: "bầu trời đêm" },
@@ -247,11 +248,11 @@ export const HIRAGANA_TO_KANJI_DICT: Record<string, { kanji: string; hanViet: st
   "みせ": { kanji: "店", hanViet: "ĐIẾM", meaningVi: "cửa hàng, tiệm" },
   "ちこく": { kanji: "遅刻", hanViet: "TRÌ KHẮC", meaningVi: "đi trễ, muộn giờ" },
   "よごれる": { kanji: "汚れる", hanViet: "Ô", meaningVi: "bị bẩn, dính dơ" },
-  "きれい": { kanji: "綺麗", hanViet: "KỈ LỆ", meaningVi: "sạch sẽ, xinh đẹp" },
+  "きれい": { kanji: "綺麗", hanViet: "Ỷ LỆ", meaningVi: "sạch sẽ, xinh đẹp" },
   "しお": { kanji: "塩", hanViet: "DIÊM", meaningVi: "muối ăn" },
   "あじ": { kanji: "味", hanViet: "VỊ", meaningVi: "mùi vị, hương vị" },
   "うすい": { kanji: "薄い", hanViet: "BẠC", meaningVi: "vị nhạt, màu nhạt, mỏng" },
-  "こい": { kanji: "濃い", hanViet: "NỒNG", meaningVi: "vị đậm, màu đậm, đặc" },
+  "こい": { kanji: "濃い", hanViet: "NÙNG", meaningVi: "vị đậm, màu đậm, đặc" },
   "しんゆう": { kanji: "親友", hanViet: "THÂN HỮU", meaningVi: "bạn thân" },
   "しんかんせん": { kanji: "新幹線", hanViet: "TÂN CÁN TUYẾN", meaningVi: "tàu siêu tốc Shinkansen" },
   "めんせつ": { kanji: "面接", hanViet: "DIỆN TIẾP", meaningVi: "buổi phỏng vấn xin việc" },
@@ -414,7 +415,7 @@ export const KANJI_WORDS_DICT: Record<string, { reading: string; meaningVi: stri
   "席": { reading: "せき", meaningVi: "chỗ ngồi" },
   "座席": { reading: "ざせき", meaningVi: "chỗ ngồi (trên phương tiện, rạp)" },
   "株": { reading: "かぶ", meaningVi: "cổ phiếu / gốc cây" },
-  "札": { reading: "ふだ", meaningVi: "thẻ tên, nhãn / tiền giấy (さつ)" },
+  "札": { reading: "ふだ", meaningVi: "thẻ, nhãn" },
   "橋": { reading: "はし", meaningVi: "cây cầu bắc qua sông" },
   "柱": { reading: "はしら", meaningVi: "cột nhà, trụ cột gia đình" },
   "空": { reading: "そら", meaningVi: "bầu trời" },
@@ -474,66 +475,6 @@ export const KANJI_WORDS_DICT: Record<string, { reading: string; meaningVi: stri
   "座って": { reading: "すわって", meaningVi: "ngồi xuống ghế" }
 };
 
-// =========================================================================
-// BẢNG ÂM ĐỌC ON'YOMI CỦA CÁC CHỮ HÁN N5 - N3
-// Dùng để tự động tổng hợp Furigana cho từ ghép nếu chưa có trong KANJI_WORDS_DICT
-// =========================================================================
-export const KANJI_ONYOMI_MAP: Record<string, string> = {
-  "計": "けい", "算": "さん", "書": "しょ", "請": "せい", "求": "きゅう",
-  "申": "しん", "報": "ほう", "告": "こく", "領": "りょう", "収": "しゅう",
-  "証": "しょう", "明": "めい", "説": "せつ", "案": "あん", "内": "ない",
-  "契": "けい", "約": "やく", "通": "つう", "知": "ち", "注": "ちゅう",
-  "文": "もん", "履": "り", "歴": "れき", "画": "かく", "退": "たい",
-  "屈": "くつ", "勤": "きん", "勉": "べん", "単": "たん", "純": "じゅん",
-  "不": "ふ", "便": "べん", "利": "り", "危": "き", "険": "けん",
-  "安": "あん", "全": "ぜん", "必": "ひつ", "絶": "ぜつ", "対": "たい",
-  "大": "だい", "事": "じ", "意": "い", "外": "がい", "特": "とく",
-  "別": "べつ", "清": "せい", "潔": "けつ", "複": "ふく", "雑": "ざつ",
-  "簡": "かん", "親": "しん", "切": "せつ", "丁": "てい", "寧": "ねい",
-  "正": "しょう", "直": "じき", "新": "しん", "鮮": "せん", "完": "かん",
-  "十": "じゅう", "分": "ぶん", "適": "てき", "当": "とう", "改": "かい",
-  "良": "りょう", "善": "ぜん", "復": "ふく", "修": "しゅう", "理": "り",
-  "解": "かい", "決": "けつ", "夢": "む", "中": "ちゅう", "興": "きょう",
-  "味": "み", "関": "かん", "心": "しん", "情": "じょう", "熱": "ねつ",
-  "実": "じっ", "行": "こう", "生": "せい", "成": "せい", "功": "こう",
-  "失": "しっ", "敗": "ぱい", "結": "けっ", "果": "か", "原": "げん",
-  "因": "いん", "由": "ゆう", "目": "もく", "的": "てき", "標": "ひょう",
-  "予": "よ", "定": "てい", "準": "じゅん", "備": "び", "習": "しゅう",
-  "信": "しん", "用": "よう", "認": "にん", "主": "しゅ", "張": "ちょう",
-  "感": "かん", "動": "どう", "緊": "きん", "出": "しゅつ", "令": "れい",
-  "発": "はっ", "展": "てん", "偶": "ぐう", "然": "ぜん", "影": "えい",
-  "響": "きょう", "追": "つい", "加": "か", "専": "せん", "門": "もん",
-  "個": "こ", "人": "じん", "景": "け", "色": "しき", "場": "ば",
-  "合": "あい", "様": "よう", "子": "す", "状": "じょう", "態": "たい",
-  "印": "いん", "象": "しょう", "傾": "けい", "向": "こう", "平": "へい",
-  "均": "きん", "等": "とう", "配": "はい", "手": "て", "順": "じゅん",
-  "残": "ざん", "業": "ぎょう", "程": "てい", "度": "ど", "都": "つ",
-  "位": "い", "置": "ち", "郵": "ゆう", "地": "ち", "球": "きゅう",
-  "表": "ひょう", "面": "めん", "座": "ざ", "席": "せき", "消": "しょう",
-  "費": "ひ", "保": "ほ", "存": "ぞん", "過": "か", "身": "み",
-  "類": "るい", "共": "きょう", "取": "とり", "引": "ひき", "防": "ぼう",
-  "望": "ぼう", "広": "こう", "商": "しょう", "品": "ひん", "先": "せん",
-  "後": "こう", "前": "ぜん", "半": "はん"
-};
-
-/**
- * Tự động tổng hợp cách đọc Hiragana cho một từ chữ Hán bằng On'yomi
- */
-export function synthesizeKanjiReading(text: string): string {
-  if (!text) return "";
-  let result = "";
-  for (const char of text) {
-    if (KANJI_ONYOMI_MAP[char]) {
-      result += KANJI_ONYOMI_MAP[char];
-    } else if (!/[\u4e00-\u9faf]/.test(char)) {
-      result += char;
-    } else {
-      return "";
-    }
-  }
-  return result;
-}
-
 /**
  * Tạo nghĩa tiếng Việt tự nhiên dựa trên âm Hán Việt
  */
@@ -584,6 +525,11 @@ export function resolveOptionKanji(
 
   // 1. Trường hợp phương án ĐÃ CHỨA chữ Hán (Kanji trực tiếp)
   if (isKanji(trimmed) || /[\u4e00-\u9faf]/.test(trimmed)) {
+    const known = correctedTerm(trimmed, '');
+    if (known && known.word === trimmed.replace(/[「」]/g, '')) {
+      return { kanji: known.word, hanViet: getHanViet(known.word), hiragana: known.reading,
+        meaningVi: known.meaning, isQuestionTarget: isCorrect };
+    }
     const hanViet = getHanViet(trimmed);
     let meaningVi: string | undefined = undefined;
     let hiragana: string | undefined = undefined;
@@ -597,18 +543,20 @@ export function resolveOptionKanji(
     // 1.2. Tìm trong danh sách vocabulary của câu hỏi
     if (question.explanation?.vocabulary) {
       const vMatch = question.explanation.vocabulary.find(
-        v => v.word === trimmed || trimmed.includes(v.word)
+        v => v.word === trimmed
       );
+      if (!vMatch && !hiragana && question.explanation.vocabulary.some(v => trimmed.includes(v.word))) {
+        // A reading for a noun inside a longer option cannot be used for the whole phrase.
+        return null;
+      }
       if (vMatch) {
         if (!hiragana && vMatch.hiragana) hiragana = vMatch.hiragana;
         if (!meaningVi && vMatch.meaningVi) meaningVi = vMatch.meaningVi;
       }
     }
 
-    // 1.3. Tổng hợp hiragana từ On'yomi nếu chưa có
-    if (!hiragana) {
-      hiragana = synthesizeKanjiReading(trimmed);
-    }
+    // A sequence of individual on readings is not evidence of a word reading.
+    if (!hiragana && !meaningVi) return null;
 
     // 1.4. Sinh nghĩa tự nhiên từ Hán Việt nếu chưa có
     if (!meaningVi && hanViet) {
@@ -627,7 +575,7 @@ export function resolveOptionKanji(
   // 2. Trường hợp phương án là Hiragana (Kana):
   // 2.1. Nếu là ĐÁP ÁN ĐÚNG của câu hỏi tìm cách đọc chữ Hán (kanji_reading):
   // Chữ Hán chính là từ trọng tâm được gạch chân / hỏi trong câu!
-  if (isCorrect) {
+  if (isCorrect && question.subtype === 'kanji_reading') {
     const testedTarget = extractTestedTarget(question.questionText);
     if (testedTarget && /[\u4e00-\u9faf]/.test(testedTarget)) {
       const hanViet = getHanViet(testedTarget);
@@ -651,12 +599,17 @@ export function resolveOptionKanji(
     }
   }
 
+  // A quoted line of dialogue is not the kanji spelling of a grammar option.
+  const grammar = correctedTerm(trimmed, trimmed);
+  if (grammar && grammar.word === trimmed) {
+    return { kanji: trimmed, hanViet: '', hiragana: grammar.reading, meaningVi: grammar.meaning };
+  }
   // 2.2. Tra cứu trong từ điển HIRAGANA_TO_KANJI_DICT
   const dictMatch = HIRAGANA_TO_KANJI_DICT[trimmed];
   if (dictMatch) {
     return {
       kanji: dictMatch.kanji,
-      hanViet: dictMatch.hanViet,
+      hanViet: dictMatch.kanji.split('/').map(getHanViet).join(' / '),
       meaningVi: dictMatch.meaningVi,
       hiragana: trimmed,
       isQuestionTarget: false
@@ -737,24 +690,13 @@ export function getEnrichedQuestionVocabulary(question: {
       cleanMeaning = correction.meaning;
     }
 
-    // 1. Đảm bảo từ chứa Kanji LUÔN CÓ cách đọc Hiragana (không bao giờ để trống hoặc trùng với chữ Hán)
-    if (/[\u4e00-\u9faf]/.test(cleanWord) && (!cleanHiragana || cleanHiragana === cleanWord)) {
-      if (KANJI_WORDS_DICT[cleanWord]?.reading) {
-        cleanHiragana = KANJI_WORDS_DICT[cleanWord].reading;
-      } else {
-        const synthesized = synthesizeKanjiReading(cleanWord);
-        if (synthesized) {
-          cleanHiragana = synthesized;
-        } else {
-          // Tra ngược trong HIRAGANA_TO_KANJI_DICT
-          for (const [hira, info] of Object.entries(HIRAGANA_TO_KANJI_DICT)) {
-            if (info.kanji === cleanWord || info.kanji.startsWith(cleanWord)) {
-              cleanHiragana = hira;
-              break;
-            }
-          }
-        }
-      }
+    // A reverse lookup must cover the complete spelling. A prefix match
+    // can silently put a longer compound's reading on an unrelated card.
+    if (isKanji(cleanWord) && (!cleanHiragana || isKanji(cleanHiragana))) {
+      const exact = Object.entries(HIRAGANA_TO_KANJI_DICT).find(([, info]) =>
+        info.kanji.split('/').some(form => form.trim() === cleanWord));
+      cleanHiragana = KANJI_WORDS_DICT[cleanWord]?.reading || exact?.[0] || '';
+      if (!cleanHiragana) return;
     }
 
     // 2. Đảm bảo từ LUÔN CÓ nghĩa tiếng Việt chuẩn (không bao giờ để trống hoặc fallback "Hán Việt: ...")
@@ -767,16 +709,15 @@ export function getEnrichedQuestionVocabulary(question: {
       }
     }
 
-    if (seen.has(cleanWord) || (cleanHiragana && cleanHiragana !== cleanWord && seen.has(cleanHiragana))) {
+    if (seen.has(cleanWord)) {
       return;
     }
 
     seen.add(cleanWord);
-    if (cleanHiragana && cleanHiragana !== cleanWord) seen.add(cleanHiragana);
     result.push({
       ...item,
       word: cleanWord,
-      hiragana: cleanHiragana || cleanWord,
+      hiragana: hiragana(cleanHiragana || cleanWord),
       meaningVi: cleanMeaning
     });
   };
@@ -819,7 +760,7 @@ export function getEnrichedQuestionVocabulary(question: {
       if (kanjiInfo) {
         register({
           word: kanjiInfo.kanji || text,
-          hiragana: kanjiInfo.hiragana || (isKanji(text) ? (KANJI_WORDS_DICT[text]?.reading || synthesizeKanjiReading(text) || "") : text),
+          hiragana: kanjiInfo.hiragana || text,
           meaningVi: kanjiInfo.meaningVi || "",
           source: "option"
         });
@@ -842,7 +783,17 @@ export function getEnrichedQuestionVocabulary(question: {
   for (const [hira, info] of Object.entries(HIRAGANA_TO_KANJI_DICT)) {
     const kanjiMain = info.kanji.split("/")[0].trim();
     if (kanjiMain && kanjiMain.length >= 1 && (isKanji(kanjiMain) || kanjiMain.length >= 2)) {
-      if (qText.includes(kanjiMain) && !seen.has(kanjiMain) && !seen.has(hira)) {
+      // A standalone reading must not leak into compounds or names such as
+      // 時間, 田中 or 上田. Prefer the full question vocabulary when present.
+      if (!qText.includes(kanjiMain)) continue;
+      const independent = !isKanji(kanjiMain) || qText.split(kanjiMain).some((tail, i, parts) => {
+        if (!i) return false;
+        const before = parts[i - 1].slice(-1);
+        if ((isKanji(kanjiMain[0]) && isKanji(before)) || (isKanji(kanjiMain.slice(-1)) && isKanji(tail[0] || ''))) return false;
+        if (kanjiMain.length === 1 && /^[ぁ-ゖ]/.test(tail) && !/^[をへがでにとのはもやか]/.test(tail)) return false;
+        return true;
+      });
+      if (independent && !seen.has(kanjiMain) && !result.some(item => item.hiragana === hira)) {
         register({
           word: kanjiMain,
           hiragana: hira,

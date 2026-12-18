@@ -9,6 +9,7 @@ const { getHanViet } = require('../.jlpt-data/context/hanviet.js');
 const { getEnrichedQuestionVocabulary } = require('../.jlpt-data/context/kanji-dict.js');
 const { correctedTerm, lessonCardMeaning } = require('../.jlpt-data/context/cardGlossary.js');
 const { fromTango, fromMimikara } = require('../.jlpt-data/context/vocabulary.js');
+const { reviewExam } = require('../.jlpt-data/context/examCorrections.js');
 const lookup = read('flashcard-context');
 const tango = fromTango(read('tango_n3')).entries;
 const mimikara = fromMimikara(read('learning/mimikara-n3')).entries;
@@ -19,7 +20,7 @@ for (const line of readFileSync(new URL('../scripts/content.sha256', import.meta
   if (!match) continue;
   const exam = read(match[1]);
   if (exam.status !== 'published') continue;
-  for (const q of exam.questions) {
+  for (const q of reviewExam(exam).questions) {
     for (const v of getEnrichedQuestionVocabulary(q)) {
       personal.push({ word: v.word, reading: v.hiragana, meaning: v.meaningVi });
     }
