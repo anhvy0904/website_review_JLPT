@@ -7,7 +7,7 @@ const read = file => JSON.parse(readFileSync(new URL('../public/data/' + file + 
 const require = createRequire(import.meta.url);
 const { getHanViet } = require('../.jlpt-data/context/hanviet.js');
 const { getEnrichedQuestionVocabulary } = require('../.jlpt-data/context/kanji-dict.js');
-const { correctedTerm } = require('../.jlpt-data/context/cardGlossary.js');
+const { correctedTerm, lessonCardMeaning } = require('../.jlpt-data/context/cardGlossary.js');
 const { fromTango, fromMimikara } = require('../.jlpt-data/context/vocabulary.js');
 const lookup = read('flashcard-context');
 const tango = fromTango(read('tango_n3')).entries;
@@ -62,6 +62,59 @@ test('Homographs and similar substrings keep their own glosses', () => {
   assert.ok(lookup['こする'].phrases.every(p => !p.text.includes('だっこ')));
   assert.equal(lookup['男性'].phrases[1].vi, 'người đàn ông trẻ');
   assert.equal(lookup['父親'].phrases[1].vi, 'trở thành cha');
+});
+
+test('Phrases follow the meaning and cues of the word being studied', () => {
+  assert.deepEqual(lookup['かく'].phrases, [{ text: '耳をかく', vi: 'gãi tai' }]);
+  assert.equal(lookup['（夜が）明ける'].phrases[0].vi, 'trời sáng');
+  assert.equal(lookup['（予定を）立てる'].phrases[0].text, '週末の予定を立てる');
+  assert.equal(lookup['立てる'].phrases[0].vi, 'dựng biển');
+  assert.match(lookup['そこで'].example.vi, /Vì thế/);
+  assert.match(lookup['飲めないと'].example.ja, /飲めないと、/);
+  assert.match(lookup['食べるみたいに'].phrases[0].vi, /đá viên/);
+  assert.ok(lookup['ただ'].phrases.every(p => !/ただいま|ただろう/.test(p.text)));
+  assert.ok(lookup['しま'].phrases.every(p => p.text.includes('しま模様')));
+  for (const [word, c] of Object.entries(lookup)) {
+    if (word.includes('・')) {
+      for (const form of word.split('・')) assert.ok(c.phrases.some(p => p.text.includes(form)), form);
+    }
+  }
+  assert.deepEqual(lookup['解ける・溶ける'].phrases.map(p => p.vi), ['bí ẩn được giải đáp', 'đá tan']);
+});
+
+test('Authored notes have distinct sentences and paired translations without repeated scaffolding', () => {
+  const notes = readFileSync(new URL('../docs/flashcard-examples.md', import.meta.url), 'utf8');
+  const sentences = new Set();
+  const translations = new Set();
+  const displayed = new Set(Object.values(lookup).flatMap(c => c.phrases.map(p => p.text + ' — ' + p.vi)));
+  const phrases = new Set();
+  for (const row of notes.split(/\r?\n/).filter(line => line.startsWith('- '))) {
+    const [marked, vi, gloss] = row.slice(2).split(' — ');
+    const phrase = marked.match(/【([^】]+)】/)[1].replaceAll('*', '');
+    assert.ok(!phrases.has(phrase), row);
+    phrases.add(phrase);
+    assert.ok(displayed.has(phrase + ' — ' + gloss), row);
+    const ja = marked.replace(/[*【】]/g, '');
+    assert.match(ja, /[。？！]$/, row);
+    assert.match(vi, /[.!?]$/, row);
+    assert.doesNotMatch(ja, /くださいください|」と彼は言った。$|^友達と.+について話した。$|\s。/, row);
+    assert.doesNotMatch(vi, /^Anh ấy nói “|^Tôi đã nói chuyện với bạn về |[_~]/, row);
+    assert.notEqual(vi.slice(0, -1).toLowerCase(), gloss.toLowerCase(), row);
+    assert.ok(!sentences.has(ja), row);
+    sentences.add(ja);
+    assert.ok(!translations.has(vi), row);
+    translations.add(vi);
+  }
+  assert.ok(sentences.size > 0);
+});
+
+test('Weather terms distinguish inclusive highs and below-zero lows', () => {
+  const meaning = word => lessonCardMeaning(word, tango.find(x => x.word === word).meaning);
+  for (const [word, degrees] of [['夏日', 25], ['真夏日', 30], ['猛暑日', 35]]) {
+    assert.ok(meaning(word).includes('cao nhất từ ' + degrees + '°C trở lên'));
+  }
+  assert.match(meaning('冬日'), /thấp nhất dưới 0°C/);
+  assert.match(meaning('真冬日'), /cao nhất dưới 0°C/);
 });
 
 test('Hán Việt follows the sense of the compound', () => {

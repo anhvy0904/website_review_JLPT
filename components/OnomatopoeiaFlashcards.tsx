@@ -7,6 +7,7 @@ import { dayKey, progressPercent, recordLesson, recordStudyItem, type StudyItem 
 import { calculateNextReview, intervalLabel, type FlashcardRating } from '@/lib/storage';
 import { plainJapanese, type StudyEntry } from '@/lib/onomatopoeia';
 import { vocabulary, type Course } from '@/lib/vocabulary';
+import { lessonCardMeaning } from '@/lib/cardGlossary';
 import { StudyCard, Countdown, RatingButtons, useDueClock, useHanViet } from './FlashcardTools';
 import { useTangoAudio } from './useTangoAudio';
 import { Frog } from './Frog';
@@ -147,7 +148,8 @@ export default function OnomatopoeiaFlashcards({
         {upcoming.length > 0 && <Countdown at={deadline} />}
       </div>
       <progress aria-label="Tiến độ flashcard" value={seen} max={entries.length} className="w-full" />
-      <StudyCard card={card} sense={prefix + card.id} flipped={flipped} showHanViet={hv.visible}
+      <StudyCard card={{ ...card, meaning: lessonCardMeaning(card.word, card.meaning) }}
+        sense={prefix + card.id} flipped={flipped} showHanViet={hv.visible}
         flip={() => { touch(); setFlipped(!flipped); }}
         speak={() => audio.playReading(card.reading.replace(/（[^）]*）/g, '').split(/[・／/]/)[0].replace(/[［］【】\[\]]/g, '').trim() || card.word)}
         example={dialogue && {ja:plainJapanese(dialogue.ja), vi:dialogue.vi}} />

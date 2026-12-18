@@ -21,13 +21,15 @@ const [notes, soundNotes] = fs.readFileSync('docs/flashcard-examples.md', 'utf8'
 function examples(block) {
   return block.split(/\r?\n/).filter(line => line.startsWith('- ')).map(line => {
     const [marked, vi, gloss, extra] = line.slice(2).split(' — ');
-    const keys = Array.from(marked.matchAll(/\*([^*]+)\*/g), m => m[1]);
-    const clean = marked.replaceAll('*', '');
-    const text = clean.match(/【([^】]+)】/)?.[1];
-    if (!keys.length || !text || !vi?.trim() || !gloss?.trim() || extra || /[一-龯ぁ-ヿ]/.test(gloss)) {
+    const match = marked.match(/^[^*【】]*【([^【】]+)】[^*【】]*$/);
+    const phrase = match?.[1] ?? '';
+    const keys = Array.from(phrase.matchAll(/\*([^*]+)\*/g), m => m[1]);
+    if (!keys.length || phrase.replace(/\*[^*]+\*/g, '').includes('*') ||
+        !vi?.trim() || !gloss?.trim() || extra !== undefined || /[一-龯ぁ-ヿ]/.test(gloss)) {
       throw Error('Check bilingual phrase: ' + line);
     }
-    return { keys, example: { ja: clean.replace(/[【】]/g, ''), vi }, phrase: { text, vi: gloss } };
+    const ja = marked.replace(/[*【】]/g, '');
+    return { keys, example: { ja, vi }, phrase: { text: phrase.replaceAll('*', ''), vi: gloss } };
   });
 }
 
@@ -49,17 +51,17 @@ const result = Object.create(null);
 const missing = new Set();
 function register(word) {
   if (result[word]) return;
-  if (/^\d[\d,]*円$/.test(word)) {
-    const price = word.slice(0, -1).replaceAll(',', '.') + ' yên';
-    result[word] = {
-      example: { ja: 'このバッグは税込で' + word + 'です。', vi: 'Chiếc túi này giá ' + price + ', đã bao gồm thuế.' },
-      phrases: [{ text: '税込で' + word, vi: price + ' đã gồm thuế' }, { text: word + 'のバッグ', vi: 'túi giá ' + price }],
-    };
-    return;
-  }
-  const rows = [word, ...variants(word)].map(k => byWord.get(k)).find(Boolean);
-  if (!rows) return missing.add(word);
-  result[word] = { example: rows[0].example, phrases: rows.slice(0, 2).map(r => r.phrase) };
+  // A leading cue such as （予定を） specifies which sense of 立てる is being taught.
+  const cue = word.match(/^（(.+?)）(.+)$/);
+  const keys = variants(word);
+  const alternatives = word.includes('・');
+  const candidates = alternatives
+    ? keys.map(k => byWord.get(k)?.[0])
+    : [word, ...keys].map(k => byWord.get(k)).find(Boolean);
+  const specific = cue && candidates?.filter(r => r.phrase.text.includes(cue[1] + cue[2]));
+  const rows = specific?.length ? specific : candidates;
+  if (!rows?.length || rows.some(r => !r)) return missing.add(word);
+  result[word] = { example: rows[0].example, phrases: (alternatives ? rows : rows.slice(0, 2)).map(r => r.phrase) };
 }
 
 for (const book of [fromTango(read('tango_n3')), fromMimikara(read('learning/mimikara-n3'))]) {
