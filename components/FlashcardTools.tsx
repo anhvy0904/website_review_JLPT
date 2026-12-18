@@ -89,7 +89,9 @@ type Context = { example: Required<Example>; phrases: { text: string; vi: string
 type Lookup = Record<string, Context>;
 let pending: Promise<Lookup> | undefined;
 
-function CardContext({ word, reading, example, sense }: { word: string; reading: string; example?: Example; sense?: string }) {
+type Source = { card: { word: string; reading: string }; example?: Example; sense?: string };
+
+export function useCardContents({ card: { word, reading }, example, sense }: Source) {
   const [data, setData] = useState<Lookup>();
   const [error, setError] = useState(false);
   const [attempt, retry] = useState(0);
@@ -113,29 +115,43 @@ function CardContext({ word, reading, example, sense }: { word: string; reading:
   // Keep the reviewed sentence and its phrase together. A dialogue can use a
   // different sense, or depend on another speaker's preceding line.
   const sentence = context?.example ?? (data || error ? local : undefined);
+  return {
+    example: sentence, phrases: context?.phrases, loading: !data && !error, error,
+    retry: () => { setError(false); retry(n => n + 1); },
+  };
+}
+
+type Contents = ReturnType<typeof useCardContents>;
+
+function LoadedContext(props: Source) {
+  return <CardContext contents={useCardContents(props)} />;
+}
+
+function CardContext({ contents, speaking }: { contents: Contents; speaking?: string }) {
+  const { phrases, example: sentence, loading, error, retry } = contents;
   return <div className="space-y-3 rounded-2xl bg-white p-4 text-left text-slate-800">
-    {!!context?.phrases.length && <div>
+    {!!phrases?.length && <div>
       <h3 className="text-sm font-extrabold text-emerald-800">Cụm từ thường gặp</h3>
       <dl className="mt-1 divide-y divide-emerald-100">
-        {context.phrases.map(p => <div key={p.text} className="grid gap-x-3 py-1 sm:grid-cols-2 sm:items-baseline">
+        {phrases.map((p, i) => <div key={p.text} data-speaking={speaking === 'phrase-' + i} className="grid gap-x-3 py-1 sm:grid-cols-2 sm:items-baseline">
           <dt lang="ja" className="font-japanese font-bold">{p.text}</dt>
           <dd className="text-slate-700">{p.vi}</dd>
         </div>)}
       </dl>
     </div>}
-    {sentence?.vi && <div className="border-t border-emerald-100 pt-3">
+    {sentence?.vi && <div data-speaking={speaking === 'example'} className="border-t border-emerald-100 pt-3">
       <h3 className="text-sm font-extrabold text-emerald-800">Ví dụ</h3>
       <p className="mt-1 font-japanese text-lg leading-relaxed" lang="ja">{sentence.ja}</p>
       <p className="mt-1 text-slate-700">{sentence.vi}</p>
     </div>}
     {error ? <p role="alert">Chưa tải được nội dung bổ sung.{' '}
-      <button type="button" className="font-bold underline" onClick={() => { setError(false); retry(n => n + 1); }}>Thử lại</button>
-    </p> : !data ? <p role="status">Đang tải cụm từ…</p> : !context &&
+      <button type="button" className="font-bold underline" onClick={retry}>Thử lại</button>
+    </p> : loading ? <p role="status">Đang tải cụm từ…</p> : !phrases?.length &&
       <p className="text-sm text-slate-600">Chưa có cụm từ song ngữ cho thẻ này.</p>}
   </div>;
 }
 
-export function StudyCard({ card, flipped, flip, showHanViet, speak, example, sense }: {
+export function StudyCard({ card, flipped, flip, showHanViet, speak, example, sense, contents, speaking }: {
   card: { word: string; reading: string; meaning: string; sinoVietnamese?: string };
   flipped: boolean;
   flip: () => void;
@@ -143,6 +159,8 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
   speak: () => void;
   example?: Example;
   sense?: string;
+  contents?: Contents;
+  speaking?: string;
 }) {
   const hv = showHanViet && hanViet(card.word, card.sinoVietnamese);
   const note = flipped && readingNote(card.word, card.reading);
@@ -152,7 +170,7 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
       <span className="inline-flex items-center gap-2 px-9 text-sm font-bold text-emerald-800">
         <RotateCw size={16} /> {flipped ? 'Về mặt trước' : 'Lật thẻ xem nghĩa'}
       </span>
-      <span lang="ja" className={'max-w-full font-japanese font-bold text-emerald-950 ' +
+      <span lang="ja" data-speaking={speaking === 'word'} className={'max-w-full font-japanese font-bold text-emerald-950 ' +
         (flipped || card.word.length > 10 ? 'text-2xl sm:text-3xl' : 'text-5xl sm:text-6xl')}>{card.word}</span>
       {!flipped && hv && <span className="rounded-xl bg-violet-100 px-4 py-1 font-extrabold text-violet-800">
         <span className="sr-only">Hán Việt </span>{hv}
@@ -169,6 +187,7 @@ export function StudyCard({ card, flipped, flip, showHanViet, speak, example, se
       className="absolute z-10 right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-white text-emerald-800 shadow-sm hover:bg-lime-100">
       <Volume2 size={20} />
     </button>
-    {flipped && <CardContext word={card.word} reading={card.reading} sense={sense} example={example} />}
+    {flipped && (contents ? <CardContext contents={contents} speaking={speaking} /> :
+      <LoadedContext card={card} sense={sense} example={example} />)}
   </section>;
 }

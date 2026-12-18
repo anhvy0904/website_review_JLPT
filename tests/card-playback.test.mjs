@@ -46,12 +46,94 @@ test('looping includes single-card decks and pause blocks any pending tick', () 
   assert.equal(advanceFrame(startFrame, 0, true), startFrame);
 });
 
-test('invalid saved settings never enable audio, looping or zero-duration playback', () => {
-  for (const options of [null, { seconds: 0, loop: 'true', sound: 'false' }, { seconds: Infinity }]) {
-    assert.deepEqual({ ...playbackOptions(options) }, { seconds: 5, loop: false, sound: false });
+test('old timing and word audio migrate without enabling other tracks', () => {
+  const defaults = { front: 5, back: 5, loop: false, word: false, phrases: false, example: false };
+  for (const options of [null, { seconds: 0, loop: 'true', sound: 'false' }, { front: Infinity, back: -1 }]) {
+    assert.deepEqual({ ...playbackOptions(options) }, defaults);
   }
-  const custom = { seconds: 8, loop: true, sound: true };
+  assert.deepEqual({ ...playbackOptions({ seconds: 8, loop: true, sound: true }) },
+    { ...defaults, front: 8, back: 8, loop: true, word: true });
+  const custom = { ...defaults, front: 2, back: 15, phrases: true, example: true };
   assert.deepEqual({ ...playbackOptions(custom) }, custom);
+});
+
+test('all eight audio combinations respect the face, order and Japanese-only text', () => {
+  const { speechLines } = load('../lib/cardPlayback.ts');
+  const contents = {
+    phrases: [{ text: '本を開く', vi: 'mở sách' }, { text: '店を開く' }, { text: ' 本を開く ' }],
+    example: { ja: '本を開いてください。', vi: 'Hãy mở sách.' },
+  };
+  for (let flags = 0; flags < 8; flags++) {
+    const opts = { word: !!(flags & 1), phrases: !!(flags & 2), example: !!(flags & 4) };
+    const lines = back => Array.from(speechLines(opts, back, 'ひらく', contents), l => l.text);
+    assert.deepEqual(lines(false), opts.word ? ['ひらく'] : []);
+    assert.deepEqual(lines(true), [...(opts.phrases ? ['本を開く','店を開く'] : []),
+      ...(opts.example ? ['本を開いてください。'] : [])]);
+    assert.equal(speechLines(opts, true, 'ひらく', {}).length, 0);
+  }
+});
+
+function playback() {
+  const calls = [];
+  let fire;
+  let cancelled = 0;
+  class Utterance { constructor(text) { this.text = text; } }
+  const api = load('../lib/cardPlayback.ts', {
+    setTimeout: (fn, ms) => { fire = fn; assert.equal(ms, 2000); return 1; },
+    clearTimeout: () => { fire = undefined; },
+    SpeechSynthesisUtterance: Utterance,
+    window: { SpeechSynthesisUtterance: Utterance, speechSynthesis: {
+      getVoices: () => [{ lang: 'ja-JP' }],
+      speak: u => calls.push(u), cancel: () => cancelled++,
+    } },
+  });
+  const controller = new AbortController();
+  const run = () => api.playFace(2, [{ text: '空を見る' }, { text: '空は青い。' }], controller.signal,
+    (line, signal) => api.speakJapanese(line.text, signal));
+  return { calls, run, controller, elapsed: () => fire(), cancelled: () => cancelled };
+}
+
+test('the timer cannot cut off a phrase or the last sentence', async () => {
+  const p = playback();
+  let done = false;
+  const result = p.run().then(() => { done = true; });
+  p.elapsed();
+  assert.equal(p.calls.length, 1);
+  assert.equal(p.calls[0].lang, 'ja-JP');
+  p.calls[0].onend();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(p.calls[1].text, '空は青い。');
+  assert.equal(done, false);
+  p.calls[1].onend();
+  await result;
+  assert.equal(done, true);
+});
+
+test('finishing speech early still waits for the minimum duration', async () => {
+  const p = playback();
+  let done = false;
+  const result = p.run().then(() => { done = true; });
+  p.calls[0].onend();
+  await new Promise(resolve => setImmediate(resolve));
+  p.calls[1].onend();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(done, false);
+  p.elapsed();
+  await result;
+  assert.equal(done, true);
+});
+
+test('interrupting playback or a speech error cannot advance or start the next line', async () => {
+  for (const failure of [true, false]) {
+    const p = playback();
+    const result = p.run();
+    if (failure) p.calls[0].onerror();
+    else p.controller.abort();
+    await assert.rejects(result);
+    assert.equal(p.calls[0].onend, null);
+    assert.equal(p.cancelled(), Number(!failure));
+    assert.equal(p.calls.length, 1);
+  }
 });
 
 test('scroll frames include controls when possible and leave room for the exam header', () => {

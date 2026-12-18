@@ -177,9 +177,56 @@ export function saveStudySession(session: Omit<StudySession, 'updatedAt'>) {
   });
 }
 
+// Old Tango links used chapter/unit and two listening modes. Keep bookmarks and
+// review targets working without creating a second set of dictation exercises.
+export function tangoDictationHref(section: string, target = '') {
+  return '/learn/tango?lesson=' + encodeURIComponent(section) + '&mode=dictation' +
+    (target ? '&review=1&target=' + encodeURIComponent(target) : '');
+}
+
+function tangoReview(item: StudyItem): StudyItem {
+  const lesson = /^tango:(\d+):(\d+)$/.exec(item.lessonId);
+  if (!lesson || !item.id.startsWith('tango:') || item.id.startsWith('tango:word:')) return item;
+  const section = lesson[1] + '-' + lesson[2];
+  const target = item.id.slice(6).replace(/:(word|example)$/, '');
+  return {
+    ...item, id: 'tango:word:' + target, lessonId: 'tango:' + section,
+    label: item.label.replace(/ · (Câu ví dụ|Từ vựng)$/, ''),
+    href: tangoDictationHref(section, target),
+  };
+}
+
+// Normalize for display only. Keep the original attempts and history intact.
+export function reviewItems(legacy: StudyItem[], current: StudyItem[]) {
+  const merged = new Map<string, StudyItem>();
+  for (const raw of [...legacy, ...current]) {
+    const item = tangoReview(raw);
+    const previous = merged.get(item.id);
+    if (!previous || item.updatedAt >= previous.updatedAt) merged.set(item.id, item);
+  }
+  return Array.from(merged.values());
+}
+
 // Only promote deliberate work. Older sessions never had an engagement flag.
 export function resumable(data: StudyData, cardCount: number, activeExamIds: string[]) {
-  return Object.values(data.sessions)
+  const sessions = new Map(Object.entries(data.sessions));
+  for (const s of Object.values(data.sessions)) {
+    const legacy = /^tango:(\d+):(\d+):(word|example)(?::(.+))?$/.exec(s.id);
+    if (!legacy) continue;
+    sessions.delete(s.id);
+    const section = legacy[1] + '-' + legacy[2];
+    const wrongOnly = legacy[4] === 'wrong';
+    const target = wrongOnly ? '' : legacy[4] || '';
+    const id = 'tango:' + section + ':dictation' + (target ? ':' + target + ':review' : wrongOnly ? ':review' : '');
+    // Never resurrect an old drill over an actual dictation session.
+    if (data.sessions[id] || s.finished || !s.total || !(s.engaged || s.position > 0)) continue;
+    const newer = sessions.get(id);
+    if (!newer || s.updatedAt > newer.updatedAt) {
+      const href = tangoDictationHref(section, target) + (wrongOnly ? '&review=1&wrong=1' : '');
+      sessions.set(id, { ...s, id, mode: 'dictation', position: 0, engaged: true, href });
+    }
+  }
+  return Array.from(sessions.values())
     .filter((s) => {
       if (s.finished || !s.total || s.mode === 'list') return false;
       if (s.id === 'personal:flashcards' && !cardCount) return false;

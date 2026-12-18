@@ -6,10 +6,10 @@ import { useSessionSnapshot, useStudySession } from './useStudy';
 import { dayKey, progressPercent, recordLesson, recordStudyItem, type StudyItem } from '@/lib/study';
 import { calculateNextReview, intervalLabel, type FlashcardRating } from '@/lib/storage';
 import { plainJapanese, type StudyEntry } from '@/lib/onomatopoeia';
-import { vocabulary, spokenReading, type Course } from '@/lib/vocabulary';
+import { vocabulary, type Course } from '@/lib/vocabulary';
 import { lessonCardMeaning } from '@/lib/cardGlossary';
 import { StudyCard, Countdown, RatingButtons, useDueClock, useHanViet } from './FlashcardTools';
-import { useTangoAudio } from './useTangoAudio';
+import { useCardAudio } from './useCardAudio';
 import { Frog } from './Frog';
 import CardPlayer from './CardPlayer';
 import StudyBreak from './StudyBreak';
@@ -36,7 +36,7 @@ export default function OnomatopoeiaFlashcards({
   const [extra, setExtra] = useState<string[]>([]);
   const [message, setMessage] = useState('');
   const hv = useHanViet();
-  const audio = useTangoAudio();
+  const audio = useCardAudio();
   const snapshot = { active, flipped, extra };
   type Saved = typeof snapshot | { finished: boolean; queue: StudyEntry[]; index: number; flipped: boolean };
   const persisted = useSessionSnapshot<Saved>(
@@ -122,7 +122,7 @@ export default function OnomatopoeiaFlashcards({
       example: dialogue && { ja: plainJapanese(dialogue.ja), vi: dialogue.vi },
     };
   }
-  const player = <CardPlayer cards={entries} current={card} slide={slide} showHanViet={hv.visible}/>;
+  const player = <CardPlayer onOpen={audio.stop} cards={entries} current={card} slide={slide} showHanViet={hv.visible}/>;
   if (!persisted.ready) return <p role="status">Đang khôi phục thẻ…</p>;
   if (!entries.length) return <p className="study-surface">Bài này chưa có từ vựng.</p>;
   if (paused && !urgent.length)
@@ -162,8 +162,8 @@ export default function OnomatopoeiaFlashcards({
       <progress aria-label="Tiến độ flashcard" value={seen} max={entries.length} className="w-full" />
       <StudyCard {...slide(card)} flipped={flipped} showHanViet={hv.visible}
         flip={() => { touch(); setFlipped(!flipped); }}
-        speak={() => audio.playReading(spokenReading(card.reading) || card.word)} />
-      {audio.status.startsWith('Chưa') && <p role="status">{audio.status}</p>}
+        speak={() => audio.speak(card.reading || card.word)} />
+      {audio.error && <p role="status">{audio.error}</p>}
       {flipped && <RatingButtons schedule={schedule(card)} rate={rate} />}
       <p role="status" className="text-sm text-center text-slate-600">
         {message || 'Lật thẻ rồi chọn mức độ nhớ để hẹn lần ôn tiếp theo.'}

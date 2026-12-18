@@ -16,7 +16,7 @@ export const learningCatalog = [
     href: '/learn/tango',
     title: 'Tango N3',
     group: 'Từ vựng',
-    description: 'Học theo lộ trình, nghe và gõ từ hoặc câu ví dụ.',
+    description: 'Học từ theo chủ đề, ôn thẻ và luyện chép chính tả.',
     total: units.reduce((n, u) => n + u.words.length, 0),
     unit: 'từ',
     action: 'đã luyện',

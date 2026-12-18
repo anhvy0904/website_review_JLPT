@@ -388,3 +388,30 @@ test('week starts Monday, streak survives midnight, repeated reviews count once'
   assert.equal(plan.activeDays.length, 2);
   assert.equal(plan.week[0], '2026-12-07');
 });
+
+test('retired Tango listening modes resolve to a single dictation without changing history', () => {
+  const { api } = setup();
+  const history = api.readStudy();
+  const old = ['word', 'example'].map(mode => ({
+    id: 'tango:1:1:' + mode, topic: 'Tango', title: 'Gia đình', mode,
+    href: '/learn/tango?chapter=1&unit=1&mode=' + mode, position: 5, total: 26, updatedAt: '2026-01-01',
+  }));
+  for (const session of old) history.sessions[session.id] = session;
+  const result = api.resumable(history, 0, []);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].href, '/learn/tango?lesson=1-1&mode=dictation');
+  assert.equal(result[0].mode, 'dictation');
+  assert.equal(history.sessions[old[0].id].position, 5);
+  history.sessions[result[0].id] = { ...result[0], finished: true };
+  assert.equal(api.resumable(history, 0, []).length, 0);
+  const wrongOnly = { ...old[0], id: 'tango:1:1:word:wrong' };
+  history.sessions[wrongOnly.id] = wrongOnly;
+  assert.equal(api.resumable(history, 0, [])[0].href, '/learn/tango?lesson=1-1&mode=dictation&review=1&wrong=1');
+  const legacy = old.map(s => ({...item, lessonId: 'tango:1:1', id: 'tango:c1_u1_1:' + s.mode, updatedAt: s.updatedAt }));
+  const reviews = api.reviewItems(legacy, []);
+  assert.equal(reviews.length, 1);
+  assert.equal(reviews[0].id, 'tango:word:c1_u1_1');
+  assert.equal(reviews[0].href, '/learn/tango?lesson=1-1&mode=dictation&review=1&target=c1_u1_1');
+  const corrected = { ...reviews[0], correct: true, updatedAt: '2026-02-01' };
+  assert.equal(api.reviewItems(legacy, [corrected])[0].correct, true);
+});
