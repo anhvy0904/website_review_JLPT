@@ -408,7 +408,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 【*食べ物*を*残す*】のはもったいない。 — Để thừa thức ăn thì lãng phí quá. — để thừa thức ăn
 - トラックに【*荷物*を*積む*】。 — Tôi chất hành lý lên xe tải. — chất hành lý
 - 客に【丁寧に頭を*下げる*】。 — Tôi cúi đầu chào khách một cách lễ phép. — cúi đầu lễ phép
-- 冷蔵庫で【麦茶を*冷やす*】。 — Tôi làm lạnh trà lúa mạch trong tủ lạnh. — làm lạnh trà lúa mạch
+- 夏は朝のうちに【麦茶を*冷やす*】。 — Vào mùa hè, tôi ướp lạnh trà lúa mạch từ sáng. — ướp lạnh trà lúa mạch
 - 子供のために【スープを*冷ます*】。 — Tôi để súp nguội bớt cho con. — để súp nguội bớt
 - 庭で【紙を*燃やす*】のは禁止だ。 — Cấm đốt giấy trong vườn. — đốt giấy
 - 係員が【ベルを*鳴らす*】。 — Nhân viên phụ trách rung chuông. — rung chuông
@@ -2072,7 +2072,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - ネットで【古本を*売る*】。 — Tôi bán sách cũ trên mạng. — bán sách cũ
 - 日曜日に母と【*展覧会*に行く】。 — Chủ nhật tôi đi xem triển lãm với mẹ. — đi xem triển lãm
 - 卒業後に【*担任*の先生を*訪ねる*】。 — Sau khi tốt nghiệp tôi đến thăm thầy chủ nhiệm. — đến thăm giáo viên chủ nhiệm
-- 年の初めに【*目標*を立てる】。 — Tôi đặt mục tiêu vào đầu năm. — đặt mục tiêu
+- 練習を始める前に【具体的な*目標*を立てる】。 — Trước khi bắt đầu tập luyện, tôi đặt ra mục tiêu cụ thể. — đặt mục tiêu cụ thể
 - 月に一度【*美容院*で髪を*切る*】。 — Mỗi tháng tôi đến tiệm cắt tóc một lần. — cắt tóc ở tiệm
 - 会計の時に【*割引券*を*使う*】。 — Tôi dùng phiếu giảm giá khi thanh toán. — dùng phiếu giảm giá
 - 妹と【*折り紙*で鶴を折る】。 — Tôi cùng em gái gấp hạc bằng giấy origami. — gấp hạc bằng giấy origami
@@ -2516,7 +2516,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - 屋根から【水が*たれる*】。 — Nước nhỏ xuống từ mái nhà. — nước nhỏ xuống
 - 紅茶に【レモン汁を数滴*たらす*】。 — Tôi nhỏ vài giọt chanh vào trà. — nhỏ vài giọt nước cốt chanh
 - 夕方になると【足が*ひえる*】。 — Chiều xuống chân tôi lạnh đi. — chân lạnh đi
-- 冷蔵庫で【麦茶を*ひやす*】。 — Tôi làm lạnh trà lúa mạch trong tủ lạnh. — ướp lạnh trà lúa mạch
+- 祖母は夏になると【井戸水でスイカを*ひやす*】。 — Cứ đến hè, bà tôi lại ngâm dưa hấu trong nước giếng cho mát. — làm mát dưa hấu bằng nước giếng
 - 歩くと【かかとが靴に*すれる*】。 — Khi đi, gót chân tôi cọ vào giày. — gót chân cọ vào giày
 - 転んで【ひざを*する*】と痛い。 — Ngã trầy đầu gối thì đau lắm. — bị trầy đầu gối
 - 歩くと【眼鏡が*ずれる*】。 — Khi đi, kính bị lệch. — kính bị lệch
@@ -2540,7 +2540,7 @@ Phần in nghiêng đánh dấu từ đang học. Dấu 【 】 bao quanh cụm 
 - ここは【自然が*ゆたか*な町】だ。 — Đây là thị trấn có thiên nhiên trù phú. — thị trấn có thiên nhiên trù phú
 - 【*ゆるやか*な坂】を上る。 — Tôi đi lên một con dốc thoai thoải. — dốc thoai thoải
 - 店員が【*にこやか*な顔】で迎えた。 — Nhân viên tươi cười chào đón tôi. — vẻ mặt tươi cười
-- 子供の【*すこやか*な成長】を願う。 — Tôi mong con lớn lên khỏe mạnh. — sự phát triển khỏe mạnh
+- 孫の【*すこやか*な成長】を願って、祖父がお守りを買ってくれた。 — Ông mua bùa bình an cho cháu, mong cháu lớn lên khỏe mạnh. — sự phát triển khỏe mạnh
 - 周りの【*ひややか*な視線】を感じた。 — Tôi cảm thấy những ánh nhìn lạnh nhạt xung quanh. — ánh nhìn lạnh nhạt
 - 猫は【*しなやか*な動き】で跳んだ。 — Con mèo nhảy lên uyển chuyển. — động tác uyển chuyển
 - 朝の【*さわやか*な風】が心地よい。 — Làn gió mát lành buổi sáng thật dễ chịu. — gió mát lành

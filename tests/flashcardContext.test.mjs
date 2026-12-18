@@ -85,6 +85,7 @@ test('Phrases follow the meaning and cues of the word being studied', () => {
 test('Authored notes have distinct sentences and paired translations without repeated scaffolding', () => {
   const notes = readFileSync(new URL('../docs/flashcard-examples.md', import.meta.url), 'utf8');
   const sentences = new Set();
+  const translations = new Set();
   const displayed = new Set(Object.values(lookup).flatMap(c => c.phrases.map(p => p.text + ' — ' + p.vi)));
   const phrases = new Set();
   for (const row of notes.split(/\r?\n/).filter(line => line.startsWith('- '))) {
@@ -101,6 +102,8 @@ test('Authored notes have distinct sentences and paired translations without rep
     assert.notEqual(vi.slice(0, -1).toLowerCase(), gloss.toLowerCase(), row);
     assert.ok(!sentences.has(ja), row);
     sentences.add(ja);
+    assert.ok(!translations.has(vi), row);
+    translations.add(vi);
   }
   assert.ok(sentences.size > 0);
 });
